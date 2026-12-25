@@ -6,8 +6,9 @@ It follows up the review in [brain-bbqs/bbqs-ash#22](https://github.com/brain-bb
 
 - `audit.py` pins every NWB asset in `assets.tsv` and writes `audit.tsv`, one row per file. Every count below comes from that table.
 - `repackage.py` rewrites one file with the corrections of the first table below, and changes nothing else.
+- `backup_videos.py` keeps the original videos in EMBER Dandiset 000696, and `reencode_videos.py` combines a session's video segments into one efficiently encoded video. See "Videos" below.
 
-Nothing here has been uploaded.
+No NWB file has been replaced in the archive.
 The Dandiset is still a draft with no published version, so a capsule under `../capsules/` pins assets by their SHA-256, and must be pinned again after the files are replaced.
 
 ## What the Dandiset holds
@@ -46,6 +47,46 @@ PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/dandiset-000463/audit
 
 ```bash
 python gao-shepherd-2026/dandiset-000463/repackage.py path/to/in.nwb path/to/out.nwb
+```
+
+## Videos
+
+The videos are raw I420 frames, 480 by 480, in AVI segments of 3,106 frames: 2,839 files, 3.246 TB, about 6 GB for a session of one minute.
+Their container claims 60 frames a second, where the camera ran at 300.
+
+**The originals are kept in [EMBER Dandiset 000696](https://dandi.emberarchive.org/dandiset/000696/draft).**
+`backup_videos.py` registered each of the 2,839 files there, at the same path and holding the same blob.
+The archive stores a file once by its checksum, so this moved no data, and it is what uploading the files again would have done.
+A blob stays for as long as one asset holds it, so the originals stay downloadable from 000696 once 000463 drops them.
+
+**`reencode_videos.py` writes one MP4 for a session**: H.264 High profile, 4:2:0, constant rate factor 13, 300 frames a second, a key frame every 300 frames, and the index at the start of the file so that it plays as it streams.
+It checks each segment against its SHA-256, checks that the MP4 holds as many frames as the segments together, refuses a session whose segments 000696 does not hold, and rewrites the NWB file so that its `ImageSeries` names the MP4 from frame 0, with one timestamp per frame where the file holds acquisition timestamps.
+
+On one session (`sub-ADPTM01_ses-20250304T113331`, 18,000 frames, 6.22 GB of segments):
+
+| Encoding | Size | Smaller by | PSNR (mean, worst frame) | SSIM |
+| --- | --- | --- | --- | --- |
+| H.264, lossless | 1,048 MB | 6 times | identical | 1 |
+| H.264, constant rate factor 10 | 67.5 MB | 92 times | 46.3 dB, 43.5 dB | 0.978 |
+| **H.264, constant rate factor 13** | **28.4 MB** | **219 times** | **45.8 dB, 42.7 dB** | **0.976** |
+| H.264, constant rate factor 16 | 14.6 MB | 425 times | 45.5 dB, 41.8 dB | 0.975 |
+| H.264, constant rate factor 20 | 7.4 MB | 837 times | 44.9 dB, 40.4 dB | 0.973 |
+
+The frames are dark and noisy, and what a lossy encoding loses first is that noise, which is why the lossless file stays large and the others differ little from each other.
+At constant rate factor 13 the 492 sessions would take about 15 GB in place of 3.2 TB.
+A session takes about three minutes to download, encode and check on four cores, so about a day for all of them.
+
+That one MP4 has been added to 000463 beside its segments, as an example to look at: `sub-ADPTM01/sub-ADPTM01_ses-20250304T113331_image/18de391a-9453-43c8-ab6d-88bda4acdb6a_external_file_0.mp4`.
+Nothing else in 000463 has changed: no segment has been removed and no NWB file replaced.
+
+To do the same for a session, and then to replace its NWB file and remove its segments:
+
+```bash
+python gao-shepherd-2026/dandiset-000463/reencode_videos.py sub-X/sub-X_ses-Y_image --work /scratch/videos
+```
+
+```bash
+python gao-shepherd-2026/dandiset-000463/reencode_videos.py sub-X/sub-X_ses-Y_image --work /scratch/videos --replace
 ```
 
 ## What needs the authors

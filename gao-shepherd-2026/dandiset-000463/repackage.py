@@ -8,11 +8,14 @@ Everything is copied as it is, object IDs included, except:
   and the third digital channel is no longer also called "Row 2".
 - both arrays are chunked and compressed with gzip, which they were not;
 - the paths in ``external_file`` of the ``ImageSeries`` use forward slashes, so that they resolve on every system;
+- with ``--video``, the ``ImageSeries`` names that one combined video in place of its segments, with one timestamp
+  per frame (see ``reencode_videos.py``);
 - ``file_create_date`` gains the time of this rewrite.
 
 Nothing is dropped, renamed or reinterpreted. What needs the authors' word is listed in ``README.md``.
 
     python gao-shepherd-2026/dandiset-000463/repackage.py in.nwb out.nwb
+    python gao-shepherd-2026/dandiset-000463/repackage.py in.nwb out.nwb --video sub-X_ses-Y_image/video.mp4
 """
 
 import argparse
@@ -23,6 +26,8 @@ import h5py
 import numpy
 
 SERIES = ("AnalogInput", "DigitalInput")
+POSE = "processing/behavior/PoseEstimationDeepLabCut"
+FRAME_RATE = 300.0
 CHUNK_SAMPLES = 1 << 18
 
 
@@ -54,21 +59,51 @@ def copy_series(*, source: h5py.Group, target: h5py.Group) -> None:
     copy_attributes(source=source["data"], target=written)
 
 
-def copy_image_series(*, source: h5py.Group, target: h5py.Group) -> None:
-    """An ImageSeries with forward slashes in the paths of its external files."""
+def copy_image_series(
+    *, source: h5py.Group, target: h5py.Group, video: str | None, times: numpy.ndarray | None
+) -> None:
+    """An ImageSeries with forward slashes in its paths, or with the one combined video in place of its segments.
+
+    With ``video``, the series names that file alone, from frame 0. Its ``timestamps`` hold one time per frame,
+    those of the pose estimation, where the file gave one per segment. Without pose timestamps the series gets a
+    starting time of 0 and the camera's nominal rate, as the pose estimation of such a file has.
+    """
     copy_attributes(source=source, target=target)
+    replaced = ("external_file", "timestamps", "starting_time") if video else ("external_file",)
     for name in source:
-        if name != "external_file":
+        if name not in replaced:
             source.copy(name, target, name)
     paths = [path.decode() if isinstance(path, bytes) else path for path in source["external_file"][()]]
-    written = target.create_dataset(
-        "external_file", data=[path.replace("\\", "/") for path in paths], dtype=h5py.string_dtype(encoding="utf-8")
-    )
+    paths = [video] if video else [path.replace("\\", "/") for path in paths]
+    written = target.create_dataset("external_file", data=paths, dtype=h5py.string_dtype(encoding="utf-8"))
     copy_attributes(source=source["external_file"], target=written)
+    if not video:
+        return
+    written.attrs["starting_frame"] = numpy.zeros(1, dtype=source["external_file"].attrs["starting_frame"].dtype)
+    if times is not None:
+        stamps = target.create_dataset("timestamps", data=times)
+        stamps.attrs["interval"] = numpy.int32(1)
+        stamps.attrs["unit"] = "seconds"
+    else:
+        start = target.create_dataset("starting_time", data=0.0)
+        start.attrs["rate"] = numpy.float32(FRAME_RATE)
+        start.attrs["unit"] = "seconds"
 
 
-def repackage(*, source_path: pathlib.Path, target_path: pathlib.Path) -> None:
+def frame_times(source: h5py.File, /) -> numpy.ndarray | None:
+    """The time of each video frame, which is that of each pose estimate, where the file holds them."""
+    group = source.get(POSE)
+    if group is None:
+        return None
+    series = next(group[name] for name in sorted(group) if name.startswith("PoseEstimationSeries"))
+    times = series["timestamps"][()] if "timestamps" in series else None
+    return times
+
+
+def repackage(*, source_path: pathlib.Path, target_path: pathlib.Path, video: str | None = None) -> None:
+    target_path.parent.mkdir(parents=True, exist_ok=True)
     with h5py.File(source_path, "r") as source, h5py.File(target_path, "w") as target:
+        times = frame_times(source) if video else None
         for name in source:
             if name == "acquisition":
                 acquisition = target.create_group(name)
@@ -78,7 +113,9 @@ def repackage(*, source_path: pathlib.Path, target_path: pathlib.Path) -> None:
                     if child in SERIES:
                         copy_series(source=group, target=acquisition.create_group(child))
                     elif "external_file" in group:
-                        copy_image_series(source=group, target=acquisition.create_group(child))
+                        copy_image_series(
+                            source=group, target=acquisition.create_group(child), video=video, times=times
+                        )
                     else:
                         source[name].copy(child, acquisition, child)
             elif name == "file_create_date":
@@ -99,9 +136,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("source", type=pathlib.Path, help="An NWB file of the Dandiset")
     parser.add_argument("target", type=pathlib.Path, help="Where to write the corrected file")
+    parser.add_argument("--video", help="The combined video, relative to the NWB file, that replaces the segments")
     arguments = parser.parse_args()
     arguments.target.parent.mkdir(parents=True, exist_ok=True)
-    repackage(source_path=arguments.source, target_path=arguments.target)
+    repackage(source_path=arguments.source, target_path=arguments.target, video=arguments.video)
 
 
 if __name__ == "__main__":
