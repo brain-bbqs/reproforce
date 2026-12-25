@@ -1,10 +1,10 @@
 {
   "capsule": "fig3e-head-share",
   "exit_code": 0,
-  "started_at": "2026-12-25T04:56:51+00:00",
-  "finished_at": "2026-12-25T04:57:04+00:00",
-  "parent_commit": "cb2a9b9ca089452c394997e6742df5a28c5344c1",
-  "commit": "5db77d0c40d0eb1dd0f0dd440725781f4eb17227",
+  "started_at": "2026-12-25T17:48:18+00:00",
+  "finished_at": "2026-12-25T17:48:33+00:00",
+  "parent_commit": "7af398b6e8028e0b33cd76545785210f00dabf27",
+  "commit": "b5516c45654e5e2118708c2f3f8c3088cc844b67",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/fig3e-head-share/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun 5db77d0c40d0eb1dd0f0dd440725781f4eb17227",
+  "rerun": "datalad rerun b5516c45654e5e2118708c2f3f8c3088cc844b67",
   "github_actions": null
 }

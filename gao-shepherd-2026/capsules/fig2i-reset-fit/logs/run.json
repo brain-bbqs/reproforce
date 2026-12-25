@@ -1,10 +1,10 @@
 {
   "capsule": "fig2i-reset-fit",
   "exit_code": 0,
-  "started_at": "2026-12-25T04:56:25+00:00",
-  "finished_at": "2026-12-25T04:56:37+00:00",
-  "parent_commit": "2c5d378201bc48d60a287328a14e9d1f2c40bb6f",
-  "commit": "f8b1912220b194513d6e96766b9599dd796a8aca",
+  "started_at": "2026-12-25T17:47:49+00:00",
+  "finished_at": "2026-12-25T17:48:03+00:00",
+  "parent_commit": "cf1239c086b131677d55160e339d59ecfb91d314",
+  "commit": "45a724b6b60927a409934a440eb6a60a46c56922",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/fig2i-reset-fit/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun f8b1912220b194513d6e96766b9599dd796a8aca",
+  "rerun": "datalad rerun 45a724b6b60927a409934a440eb6a60a46c56922",
   "github_actions": null
 }
