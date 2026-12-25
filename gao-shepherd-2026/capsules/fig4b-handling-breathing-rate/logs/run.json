@@ -1,0 +1,27 @@
+{
+  "capsule": "fig4b-handling-breathing-rate",
+  "exit_code": 0,
+  "started_at": "2026-12-25T04:57:15+00:00",
+  "finished_at": "2026-12-25T04:57:27+00:00",
+  "parent_commit": "6788cba701c328f2b7c7914a9c96576ae99657f8",
+  "commit": "a78b30d420f0f77224a169baa92fe55b8ecf08c1",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/fig4b-handling-breathing-rate/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/fig4b-handling-breathing-rate/code",
+      "gao-shepherd-2026/capsules/fig4b-handling-breathing-rate/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/fig4b-handling-breathing-rate/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun a78b30d420f0f77224a169baa92fe55b8ecf08c1",
+  "github_actions": null
+}

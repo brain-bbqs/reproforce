@@ -1,0 +1,27 @@
+{
+  "capsule": "fig4d-sniff-inspiration-duration",
+  "exit_code": 0,
+  "started_at": "2026-12-25T04:57:28+00:00",
+  "finished_at": "2026-12-25T04:57:38+00:00",
+  "parent_commit": "a78b30d420f0f77224a169baa92fe55b8ecf08c1",
+  "commit": "e8ff871fe224c1460bf69ee652879b5c8c246418",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/fig4d-sniff-inspiration-duration/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/fig4d-sniff-inspiration-duration/code",
+      "gao-shepherd-2026/capsules/fig4d-sniff-inspiration-duration/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/fig4d-sniff-inspiration-duration/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun e8ff871fe224c1460bf69ee652879b5c8c246418",
+  "github_actions": null
+}

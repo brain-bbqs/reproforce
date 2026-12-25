@@ -1,0 +1,27 @@
+{
+  "capsule": "fig1k-deposit-agreement",
+  "exit_code": 0,
+  "started_at": "2026-12-25T04:55:15+00:00",
+  "finished_at": "2026-12-25T04:55:26+00:00",
+  "parent_commit": "4bc1083a47fd7b55623465fae0d90d6bf52d5f09",
+  "commit": "db7270ff9ebfb160abfca23dcf7dd05de6aab06f",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/fig1k-deposit-agreement/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/fig1k-deposit-agreement/code",
+      "gao-shepherd-2026/capsules/fig1k-deposit-agreement/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/fig1k-deposit-agreement/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun db7270ff9ebfb160abfca23dcf7dd05de6aab06f",
+  "github_actions": null
+}

@@ -1,0 +1,27 @@
+{
+  "capsule": "fig1k-latency-precision",
+  "exit_code": 0,
+  "started_at": "2026-12-25T04:55:39+00:00",
+  "finished_at": "2026-12-25T04:55:50+00:00",
+  "parent_commit": "5940fdf3cabd9b2806db65553ba59970d9856318",
+  "commit": "9fa6c4703d697f56e32bc7e9e67718ec4cfaf269",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/fig1k-latency-precision/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/fig1k-latency-precision/code",
+      "gao-shepherd-2026/capsules/fig1k-latency-precision/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/fig1k-latency-precision/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 9fa6c4703d697f56e32bc7e9e67718ec4cfaf269",
+  "github_actions": null
+}

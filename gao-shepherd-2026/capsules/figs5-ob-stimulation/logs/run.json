@@ -1,0 +1,27 @@
+{
+  "capsule": "figs5-ob-stimulation",
+  "exit_code": 0,
+  "started_at": "2026-12-25T04:57:43+00:00",
+  "finished_at": "2026-12-25T04:58:15+00:00",
+  "parent_commit": "c641f5823a409d4625a2a8da38944798630a7b49",
+  "commit": "09c34f2129c1828bc67ad4e52aceaa0ecb7d152f",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/figs5-ob-stimulation/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/figs5-ob-stimulation/code",
+      "gao-shepherd-2026/capsules/figs5-ob-stimulation/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/figs5-ob-stimulation/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 09c34f2129c1828bc67ad4e52aceaa0ecb7d152f",
+  "github_actions": null
+}
