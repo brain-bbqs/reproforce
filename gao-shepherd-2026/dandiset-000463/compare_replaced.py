@@ -107,9 +107,9 @@ def compare(*, original_path: pathlib.Path, replaced_path: pathlib.Path) -> dict
             if path in clock or path == f"{video}/external_file":
                 continue
             first, second = comparable(original, old[()]), comparable(replaced, new[()])
-            if path in SERIES_DATA:
-                first = foodsniff.nwb.time_first(first)
-                if new.ndim == 2 and new.shape[0] < new.shape[1]:
+            if path in SERIES_DATA and first.ndim == 2:
+                first = first.T if first.shape[0] < first.shape[1] else first
+                if new.shape[0] < new.shape[1]:
                     differences.append(f"{path} still has channels first")
             if not same(first, second):
                 differences.append(f"dataset {path}")

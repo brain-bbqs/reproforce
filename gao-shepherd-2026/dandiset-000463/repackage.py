@@ -27,6 +27,7 @@ import numpy
 
 SERIES = ("AnalogInput", "DigitalInput")
 FRAME_RATE = 300.0
+POSE = "processing/behavior/PoseEstimationDeepLabCut"
 CHUNK_SAMPLES = 1 << 18
 
 
@@ -92,18 +93,25 @@ def copy_image_series(
 def frame_times(source: h5py.File, /, *, frames: int) -> numpy.ndarray | None:
     """The time of each of the video's frames on the acquisition clock, where the file holds that clock.
 
-    A frame is exposed at each falling edge of the first digital channel, and the pose estimation of the file
-    carries the same times. A video with more frames than the channel has edges gets the further times at the
-    median interval between edges. A file without acquisition channels has no such clock.
+    The pose estimation has one row for each frame of the video, so where it carries timestamps those are the
+    frames' times. They are the falling edges of the first digital channel, at each of which a frame is exposed,
+    and in the sessions whose video outlasts those edges they go on past the last one. A file with the digital
+    channel and no such timestamps gets the edges themselves. A video with more frames than it has times gets
+    the further times at the median interval. A file without acquisition channels has no such clock.
     """
+    pose = source.get(POSE, {})
     digital = source.get("acquisition/DigitalInput")
-    if digital is None:
+    clocks = sorted(name for name in pose if isinstance(pose[name], h5py.Group) and "timestamps" in pose[name])
+    if clocks:
+        times = pose[clocks[0]]["timestamps"][()]
+    elif digital is not None:
+        data = digital["data"][()]
+        exposure = data[0] if data.shape[0] < data.shape[-1] else data[:, 0]
+        rate = float(digital["starting_time"].attrs["rate"])
+        edges = numpy.flatnonzero(numpy.diff(exposure.astype(numpy.int8)) == -1)
+        times = float(digital["starting_time"][()]) + edges / rate
+    else:
         return None
-    data = digital["data"][()]
-    exposure = data[0] if data.shape[0] < data.shape[-1] else data[:, 0]
-    rate = float(digital["starting_time"].attrs["rate"])
-    edges = numpy.flatnonzero(numpy.diff(exposure.astype(numpy.int8)) == -1)
-    times = float(digital["starting_time"][()]) + edges / rate
     if len(times) < frames:
         interval = float(numpy.median(numpy.diff(times)))
         times = numpy.concatenate([times, times[-1] + interval * numpy.arange(1, frames - len(times) + 1)])
