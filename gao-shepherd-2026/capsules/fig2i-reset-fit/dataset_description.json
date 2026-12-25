@@ -1,0 +1,53 @@
+{
+  "Name": "Phase stops explaining cophase at the food sniff",
+  "Description": "The coefficient of determination of the regression of cophase on phase for each breathing cycle around the food sniffs, per mouse, with the Wilcoxon signed-rank tests against the cycle before the preceding inspiration (Fig. 2I).",
+  "BIDSVersion": "1.10.1",
+  "DatasetType": "study",
+  "License": "CC-BY-4.0",
+  "GeneratedBy": [
+    {
+      "Name": "claim.py",
+      "Description": "The analysis of this capsule and the claims it writes.",
+      "CodeURL": "gao-shepherd-2026/capsules/fig2i-reset-fit/code/claim.py"
+    },
+    {
+      "Name": "foodsniff",
+      "Description": "The reading of the NWB files and the detection of breaths and food sniffs, shared by the capsules.",
+      "CodeURL": "gao-shepherd-2026/code/foodsniff"
+    }
+  ],
+  "SourceDatasets": [
+    {
+      "URL": "https://dandi.emberarchive.org/dandiset/000463/draft",
+      "Version": "draft",
+      "Path": "sourcedata/dandiset-000463_assets.tsv",
+      "Description": "The assets this capsule reads, each pinned by its asset ID and the SHA-256 of its content, since a draft Dandiset has no version of its own to pin."
+    },
+    {
+      "URL": "https://doi.org/10.5281/zenodo.18634310",
+      "Version": "md5:2e1ca76b555e30e2e76d00271ae68072 (source_data.zip)",
+      "Path": "../../annotations",
+      "Description": "The authors' deposit of code and source data. The capsule reads the food-handling windows and event tables that annotations/extract.py took from it, which the Dandiset does not hold."
+    }
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1126/sciadv.aed3610"
+  ],
+  "Capsule": {
+    "command": "bash gao-shepherd-2026/capsules/fig2i-reset-fit/code/run.sh",
+    "dandiset": "000463",
+    "assets": [
+      "sub-msn*/*.nwb"
+    ],
+    "inputs": [
+      "gao-shepherd-2026/capsules/fig2i-reset-fit/code",
+      "gao-shepherd-2026/capsules/fig2i-reset-fit/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/fig2i-reset-fit/derivatives"
+    ],
+    "environment": "gao-shepherd-2026/requirements.txt"
+  }
+}
