@@ -1,0 +1,91 @@
+{
+  "capsule": "fig1k-latency-median",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "median-latency": {
+      "statement": "Inspiration onset leads the minimum of the hand-nose distance by only ~3 ms: 2.7 ms, calculated as the median of the overall average distribution.",
+      "location": "Results, \"Food sniff kinematics synchronize with a single inhalation\"; Fig. 1K",
+      "value": 3.9,
+      "text": "3.9 ms",
+      "unit": "ms",
+      "reported": {
+        "value": 2.7,
+        "unit": "ms",
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within one video frame (3.3 ms) of the reported value, which the paper names as the limit of this estimate. Qualitatively reproduced if inspiration still leads the kinematic minimum by less than three frames (10 ms).",
+        "outcome": "reproduced"
+      },
+      "evidence": "276 food sniffs of 6 mice with a pellet in hand, detected by the authors' published code inside the food-handling window they set for each video, each paired with the closest inspiration start (foodsniff.capsule.latency_table). The time of a food sniff is the frame before the minimum of the hand-nose distance, as in the authors' table, which is 3.3 ms before the minimum itself.",
+      "detail": {
+        "events": 276,
+        "median_ms": 3.900000000001569,
+        "mice_mean_ms": 4.301666666666056,
+        "mice_sd_ms": 3.212864246536057,
+        "mice": {
+          "msn01": {
+            "n": 35,
+            "median": 3.1999999999996476,
+            "mad": 5.200000000002092
+          },
+          "msn02": {
+            "n": 31,
+            "median": -0.30000000000285354,
+            "mad": 21.399999999999864
+          },
+          "msn04": {
+            "n": 66,
+            "median": 3.650000000000375,
+            "mad": 7.7000000000015945
+          },
+          "msn05": {
+            "n": 115,
+            "median": 9.599999999998943,
+            "mad": 11.300000000005639
+          },
+          "msn06": {
+            "n": 20,
+            "median": 4.540000000000433,
+            "mad": 4.830000000000112
+          },
+          "msn07": {
+            "n": 9,
+            "median": 5.119999999999791,
+            "mad": 32.23999999999627
+          }
+        }
+      }
+    },
+    "mean-of-mouse-medians": {
+      "statement": "The time difference is 3.4 +/- 3.2 ms, calculated as the mean +/- SD for n = 6 mice.",
+      "location": "Results, \"Food sniff kinematics synchronize with a single inhalation\"; Fig. 1K",
+      "value": 4.3,
+      "text": "4.3 ± 3.2 ms",
+      "unit": "ms",
+      "reported": {
+        "value": 3.4,
+        "sd": 3.2,
+        "unit": "ms",
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within one video frame (3.3 ms) of the reported value, which the paper names as the limit of this estimate. Qualitatively reproduced if inspiration still leads the kinematic minimum by less than three frames (10 ms).",
+        "outcome": "reproduced"
+      },
+      "evidence": "276 food sniffs of 6 mice with a pellet in hand, detected by the authors' published code inside the food-handling window they set for each video, each paired with the closest inspiration start (foodsniff.capsule.latency_table). The time of a food sniff is the frame before the minimum of the hand-nose distance, as in the authors' table, which is 3.3 ms before the minimum itself.",
+      "detail": {
+        "sd_ms": 3.21
+      }
+    }
+  }
+}
