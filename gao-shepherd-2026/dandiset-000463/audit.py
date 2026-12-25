@@ -1,12 +1,13 @@
 """
 Record, for every NWB file of EMBER Dandiset 000463, the facts the packaging review rests on.
 
-Pins every NWB asset of the draft Dandiset in ``assets.tsv``, fetches each (13.6 GB in all, into the cache of
+Pins every NWB asset of the draft Dandiset in ``assets.tsv``, fetches each (10.5 GB in all, into the cache of
 ``foodsniff.dandiset``), and writes ``audit.tsv``, one row per file. Run from the repository root:
 
     PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/dandiset-000463/audit.py
 
-``README.md`` in this directory reads the table.
+``assets_original.tsv`` and ``audit_original.tsv`` are the same two tables of the files as they were before they
+were replaced in the archive. ``README.md`` in this directory reads both audits.
 """
 
 import pathlib

@@ -32,7 +32,7 @@ gao-shepherd-2026/
 │   └── summarize.py        ← writes claims.md and claims.tsv
 ├── capsules/{claim}/       ← one BIDS study dataset per claim, see below
 ├── annotations/            ← the food-handling windows and event tables of the authors' Zenodo deposit
-└── dandiset-000463/        ← the packaging review of the Dandiset and its corrections
+└── dandiset-000463/        ← the review of the Dandiset's packaging, and its repackaging in the archive
 ```
 
 ## A capsule
@@ -90,7 +90,7 @@ source .venv/bin/activate && python gao-shepherd-2026/code/run_capsule.py fig1k-
 python gao-shepherd-2026/code/run_capsule.py --all && python gao-shepherd-2026/code/summarize.py
 ```
 
-A run downloads the assets its manifest names into `~/.cache/reproforce` (or `$REPROFORCE_CACHE`), 13.6 GB for all capsules, and refuses an asset whose SHA-256 has changed.
+A run downloads the assets its manifest names into `~/.cache/reproforce` (or `$REPROFORCE_CACHE`), 6.8 GB for all capsules, and refuses an asset whose SHA-256 has changed.
 `fig1k-deposit-agreement` also downloads the deposit's `source_data.zip` (1 GB), and refuses it if its MD5 has changed.
 `run_capsule.py` runs `code/run.sh` with `datalad run --explicit`, wrapped in duct, which saves the outputs in one commit per capsule, and then saves the logs of all of them in one more.
 Each run's commit message is DataLad's record of the run, so `datalad rerun <commit>` repeats it in any clone.
@@ -102,6 +102,9 @@ After they are, pin the new assets and rerun:
 ```bash
 PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/code/pin_assets.py --all
 ```
+
+That happened once, in December 2026: every NWB file was replaced with a corrected one, and every video re-encoded ([`dandiset-000463/`](dandiset-000463/)).
+The capsules are pinned to the replaced files, and wrote the same tables, figures and outcomes on them as on the originals.
 
 ## Adding a capsule
 
