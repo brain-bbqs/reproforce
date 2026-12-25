@@ -1,0 +1,53 @@
+{
+  "capsule": "fig2c-phase-locking-window",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "locking-onset": {
+      "statement": "The phase-locking value is significantly higher than the shuffled data starting 26 +/- 7 ms before the event time.",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2B and 2C",
+      "value": -56.7,
+      "text": "57 ms before",
+      "unit": "ms",
+      "reported": {
+        "value": -26,
+        "bin": 7,
+        "unit": "ms"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within two bins (13 ms) of the reported time. Qualitatively reproduced if locking starts within 100 ms before the food sniff and ends 100 to 250 ms after it.",
+        "outcome": "not reproduced"
+      },
+      "evidence": "276 food sniffs of 6 mice with a pellet in hand. The phase is that of the 1 to 30 Hz band of the thermistor signal (Hilbert transform), sampled in 150 bins of 6.7 ms around each food sniff. The value is that of the histogram averaging the mice, with the paper's bias correction, against 2000 repeats of every sniff shifted by 0 to 1 s (the paper used 10,000), whose 99.8 % interval gives the upper bound. The window is the run of bins above that bound that holds the peak. phase_locking.tsv holds every bin.",
+      "detail": {
+        "peak_value": 0.501,
+        "peak_time_ms": -16.7
+      }
+    },
+    "locking-offset": {
+      "statement": "The phase-locking value stays significantly higher than the shuffled data until 160 +/- 7 ms after the event time.",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2B and 2C",
+      "value": 16.7,
+      "text": "17 ms after",
+      "unit": "ms",
+      "reported": {
+        "value": 160,
+        "bin": 7,
+        "unit": "ms"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within two bins (13 ms) of the reported time. Qualitatively reproduced if locking starts within 100 ms before the food sniff and ends 100 to 250 ms after it.",
+        "outcome": "not reproduced"
+      },
+      "evidence": "276 food sniffs of 6 mice with a pellet in hand. The phase is that of the 1 to 30 Hz band of the thermistor signal (Hilbert transform), sampled in 150 bins of 6.7 ms around each food sniff. The value is that of the histogram averaging the mice, with the paper's bias correction, against 2000 repeats of every sniff shifted by 0 to 1 s (the paper used 10,000), whose 99.8 % interval gives the upper bound. The window is the run of bins above that bound that holds the peak. phase_locking.tsv holds every bin."
+    }
+  }
+}
