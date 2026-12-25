@@ -1,0 +1,59 @@
+{
+  "capsule": "fig4b-handling-breathing-rate",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "breathing-interval": {
+      "statement": "During food handling, excluding food sniffs, the breathing cycle lasts 170 +/- 44 ms (median +/- m.a.d.).",
+      "location": "Results, \"Food sniffs differ from other modes of sniffing\"; Fig. 4B",
+      "value": 170.6,
+      "text": "171 ± 25 ms",
+      "unit": "ms",
+      "reported": {
+        "value": 170,
+        "mad": 44,
+        "unit": "ms"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within 44 ms, or its equivalent in rate, of the reported value, which is the reported m.a.d. Qualitatively reproduced if the rate is between 4 and 8 Hz.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Intervals between successive inspiration starts of 6584 breaths of 6 mice, kept when both inspirations carry the authors' label of a pellet in hand (annotations/handling_windows.tsv) and neither is the breath closest to a food sniff. The median over mice of each mouse's median. The pooled median is 187 ms.",
+      "detail": {
+        "mice": {
+          "msn01": 168.9,
+          "msn02": 198.5,
+          "msn04": 172.2,
+          "msn05": 240.6,
+          "msn06": 142.8,
+          "msn07": 149.2
+        }
+      }
+    },
+    "breathing-rate": {
+      "statement": "During food handling, excluding food sniffs, the breathing rate is 5.9 +/- 1.8 Hz (median +/- m.a.d.).",
+      "location": "Results, \"Food sniffs differ from other modes of sniffing\"; Fig. 4B",
+      "value": 5.86,
+      "text": "5.9 ± 0.8 Hz",
+      "unit": "Hz",
+      "reported": {
+        "value": 5.9,
+        "mad": 1.8,
+        "unit": "Hz"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within 44 ms, or its equivalent in rate, of the reported value, which is the reported m.a.d. Qualitatively reproduced if the rate is between 4 and 8 Hz.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Intervals between successive inspiration starts of 6584 breaths of 6 mice, kept when both inspirations carry the authors' label of a pellet in hand (annotations/handling_windows.tsv) and neither is the breath closest to a food sniff. The median over mice of each mouse's median. The pooled median is 187 ms."
+    }
+  }
+}
