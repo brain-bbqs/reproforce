@@ -15,7 +15,7 @@ Everything is copied as it is, object IDs included, except:
 Nothing is dropped, renamed or reinterpreted. What needs the authors' word is listed in ``README.md``.
 
     python gao-shepherd-2026/dandiset-000463/repackage.py in.nwb out.nwb
-    python gao-shepherd-2026/dandiset-000463/repackage.py in.nwb out.nwb --video sub-X_ses-Y_image/video.mp4
+    python gao-shepherd-2026/dandiset-000463/repackage.py in.nwb out.nwb --video sub-X_ses-Y_image/video.mp4 --frames 18000
 """
 
 import argparse
@@ -26,7 +26,6 @@ import h5py
 import numpy
 
 SERIES = ("AnalogInput", "DigitalInput")
-POSE = "processing/behavior/PoseEstimationDeepLabCut"
 FRAME_RATE = 300.0
 CHUNK_SAMPLES = 1 << 18
 
@@ -65,8 +64,8 @@ def copy_image_series(
     """An ImageSeries with forward slashes in its paths, or with the one combined video in place of its segments.
 
     With ``video``, the series names that file alone, from frame 0. Its ``timestamps`` hold one time per frame,
-    those of the pose estimation, where the file gave one per segment. Without pose timestamps the series gets a
-    starting time of 0 and the camera's nominal rate, as the pose estimation of such a file has.
+    on the acquisition clock, where the file gave one per segment. Without acquisition channels the series gets
+    a starting time of 0 and the camera's nominal rate, as the pose estimation of such a file has.
     """
     copy_attributes(source=source, target=target)
     replaced = ("external_file", "timestamps", "starting_time") if video else ("external_file",)
@@ -90,20 +89,33 @@ def copy_image_series(
         start.attrs["unit"] = "seconds"
 
 
-def frame_times(source: h5py.File, /) -> numpy.ndarray | None:
-    """The time of each video frame, which is that of each pose estimate, where the file holds them."""
-    group = source.get(POSE)
-    if group is None:
+def frame_times(source: h5py.File, /, *, frames: int) -> numpy.ndarray | None:
+    """The time of each of the video's frames on the acquisition clock, where the file holds that clock.
+
+    A frame is exposed at each falling edge of the first digital channel, and the pose estimation of the file
+    carries the same times. A video with more frames than the channel has edges gets the further times at the
+    median interval between edges. A file without acquisition channels has no such clock.
+    """
+    digital = source.get("acquisition/DigitalInput")
+    if digital is None:
         return None
-    series = next(group[name] for name in sorted(group) if name.startswith("PoseEstimationSeries"))
-    times = series["timestamps"][()] if "timestamps" in series else None
-    return times
+    data = digital["data"][()]
+    exposure = data[0] if data.shape[0] < data.shape[-1] else data[:, 0]
+    rate = float(digital["starting_time"].attrs["rate"])
+    edges = numpy.flatnonzero(numpy.diff(exposure.astype(numpy.int8)) == -1)
+    times = float(digital["starting_time"][()]) + edges / rate
+    if len(times) < frames:
+        interval = float(numpy.median(numpy.diff(times)))
+        times = numpy.concatenate([times, times[-1] + interval * numpy.arange(1, frames - len(times) + 1)])
+    return times[:frames]
 
 
-def repackage(*, source_path: pathlib.Path, target_path: pathlib.Path, video: str | None = None) -> None:
+def repackage(
+    *, source_path: pathlib.Path, target_path: pathlib.Path, video: str | None = None, frames: int | None = None
+) -> None:
     target_path.parent.mkdir(parents=True, exist_ok=True)
     with h5py.File(source_path, "r") as source, h5py.File(target_path, "w") as target:
-        times = frame_times(source) if video else None
+        times = frame_times(source, frames=frames) if video else None
         for name in source:
             if name == "acquisition":
                 acquisition = target.create_group(name)
@@ -137,9 +149,13 @@ def main() -> None:
     parser.add_argument("source", type=pathlib.Path, help="An NWB file of the Dandiset")
     parser.add_argument("target", type=pathlib.Path, help="Where to write the corrected file")
     parser.add_argument("--video", help="The combined video, relative to the NWB file, that replaces the segments")
+    parser.add_argument("--frames", type=int, help="The number of frames of the combined video")
     arguments = parser.parse_args()
-    arguments.target.parent.mkdir(parents=True, exist_ok=True)
-    repackage(source_path=arguments.source, target_path=arguments.target, video=arguments.video)
+    if arguments.video and not arguments.frames:
+        parser.error("--video needs --frames")
+    repackage(
+        source_path=arguments.source, target_path=arguments.target, video=arguments.video, frames=arguments.frames
+    )
 
 
 if __name__ == "__main__":
