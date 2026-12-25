@@ -1,10 +1,10 @@
 {
   "capsule": "fig1-food-sniff-sample",
   "exit_code": 0,
-  "started_at": "2026-12-25T04:55:02+00:00",
-  "finished_at": "2026-12-25T04:55:12+00:00",
-  "parent_commit": "d2670ce2266ee9b11fc0a8a4f87087ef90c9c055",
-  "commit": "4bc1083a47fd7b55623465fae0d90d6bf52d5f09",
+  "started_at": "2026-12-25T17:46:04+00:00",
+  "finished_at": "2026-12-25T17:46:21+00:00",
+  "parent_commit": "30e3cb1326809d0fd7d1c24f35072af0d4859685",
+  "commit": "a69ce66cf54ab643a700029a2c1b5d8566cb2c9d",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/fig1-food-sniff-sample/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun 4bc1083a47fd7b55623465fae0d90d6bf52d5f09",
+  "rerun": "datalad rerun a69ce66cf54ab643a700029a2c1b5d8566cb2c9d",
   "github_actions": null
 }

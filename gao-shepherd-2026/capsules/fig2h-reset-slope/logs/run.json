@@ -1,10 +1,10 @@
 {
   "capsule": "fig2h-reset-slope",
   "exit_code": 0,
-  "started_at": "2026-12-25T04:56:15+00:00",
-  "finished_at": "2026-12-25T04:56:25+00:00",
-  "parent_commit": "0267bc6811cfee759de6ead29e1a2b34f90e327c",
-  "commit": "a930347869a506188a63b9bfdf5aa666f50fa814",
+  "started_at": "2026-12-25T17:47:34+00:00",
+  "finished_at": "2026-12-25T17:47:48+00:00",
+  "parent_commit": "c8566ed4d561f4c9464e980012811867d15dc885",
+  "commit": "488eac56546fbda40dc7e02a6959d959f803ddc8",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/fig2h-reset-slope/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun a930347869a506188a63b9bfdf5aa666f50fa814",
+  "rerun": "datalad rerun 488eac56546fbda40dc7e02a6959d959f803ddc8",
   "github_actions": null
 }

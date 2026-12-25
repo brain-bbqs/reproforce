@@ -1,10 +1,10 @@
 {
   "capsule": "fig4d-sniff-inspiration-duration",
   "exit_code": 0,
-  "started_at": "2026-12-25T04:57:28+00:00",
-  "finished_at": "2026-12-25T04:57:38+00:00",
-  "parent_commit": "a78b30d420f0f77224a169baa92fe55b8ecf08c1",
-  "commit": "e8ff871fe224c1460bf69ee652879b5c8c246418",
+  "started_at": "2026-12-25T17:49:05+00:00",
+  "finished_at": "2026-12-25T17:49:20+00:00",
+  "parent_commit": "6e0c92de3f4c5cf89699954feed03ac8171c788d",
+  "commit": "1f6d4a6f27dbfee2ca70185401a6cd6ea3a54cb5",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/fig4d-sniff-inspiration-duration/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun e8ff871fe224c1460bf69ee652879b5c8c246418",
+  "rerun": "datalad rerun 1f6d4a6f27dbfee2ca70185401a6cd6ea3a54cb5",
   "github_actions": null
 }

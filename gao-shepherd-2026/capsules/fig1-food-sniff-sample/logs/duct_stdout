@@ -1,5 +1,3 @@
 run(ok): /home/user/reproforce (dataset) [bash gao-shepherd-2026/capsules/fig1-foo...]
-add(ok): gao-shepherd-2026/capsules/fig1-food-sniff-sample/derivatives/claims.json (file)
 add(ok): gao-shepherd-2026/capsules/fig1-food-sniff-sample/derivatives/claims.jsonld (file)
-add(ok): gao-shepherd-2026/capsules/fig1-food-sniff-sample/derivatives/sessions.tsv (file)
 save(ok): . (dataset)
