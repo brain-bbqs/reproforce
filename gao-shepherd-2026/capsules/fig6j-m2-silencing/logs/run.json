@@ -1,0 +1,27 @@
+{
+  "capsule": "fig6j-m2-silencing",
+  "exit_code": 0,
+  "started_at": "2026-12-25T04:57:39+00:00",
+  "finished_at": "2026-12-25T04:57:43+00:00",
+  "parent_commit": "130052ca5df91ef88cc556dc1c331814531b1fcc",
+  "commit": "0d4c85716467e6c0fe6169e888be3ad4c5145b88",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/fig6j-m2-silencing/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/fig6j-m2-silencing/code",
+      "gao-shepherd-2026/capsules/fig6j-m2-silencing/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/fig6j-m2-silencing/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 0d4c85716467e6c0fe6169e888be3ad4c5145b88",
+  "github_actions": null
+}

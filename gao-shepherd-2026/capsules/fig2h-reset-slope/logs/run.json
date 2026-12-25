@@ -1,0 +1,27 @@
+{
+  "capsule": "fig2h-reset-slope",
+  "exit_code": 0,
+  "started_at": "2026-12-25T04:56:15+00:00",
+  "finished_at": "2026-12-25T04:56:25+00:00",
+  "parent_commit": "4cb4c7b2035a71f6e20adb21e2c93ea6b3258bf6",
+  "commit": "2c5d378201bc48d60a287328a14e9d1f2c40bb6f",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/fig2h-reset-slope/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/fig2h-reset-slope/code",
+      "gao-shepherd-2026/capsules/fig2h-reset-slope/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/fig2h-reset-slope/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 2c5d378201bc48d60a287328a14e9d1f2c40bb6f",
+  "github_actions": null
+}
