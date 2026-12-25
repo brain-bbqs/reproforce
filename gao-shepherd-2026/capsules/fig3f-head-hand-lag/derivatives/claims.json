@@ -1,0 +1,82 @@
+{
+  "capsule": "fig3f-head-hand-lag",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "head-hand-lag": {
+      "statement": "The extremum of the head trajectory trails that of the hands by 15.2 +/- 9.4 ms (median +/- m.a.d.).",
+      "location": "Results, \"Hand and head movements are also tightly synchronized during food sniffs\"; Fig. 3F",
+      "value": 26.4,
+      "text": "26.4 ± 33.0 ms",
+      "unit": "ms",
+      "reported": {
+        "value": 15.2,
+        "mad": 9.4,
+        "unit": "ms"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within 10 ms of the reported lag, about its reported m.a.d. Qualitatively reproduced if the head still trails the hands by less than 50 ms.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "276 food sniffs of 6 mice. The extremum of each trajectory is taken within 250 ms of the minimum of the hand-nose distance, after a 30 ms running average (foodsniff.analyses.head_and_hand), and the median is that of the distribution that averages the mice.",
+      "detail": {
+        "mice": {
+          "msn01": {
+            "n": 35,
+            "median": 19.800000000017803,
+            "mad": 19.800000000017803
+          },
+          "msn02": {
+            "n": 31,
+            "median": 49.50000000004451,
+            "mad": 42.900000000038574
+          },
+          "msn04": {
+            "n": 66,
+            "median": 34.650000000031156,
+            "mad": 54.45000000004896
+          },
+          "msn05": {
+            "n": 115,
+            "median": 9.900000000008902,
+            "mad": 19.800000000017803
+          },
+          "msn06": {
+            "n": 20,
+            "median": 41.75000000001816,
+            "mad": 31.730000000013803
+          },
+          "msn07": {
+            "n": 9,
+            "median": 30.060000000013076,
+            "mad": 33.40000000001453
+          }
+        }
+      }
+    },
+    "head-hand-lag-spread": {
+      "statement": "The lag between the extrema of the head and hand trajectories has a median absolute deviation of 9.4 ms.",
+      "location": "Results, \"Hand and head movements are also tightly synchronized during food sniffs\"; Fig. 3F",
+      "value": 33.0,
+      "text": "33.0 ms",
+      "unit": "ms",
+      "reported": {
+        "value": 9.4,
+        "unit": "ms"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within 10 ms of the reported deviation.",
+        "outcome": "not reproduced"
+      },
+      "evidence": "276 food sniffs of 6 mice. The extremum of each trajectory is taken within 250 ms of the minimum of the hand-nose distance, after a 30 ms running average (foodsniff.analyses.head_and_hand), and the median is that of the distribution that averages the mice. The extremum of a single event's hand trajectory is often shallow, so its time scatters over the whole 100 ms search span."
+    }
+  }
+}
