@@ -1,0 +1,69 @@
+{
+  "capsule": "fig3e-head-share",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "head-share": {
+      "statement": "The head contributes 71 +/- 1 % of the trajectory during sniff events.",
+      "location": "Results, \"Hand and head movements are also tightly synchronized during food sniffs\"; Fig. 3E",
+      "value": 63.4,
+      "text": "63 ± 4 %",
+      "unit": "%",
+      "reported": {
+        "value": 71,
+        "spread": 1,
+        "unit": "%"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within 10 percentage points of the reported share. Qualitatively reproduced if the head contributes more than half.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The median over each mouse's food sniffs of hand / (hand + head), then the mean and SD over 6 mice (276 food sniffs). The paper does not say how it summarised across mice.",
+      "detail": {
+        "hand_share_percent_by_mouse": {
+          "msn01": 33.5,
+          "msn02": 37.5,
+          "msn04": 33.2,
+          "msn05": 45.0,
+          "msn06": 36.8,
+          "msn07": 33.8
+        }
+      }
+    },
+    "hand-share": {
+      "statement": "The hands contribute 29 +/- 1 % of the trajectory during sniff events.",
+      "location": "Results, \"Hand and head movements are also tightly synchronized during food sniffs\"; Fig. 3E",
+      "value": 36.6,
+      "text": "37 ± 4 %",
+      "unit": "%",
+      "reported": {
+        "value": 29,
+        "spread": 1,
+        "unit": "%"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within 10 percentage points of the reported share. Qualitatively reproduced if the head contributes more than half.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The median over each mouse's food sniffs of hand / (hand + head), then the mean and SD over 6 mice (276 food sniffs). The paper does not say how it summarised across mice.",
+      "detail": {
+        "hand_share_percent_by_mouse": {
+          "msn01": 33.5,
+          "msn02": 37.5,
+          "msn04": 33.2,
+          "msn05": 45.0,
+          "msn06": 36.8,
+          "msn07": 33.8
+        }
+      }
+    }
+  }
+}
