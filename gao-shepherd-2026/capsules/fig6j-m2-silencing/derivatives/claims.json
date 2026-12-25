@@ -1,0 +1,94 @@
+{
+  "capsule": "fig6j-m2-silencing",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "baseline-rate": {
+      "statement": "The baseline rate, averaged 2 s before and after photostimulation, is 36.6 +/- 13.3 events/min (median +/- m.a.d., n = 6 mice).",
+      "location": "Results, \"Motor cortex silencing blocks food sniffs\"; Fig. 6I and 6J",
+      "value": 11.5,
+      "text": "11.5 ± 7.7 events/min",
+      "unit": "events/min",
+      "reported": {
+        "value": 36.6,
+        "mad": 13.3,
+        "unit": "events/min",
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within the reported m.a.d. of the reported median. Qualitatively reproduced if every mouse sniffs less during photostimulation and the signed-rank test is below 0.05.",
+        "outcome": "not reproduced"
+      },
+      "evidence": "85 trains of 2 s photostimulation (50 Hz, 5 ms pulses, from the laser channel of DigitalInput) of 6 mice, kept as the authors' notebook keeps them: at least 4 s from other trains and 2 s inside the food-handling window. As in that notebook, the rate of a train is the number of food sniffs in its 2 s times 30, the baseline is the mean of the same for the 2 s before and the 2 s after, and a mouse's rate is the mean over its trains (foodsniff.analyses.train_rates).",
+      "detail": {
+        "mice": {
+          "vg02": 3.3,
+          "vg03": 58.1,
+          "vg04": 4.3,
+          "vg05": 5.0,
+          "vg06": 18.0,
+          "vg07": 24.1
+        }
+      }
+    },
+    "photostimulation-rate": {
+      "statement": "The rate during photostimulation is 4.2 +/- 2.3 events/min (median +/- m.a.d., n = 6 mice).",
+      "location": "Results, \"Motor cortex silencing blocks food sniffs\"; Fig. 6I and 6J",
+      "value": 4.1,
+      "text": "4.1 ± 3.8 events/min",
+      "unit": "events/min",
+      "reported": {
+        "value": 4.2,
+        "mad": 2.3,
+        "unit": "events/min",
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within the reported m.a.d. of the reported median. Qualitatively reproduced if every mouse sniffs less during photostimulation and the signed-rank test is below 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "85 trains of 2 s photostimulation (50 Hz, 5 ms pulses, from the laser channel of DigitalInput) of 6 mice, kept as the authors' notebook keeps them: at least 4 s from other trains and 2 s inside the food-handling window. As in that notebook, the rate of a train is the number of food sniffs in its 2 s times 30, the baseline is the mean of the same for the 2 s before and the 2 s after, and a mouse's rate is the mean over its trains (foodsniff.analyses.train_rates).",
+      "detail": {
+        "mice": {
+          "vg02": 0.0,
+          "vg03": 7.5,
+          "vg04": 0.0,
+          "vg05": 5.0,
+          "vg06": 9.0,
+          "vg07": 3.2
+        }
+      }
+    },
+    "silencing-suppresses-food-sniffs": {
+      "statement": "Food sniffs nearly cease during photostimulation of secondary motor cortex (W = 0, P = 0.031).",
+      "location": "Results, \"Motor cortex silencing blocks food sniffs\"; Fig. 6I and 6J",
+      "text": "W = 0, P = 0.062",
+      "test": {
+        "name": "Wilcoxon signed-rank test, two-sided",
+        "W": 0.0,
+        "p": 0.0625,
+        "n": 6,
+        "criterion": "every mouse sniffs less during photostimulation and p is below 0.05"
+      },
+      "supported": false,
+      "reported": {
+        "W": 0,
+        "p": 0.031,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the test supports the statement.",
+        "outcome": "not reproduced"
+      },
+      "evidence": "85 trains of 2 s photostimulation (50 Hz, 5 ms pulses, from the laser channel of DigitalInput) of 6 mice, kept as the authors' notebook keeps them: at least 4 s from other trains and 2 s inside the food-handling window. As in that notebook, the rate of a train is the number of food sniffs in its 2 s times 30, the baseline is the mean of the same for the 2 s before and the 2 s after, and a mouse's rate is the mean over its trains (foodsniff.analyses.train_rates)."
+    }
+  }
+}
