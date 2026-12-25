@@ -58,19 +58,23 @@ def audit(path: pathlib.Path, /) -> dict:
                 row["second_analog_spread"] = spread(data[:, 1])
                 row["second_analog_correlation"] = float(numpy.corrcoef(data[::step, 0], data[::step, 1])[0, 1])
         row["digital_layout"] = layout(digital["data"].shape) if digital else "n/a"
-        row["digital_channels"] = row["laser_pulses"] = row["third_digital_pulses"] = "n/a"
+        row["digital_channels"] = row["exposure_edges"] = row["laser_pulses"] = row["third_digital_pulses"] = "n/a"
         if digital:
             data = foodsniff.nwb.time_first(digital["data"][()])
-            rises = (numpy.diff(data.astype(numpy.int8), axis=0) == 1).sum(axis=0)
+            steps = numpy.diff(data.astype(numpy.int8), axis=0)
+            rises = (steps == 1).sum(axis=0)
             row["digital_channels"] = data.shape[1]
+            row["exposure_edges"] = int((steps[:, foodsniff.nwb.EXPOSURE_CHANNEL] == -1).sum())
             row["laser_pulses"] = int(rises[1])
             row["third_digital_pulses"] = int(rises[2]) if data.shape[1] > 2 else "n/a"
         videos = [name for name in acquisition if name not in ("AnalogInput", "DigitalInput")]
         row["video_files"] = row["video_paths_with_backslash"] = row["video_timestamps"] = "n/a"
+        row["video_format"] = "n/a"
         if videos:
             series = acquisition[videos[0]]
             names = [foodsniff.nwb.text(name) for name in series["external_file"][()]]
             row["video_files"] = len(names)
+            row["video_format"] = "/".join(sorted({pathlib.PurePosixPath(name).suffix.lstrip(".") for name in names}))
             row["video_paths_with_backslash"] = sum("\\" in name for name in names)
             row["video_timestamps"] = int(series["timestamps"].shape[0]) if "timestamps" in series else "n/a"
         row["pose_frames"] = row["pose_clock"] = row["pose_dimensions"] = "n/a"

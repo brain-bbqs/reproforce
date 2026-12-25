@@ -22,6 +22,8 @@ DANDISET = "000463"
 BACKUP = "000696"
 PROBED = "codec_name,profile,pix_fmt,width,height,r_frame_rate,nb_frames,duration"
 PROBES = 8
+# The originals are raw frames of 480 by 480 pixels in one of three layouts, told apart by the bytes a frame takes.
+RAW_FORMATS = {"8-bit with a grey palette": 230400, "I420": 345600, "24-bit BGR": 691200}
 
 
 def probe(url: str, /) -> dict:
@@ -34,6 +36,23 @@ def probe(url: str, /) -> dict:
 
 def folder_of(path: str, /) -> str:
     return str(pathlib.PurePosixPath(path).parent)
+
+
+def raw_format(*, segment_bytes: int, frames: int) -> str:
+    """The layout of the original frames, from how many bytes of the segments there are for each frame."""
+    each = segment_bytes / frames
+    name = min(RAW_FORMATS, key=lambda name: abs(RAW_FORMATS[name] - each))
+    return name if abs(RAW_FORMATS[name] - each) < 0.01 * each else "unknown"
+
+
+def pose_frames() -> dict[str, str]:
+    """The rows of pose estimation of each session, from ``audit.tsv`` where that has been written."""
+    table = HERE / "audit.tsv"
+    if not table.exists():
+        return {}
+    with table.open(newline="") as file:
+        rows = {row["path"].removesuffix(".nwb"): row["pose_frames"] for row in csv.DictReader(file, delimiter="\t")}
+    return rows
 
 
 def main() -> None:
@@ -49,6 +68,7 @@ def main() -> None:
         streams = dict(zip(urls, pool.map(probe, urls.values())))
 
     rows = []
+    pose = pose_frames()
     for folder in sorted(segments):
         row = {
             "session": folder,
@@ -64,6 +84,8 @@ def main() -> None:
                     "video_bytes": asset["size"],
                     "video_sha256": asset["metadata"]["digest"]["dandi:sha2-256"],
                     "frames": int(stream["nb_frames"]),
+                    "pose_frames": pose.get(folder, "n/a"),
+                    "segment_format": raw_format(segment_bytes=row["segment_bytes"], frames=int(stream["nb_frames"])),
                     "frame_rate": stream["r_frame_rate"],
                     "seconds": f"{float(stream['duration']):.6g}",
                     "codec": f"{stream['codec_name']} {stream['profile']} {stream['pix_fmt']}",
