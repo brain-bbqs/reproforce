@@ -1,0 +1,150 @@
+{
+  "capsule": "fig2h-reset-slope",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "slope-before-preceding": {
+      "statement": "The slope of cophase on phase is -0.98 +/- 0.14 (median +/- m.a.d.) at cycle -2.",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2G and 2H",
+      "value": -0.953,
+      "text": "-0.95 ± 0.13",
+      "unit": null,
+      "reported": {
+        "value": -0.98,
+        "mad": 0.14,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the median across mice is within 0.15 of the reported one. Qualitatively reproduced if the slope is below -0.5 two cycles before the food sniff and within 0.3 of zero from the food-sniff cycle on.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice, 254 food sniffs), phase and cophase as in foodsniff.analyses.reset_coordinates. regressions.tsv holds every mouse and cycle.",
+      "detail": {
+        "mice": [
+          -0.7171,
+          -0.9786,
+          -1.1181,
+          -1.363,
+          -0.8535,
+          -0.9272
+        ],
+        "mad": 0.132
+      }
+    },
+    "slope-food-sniff": {
+      "statement": "The slope of cophase on phase is -0.07 +/- 0.04 (median +/- m.a.d.) at cycle 0.",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2G and 2H",
+      "value": -0.071,
+      "text": "-0.07 ± 0.04",
+      "unit": null,
+      "reported": {
+        "value": -0.07,
+        "mad": 0.04,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the median across mice is within 0.15 of the reported one. Qualitatively reproduced if the slope is below -0.5 two cycles before the food sniff and within 0.3 of zero from the food-sniff cycle on.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice, 254 food sniffs), phase and cophase as in foodsniff.analyses.reset_coordinates. regressions.tsv holds every mouse and cycle.",
+      "detail": {
+        "mice": [
+          -0.0246,
+          -0.0857,
+          -0.1093,
+          -0.1576,
+          -0.0277,
+          -0.0558
+        ],
+        "mad": 0.041
+      }
+    },
+    "slope-first-after": {
+      "statement": "The slope of cophase on phase is -0.06 +/- 0.13 (median +/- m.a.d.) at cycle 1.",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2G and 2H",
+      "value": -0.166,
+      "text": "-0.17 ± 0.07",
+      "unit": null,
+      "reported": {
+        "value": -0.06,
+        "mad": 0.13,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the median across mice is within 0.15 of the reported one. Qualitatively reproduced if the slope is below -0.5 two cycles before the food sniff and within 0.3 of zero from the food-sniff cycle on.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice, 254 food sniffs), phase and cophase as in foodsniff.analyses.reset_coordinates. regressions.tsv holds every mouse and cycle.",
+      "detail": {
+        "mice": [
+          -0.2526,
+          0.2055,
+          -0.1102,
+          -0.2277,
+          -0.2228,
+          0.0757
+        ],
+        "mad": 0.074
+      }
+    },
+    "slope-second-after": {
+      "statement": "The slope of cophase on phase is -0.03 +/- 0.16 (median +/- m.a.d.) at cycle 2.",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2G and 2H",
+      "value": -0.056,
+      "text": "-0.06 ± 0.14",
+      "unit": null,
+      "reported": {
+        "value": -0.03,
+        "mad": 0.16,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the median across mice is within 0.15 of the reported one. Qualitatively reproduced if the slope is below -0.5 two cycles before the food sniff and within 0.3 of zero from the food-sniff cycle on.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice, 254 food sniffs), phase and cophase as in foodsniff.analyses.reset_coordinates. regressions.tsv holds every mouse and cycle.",
+      "detail": {
+        "mice": [
+          0.0547,
+          0.2769,
+          -0.1803,
+          -0.224,
+          -0.1658,
+          0.0898
+        ],
+        "mad": 0.135
+      }
+    },
+    "slope-changes-at-food-sniff": {
+      "statement": "The slope changes from close to -1 to about 0 when the food sniff occurs (W = 0, P = 0.031).",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2G and 2H",
+      "text": "W = 0, P = 0.031",
+      "test": {
+        "name": "Wilcoxon signed-rank test, two-sided",
+        "W": 0.0,
+        "p": 0.03125,
+        "n": 6,
+        "criterion": "p below 0.05, between the slopes two cycles before the food sniff and at the food-sniff cycle"
+      },
+      "supported": true,
+      "reported": {
+        "W": 0,
+        "p": 0.031,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the test is significant at 0.05, as reported.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice, 254 food sniffs), phase and cophase as in foodsniff.analyses.reset_coordinates. regressions.tsv holds every mouse and cycle."
+    }
+  }
+}
