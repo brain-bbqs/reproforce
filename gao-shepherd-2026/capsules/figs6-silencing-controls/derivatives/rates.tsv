@@ -1,0 +1,5 @@
+subject	cohort	trains	off_rate_per_min	on_rate_per_min
+vgc00	VGAT-control	8	5.625	11.25
+vgc01	VGAT-control	15	7	16
+vgm100	VGAT-M1	14	10.71428571	6.428571429
+vgm101	VGAT-M1	11	5.454545455	5.454545455
