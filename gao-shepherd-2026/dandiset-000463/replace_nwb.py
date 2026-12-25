@@ -13,10 +13,9 @@ import argparse
 import json
 import pathlib
 
+import archive
 import dandi.dandiapi
 import h5py
-
-import archive
 import reencode_videos
 import repackage
 
