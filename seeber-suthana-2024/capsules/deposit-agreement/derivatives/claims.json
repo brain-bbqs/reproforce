@@ -1,0 +1,62 @@
+{
+  "capsule": "deposit-agreement",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "values-kept": {
+      "statement": "Every array of the deposit that the NWB file holds has the deposit's values.",
+      "location": "Data availability; Source Data Figs. 3 and 4; Zenodo 10.5281/zenodo.13743052",
+      "text": "48 of 48 arrays identical, 1,735,747 values",
+      "test": {
+        "name": "largest absolute difference between each array of the deposit and its copy in the NWB file",
+        "arrays_compared": 48,
+        "arrays_identical": 48,
+        "values_identical": 1735747,
+        "arrays_differing": []
+      },
+      "supported": true,
+      "reported": {
+        "text": "the Dandiset is a conversion of the deposit"
+      },
+      "agreement": {
+        "criterion": "Reproduced if every array compared is identical, bit for bit. Qualitatively reproduced if every difference is below 1e-9. Not reproduced otherwise.",
+        "outcome": "reproduced"
+      },
+      "evidence": "navigation.agreement.MAPPING names where each variable of the deposit lies in the file. The group mean walks (left_track, right_track) are not stored: they are derived from the walks of the five participants as the deposit's plot_Figure2.m derives them, and compared too. Complex errors are stored as two real columns."
+    },
+    "arrays-present": {
+      "statement": "The NWB file holds every array of the deposit.",
+      "location": "Data availability; Source Data Figs. 3 and 4; Zenodo 10.5281/zenodo.13743052",
+      "value": 48,
+      "text": "48 of 54; absent: Ctrl_recon_L, Ctrl_recon_R, P4_turn_left, P4_turn_right, seg_left, seg_right",
+      "unit": "arrays",
+      "reported": {
+        "value": 54,
+        "unit": "arrays"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the file holds every variable of the deposit's four MAT files. Qualitatively reproduced if it holds every variable that a number or test of the paper rests on. Not reproduced otherwise.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The absent variables are the turn samples of the example participant (the vertical lines of Fig. 2b), the samples that bound the segments of each route, and the control condition's reconstruction along the routes, which the deposit's scripts load and do not plot. No number of the paper rests on them. A capsule that needs turn times derives them from the walks.",
+      "detail": {
+        "absent": [
+          "data_2.mat:P4_turn_left",
+          "data_2.mat:P4_turn_right",
+          "data_4.mat:Ctrl_recon_L",
+          "data_4.mat:Ctrl_recon_R",
+          "data_4.mat:seg_left",
+          "data_4.mat:seg_right"
+        ]
+      }
+    }
+  }
+}
