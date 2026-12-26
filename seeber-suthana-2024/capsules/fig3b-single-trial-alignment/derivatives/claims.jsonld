@@ -1,0 +1,54 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/seeber-suthana-2024/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1038/s41562-025-02119-3",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Human neural dynamics of real-world and imagined navigation"
+    },
+    {
+      "@id": "reproforce:fig3b-single-trial-alignment#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule fig3b-single-trial-alignment",
+      "prov:used": [
+        {
+          "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-group/sub-group.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ca5/63a/ca563ad5-7f29-4c90-8df5-a23a5446ea13",
+      "schema:sha256": "7d5cf520790956e8094e90f446ba69abbc0a7c533793a6dc8629031604175a44",
+      "schema:contentSize": 13604855,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000479/draft"
+      }
+    },
+    {
+      "@id": "reproforce:fig3b-single-trial-alignment#single-trial-alignment",
+      "@type": "schema:Claim",
+      "schema:text": "Theta bouts exhibited task-related alignment across trials.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Theta dynamics during real-world navigation\"; Fig. 3b",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig3b-single-trial-alignment#run"
+      },
+      "schema:reviewRating": "qualitatively reproduced",
+      "schema:reviewBody": "The paper gives no number for the example. Qualitatively reproduced if the temporal consistency of the example trials exceeds that of 95% of sets of trials shifted in time at random.",
+      "schema:description": "The file holds the theta of 35 time-warped trials of one channel of participant 4, and does not say which channel or route. The temporal consistency the file holds for that participant's four channels in real-world navigation is 0.27, 0.22, 0.10, 0.26, over the trials of both routes, so none need equal the value computed here.",
+      "schema:result": "supported",
+      "schema:claimReviewed": "{\"text\": \"theta bouts align across trials\"}"
+    }
+  ]
+}
