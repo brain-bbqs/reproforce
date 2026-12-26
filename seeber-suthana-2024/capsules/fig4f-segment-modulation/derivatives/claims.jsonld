@@ -1,0 +1,71 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/seeber-suthana-2024/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1038/s41562-025-02119-3",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Human neural dynamics of real-world and imagined navigation"
+    },
+    {
+      "@id": "reproforce:fig4f-segment-modulation#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule fig4f-segment-modulation",
+      "prov:used": [
+        {
+          "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-group/sub-group.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ca5/63a/ca563ad5-7f29-4c90-8df5-a23a5446ea13",
+      "schema:sha256": "7d5cf520790956e8094e90f446ba69abbc0a7c533793a6dc8629031604175a44",
+      "schema:contentSize": 13604855,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000479/draft"
+      }
+    },
+    {
+      "@id": "reproforce:fig4f-segment-modulation#sinusoidal-modulation",
+      "@type": "schema:Claim",
+      "schema:text": "Theta dynamics as a function of relative position within a segment roughly follow a cosine or -sine wave pattern.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Reconstructing imagined positions\"; Fig. 4f",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig4f-segment-modulation#run"
+      },
+      "schema:reviewRating": "qualitatively reproduced",
+      "schema:reviewBody": "The paper gives no number. Qualitatively reproduced if a cosine and a -sine of relative position together explain at least half of the modulation in the median channel.",
+      "schema:description": "The file holds theta at 181 relative positions of a segment for each of the 18 channels.",
+      "schema:result": "supported",
+      "schema:claimReviewed": "{\"text\": \"roughly following a cosine or -sine wave pattern\"}"
+    },
+    {
+      "@id": "reproforce:fig4f-segment-modulation#varying-peak-positions",
+      "@type": "schema:Claim",
+      "schema:text": "Distinct recording electrodes exhibited peak activations at slightly varying positions within a route segment.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Reconstructing imagined positions\"; Fig. 4f",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig4f-segment-modulation#run"
+      },
+      "schema:reviewRating": "qualitatively reproduced",
+      "schema:reviewBody": "The paper gives no number. Qualitatively reproduced if the preferred positions of the channels differ and yet concentrate around one position of the segment (Rayleigh test at 0.05).",
+      "schema:description": "A channel's preferred position is the phase of the cosine and -sine fitted to its modulation. Position 100% is the turn that ends a segment.",
+      "schema:result": "supported",
+      "schema:claimReviewed": "{\"text\": \"peaks at slightly varying positions\"}"
+    }
+  ]
+}

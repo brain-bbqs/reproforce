@@ -1,0 +1,56 @@
+{
+  "capsule": "fig4f-segment-modulation",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "sinusoidal-modulation": {
+      "statement": "Theta dynamics as a function of relative position within a segment roughly follow a cosine or -sine wave pattern.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4f",
+      "text": "a cosine and a -sine explain a median 52% of a channel's modulation, and at least half of it in 10 of 18 channels",
+      "test": {
+        "name": "variance of each channel's theta over relative position that the first harmonic explains",
+        "median_variance_explained": 0.519,
+        "channels_at_least_half": 10,
+        "channels": 18
+      },
+      "supported": true,
+      "reported": {
+        "text": "roughly following a cosine or -sine wave pattern"
+      },
+      "agreement": {
+        "criterion": "The paper gives no number. Qualitatively reproduced if a cosine and a -sine of relative position together explain at least half of the modulation in the median channel.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds theta at 181 relative positions of a segment for each of the 18 channels."
+    },
+    "varying-peak-positions": {
+      "statement": "Distinct recording electrodes exhibited peak activations at slightly varying positions within a route segment.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4f",
+      "text": "preferred positions centre on 81% of a segment with a circular SD of 49 degrees; Rayleigh P = 0.00018",
+      "test": {
+        "name": "Rayleigh test that the channels' preferred positions are not uniform around the segment, and their circular spread",
+        "mean_preferred_position_percent": 81.3,
+        "resultant_length": 0.693,
+        "circular_sd_degrees": 49.1,
+        "p": 0.00017762089301247026
+      },
+      "supported": true,
+      "reported": {
+        "text": "peaks at slightly varying positions"
+      },
+      "agreement": {
+        "criterion": "The paper gives no number. Qualitatively reproduced if the preferred positions of the channels differ and yet concentrate around one position of the segment (Rayleigh test at 0.05).",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "A channel's preferred position is the phase of the cosine and -sine fitted to its modulation. Position 100% is the turn that ends a segment."
+    }
+  }
+}
