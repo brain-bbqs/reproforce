@@ -5,7 +5,8 @@ Everything is copied as it is, object IDs included, except:
 
 - ``acquisition/AnalogInput/data`` and ``acquisition/DigitalInput/data`` are stored with time as the first axis,
   as NWB requires, where the Dandiset stores channels first. Their descriptions say "Column" where they said "Row",
-  and the third digital channel is no longer also called "Row 2".
+  the third digital channel is no longer also called "Row 2", and a description names only the channels its series
+  holds: one, without a column number, for the analog series of one channel, and two for the digital series of two;
 - both arrays are chunked and compressed with gzip, which they were not;
 - the paths in ``external_file`` of the ``ImageSeries`` use forward slashes, so that they resolve on every system;
 - with ``--video``, the ``ImageSeries`` names that one combined video in place of its segments, with one timestamp
@@ -21,6 +22,7 @@ Nothing is dropped, renamed or reinterpreted. What needs the authors' word is li
 import argparse
 import datetime
 import pathlib
+import re
 
 import h5py
 import numpy
@@ -29,10 +31,23 @@ SERIES = ("AnalogInput", "DigitalInput")
 FRAME_RATE = 300.0
 POSE = "processing/behavior/PoseEstimationDeepLabCut"
 CHUNK_SAMPLES = 1 << 18
+NEXT_CHANNEL = re.compile(r"[,;]\s*Column (\d+):")
 
 
-def corrected_description(description: str, /) -> str:
+def corrected_description(description: str, /, *, shape: tuple[int, ...]) -> str:
+    """A series' description with "Column" for "Row", naming only the channels the series holds.
+
+    ``shape`` is that of the series' data with time first. Every file of the Dandiset describes two analog and
+    three digital channels, however many it holds. A series without a channel axis is described by its one channel
+    alone, with no column number.
+    """
     corrected = description.replace(";Row 2: miniscope", "; Row 3: miniscope").replace("Row ", "Column ")
+    channels = shape[1] if len(shape) > 1 else 1
+    absent = [match for match in NEXT_CHANNEL.finditer(corrected) if int(match[1]) > channels]
+    if absent:
+        corrected = corrected[: absent[0].start()]
+    if len(shape) == 1:
+        corrected = corrected.removeprefix("Column 1: ")
     return corrected
 
 
@@ -44,14 +59,14 @@ def copy_attributes(*, source: h5py.HLObject, target: h5py.HLObject) -> None:
 def copy_series(*, source: h5py.Group, target: h5py.Group) -> None:
     """A TimeSeries with its data time first, chunked and compressed, and everything else as it was."""
     copy_attributes(source=source, target=target)
-    if "description" in target.attrs:
-        target.attrs["description"] = corrected_description(str(source.attrs["description"]))
     for name in source:
         if name != "data":
             source.copy(name, target, name)
     data = source["data"][()]
     if data.ndim == 2 and data.shape[0] < data.shape[1]:
         data = numpy.ascontiguousarray(data.T)
+    if "description" in target.attrs:
+        target.attrs["description"] = corrected_description(str(source.attrs["description"]), shape=data.shape)
     chunks = (min(CHUNK_SAMPLES, data.shape[0]), *data.shape[1:])
     written = target.create_dataset(
         "data", data=data, chunks=chunks, compression="gzip", compression_opts=4, shuffle=True

@@ -7,10 +7,12 @@ are now. For each path in both, this script walks the two HDF5 trees and writes 
 The differences it expects are those ``repackage.py`` makes:
 
 - ``acquisition/AnalogInput/data`` and ``acquisition/DigitalInput/data`` hold the same values with time first;
-- the descriptions of those two series say "Column" where they said "Row";
+- the descriptions of those two series say "Column" where they said "Row", and name only the channels held;
 - the ``ImageSeries`` names its video files with forward slashes, or names the one combined video from frame 0
   with a time for every frame in place of a time for every segment;
-- ``file_create_date`` has one more entry.
+- ``file_create_date`` has one more entry;
+- a file with laser pulses has the two tables of ``add_stimulation_events.py`` under ``intervals``, whose times
+  this script derives again from the laser channel of the original file.
 
 The original files are no longer assets of the Dandiset, so the comparison needs them in the cache of
 ``foodsniff.dandiset`` already; a file missing from it is reported as not compared. Run from the repository root:
@@ -32,6 +34,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 SERIES_DATA = tuple(f"/acquisition/{name}/data" for name in repackage.SERIES)
 SERIES_GROUPS = tuple(f"/acquisition/{name}" for name in repackage.SERIES)
 VIDEO_CLOCK = ("timestamps", "starting_time")
+TRAINS, PULSES = "/intervals/optogenetic_stimulation", "/intervals/optogenetic_pulses"
+LASER_CHANNEL = 1
+TRAIN_BREAK = 1.5
 
 
 def members(file: h5py.File, /) -> dict[str, h5py.HLObject]:
@@ -74,8 +79,13 @@ def compare(*, original_path: pathlib.Path, replaced_path: pathlib.Path) -> dict
         before, after = members(original), members(replaced)
         video = image_series(original)
         clock = {f"{video}/{name}" for name in VIDEO_CLOCK} if video else set()
+        stimulation = stimulation_row(original=original, replaced=replaced)
+        events = {path for path in after if path == "/intervals" or path.startswith((f"{TRAINS}/", f"{PULSES}/"))}
+        events |= {TRAINS, PULSES}
+        expected = clock | (events if stimulation["stimulation_pulses"] != "n/a" else set())
         differences += [f"missing {path}" for path in sorted(set(before) - set(after) - clock)]
-        differences += [f"added {path}" for path in sorted(set(after) - set(before) - clock)]
+        differences += [f"added {path}" for path in sorted(set(after) - set(before) - expected)]
+        differences += stimulation.pop("problems")
         datasets = attributes = 0
         for path in sorted(set(before) & set(after)):
             old, new = before[path], after[path]
@@ -87,7 +97,8 @@ def compare(*, original_path: pathlib.Path, replaced_path: pathlib.Path) -> dict
                 first = comparable(original, old.attrs[name])
                 second = comparable(replaced, new.attrs[name])
                 if path in SERIES_GROUPS and name == "description":
-                    first = numpy.asarray(repackage.corrected_description(str(first)))
+                    shape = new["data"].shape
+                    first = numpy.asarray(repackage.corrected_description(str(first), shape=shape))
                     second = numpy.asarray(str(second))
                 if path == f"{video}/external_file" and name == "starting_frame":
                     continue
@@ -115,7 +126,55 @@ def compare(*, original_path: pathlib.Path, replaced_path: pathlib.Path) -> dict
                 differences.append(f"dataset {path}")
         row = {"datasets_compared": datasets, "attributes_compared": attributes}
         row.update(video_row(original=original, replaced=replaced, series=video))
+        row.update(stimulation)
     row["differences"] = "; ".join(differences) if differences else "none"
+    return row
+
+
+def stimulation_row(*, original: h5py.File, replaced: h5py.File) -> dict:
+    """How many laser trains and pulses the replaced file tabulates, and how that departs from the original's laser.
+
+    The pulses are found again here, in the laser channel of the original file: each must be a row of the table of
+    pulses, and the table of trains must cut them where they pause and nowhere else.
+    """
+    row = {"stimulation_trains": "n/a", "stimulation_pulses": "n/a", "problems": []}
+    digital = original.get("acquisition/DigitalInput")
+    data = foodsniff.nwb.time_first(digital["data"][()]) if digital is not None else numpy.empty((0, 0))
+    if data.shape[1] <= LASER_CHANNEL:
+        return row
+    steps = numpy.diff(data[:, LASER_CHANNEL].astype(numpy.int8))
+    rate, start = float(digital["starting_time"].attrs["rate"]), float(digital["starting_time"][()])
+    rises = start + (numpy.flatnonzero(steps == 1) + 1) / rate
+    falls = start + (numpy.flatnonzero(steps == -1) + 1) / rate
+    if len(rises) == 0:
+        return row
+    row["stimulation_pulses"] = len(rises)
+    if TRAINS not in replaced or PULSES not in replaced:
+        row["problems"].append("laser pulses without tables of them")
+        return row
+    trains, pulses = replaced[TRAINS], replaced[PULSES]
+    row["stimulation_trains"] = len(trains["start_time"])
+    if not (numpy.array_equal(pulses["start_time"][()], rises) and numpy.array_equal(pulses["stop_time"][()], falls)):
+        row["problems"].append("the table of pulses is not the laser's rises and falls")
+        return row
+    intervals = numpy.diff(rises)
+    first = numpy.concatenate([[0], numpy.flatnonzero(intervals > TRAIN_BREAK * numpy.median(intervals)) + 1])
+    last = numpy.concatenate([first[1:] - 1, [len(rises) - 1]])
+    checks = {
+        "start_time": numpy.array_equal(trains["start_time"][()], rises[first]),
+        "stop_time": numpy.array_equal(trains["stop_time"][()], falls[last]),
+        "number_of_pulses": numpy.array_equal(trains["number_of_pulses"][()], last - first + 1),
+        "train of each pulse": numpy.array_equal(
+            pulses["train"][()], numpy.repeat(numpy.arange(len(first)), last - first + 1)
+        ),
+        "pulse_width": numpy.allclose(
+            trains["pulse_width"][()], [numpy.median(falls[a : b + 1] - rises[a : b + 1]) for a, b in zip(first, last)]
+        ),
+        "pulse_frequency": numpy.allclose(
+            trains["pulse_frequency"][()], (last - first) / (rises[last] - rises[first]), equal_nan=True
+        ),
+    }
+    row["problems"] += [f"the table of trains differs in {name}" for name, good in checks.items() if not good]
     return row
 
 
