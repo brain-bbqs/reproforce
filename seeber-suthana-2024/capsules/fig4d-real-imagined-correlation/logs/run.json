@@ -1,0 +1,28 @@
+{
+  "capsule": "fig4d-real-imagined-correlation",
+  "exit_code": 0,
+  "started_at": "2026-12-26T19:16:44+00:00",
+  "finished_at": "2026-12-26T19:16:46+00:00",
+  "parent_commit": "51bd41bb6de9f67a49c030e2bbd1bb5a7a959eca",
+  "commit": "ef80ce2a11a48c77addc23a6d0609f704407f1f2",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash seeber-suthana-2024/capsules/fig4d-real-imagined-correlation/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "seeber-suthana-2024/capsules/fig4d-real-imagined-correlation/code",
+      "seeber-suthana-2024/capsules/fig4d-real-imagined-correlation/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/fig4d-real-imagined-correlation/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun ef80ce2a11a48c77addc23a6d0609f704407f1f2",
+  "github_actions": null
+}

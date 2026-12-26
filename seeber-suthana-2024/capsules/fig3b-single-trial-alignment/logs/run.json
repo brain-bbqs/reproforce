@@ -1,0 +1,28 @@
+{
+  "capsule": "fig3b-single-trial-alignment",
+  "exit_code": 0,
+  "started_at": "2026-12-26T19:16:16+00:00",
+  "finished_at": "2026-12-26T19:16:33+00:00",
+  "parent_commit": "8e0d2da0c2ad466f19d08637807f2876c7b1715d",
+  "commit": "0dc798d04d702dc59a7cc1b27dc27d488ba50d8e",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash seeber-suthana-2024/capsules/fig3b-single-trial-alignment/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "seeber-suthana-2024/capsules/fig3b-single-trial-alignment/code",
+      "seeber-suthana-2024/capsules/fig3b-single-trial-alignment/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/fig3b-single-trial-alignment/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 0dc798d04d702dc59a7cc1b27dc27d488ba50d8e",
+  "github_actions": null
+}

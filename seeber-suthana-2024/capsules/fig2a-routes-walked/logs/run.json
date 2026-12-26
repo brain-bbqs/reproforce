@@ -1,0 +1,28 @@
+{
+  "capsule": "fig2a-routes-walked",
+  "exit_code": 0,
+  "started_at": "2026-12-26T19:16:08+00:00",
+  "finished_at": "2026-12-26T19:16:09+00:00",
+  "parent_commit": "5032ffa939bbae1f0b69605174acc1df62918436",
+  "commit": "7452c004e333e439c9929ff578be3155f6117a05",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash seeber-suthana-2024/capsules/fig2a-routes-walked/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "seeber-suthana-2024/capsules/fig2a-routes-walked/code",
+      "seeber-suthana-2024/capsules/fig2a-routes-walked/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/fig2a-routes-walked/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 7452c004e333e439c9929ff578be3155f6117a05",
+  "github_actions": null
+}

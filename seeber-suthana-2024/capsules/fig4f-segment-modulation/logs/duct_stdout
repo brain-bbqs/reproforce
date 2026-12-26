@@ -1,0 +1,5 @@
+run(ok): /home/user/reproforce (dataset) [bash seeber-suthana-2024/capsules/fig4f-...]
+add(ok): seeber-suthana-2024/capsules/fig4f-segment-modulation/derivatives/claims.json (file)
+add(ok): seeber-suthana-2024/capsules/fig4f-segment-modulation/derivatives/claims.jsonld (file)
+add(ok): seeber-suthana-2024/capsules/fig4f-segment-modulation/derivatives/segment_modulation.tsv (file)
+save(ok): . (dataset)

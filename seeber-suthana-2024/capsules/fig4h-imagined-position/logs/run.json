@@ -1,0 +1,28 @@
+{
+  "capsule": "fig4h-imagined-position",
+  "exit_code": 0,
+  "started_at": "2026-12-26T19:17:06+00:00",
+  "finished_at": "2026-12-26T19:17:18+00:00",
+  "parent_commit": "72c592ade803f67fd920bd4a795261a8af35916a",
+  "commit": "5a11715a77daa2e8c6bbd5c01c6b52599f16207f",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash seeber-suthana-2024/capsules/fig4h-imagined-position/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "seeber-suthana-2024/capsules/fig4h-imagined-position/code",
+      "seeber-suthana-2024/capsules/fig4h-imagined-position/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/fig4h-imagined-position/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 5a11715a77daa2e8c6bbd5c01c6b52599f16207f",
+  "github_actions": null
+}

@@ -1,28 +1,11 @@
 {
   "capsule": "methods-participants",
   "exit_code": 0,
-  "started_at": "2026-12-26T19:15:58+00:00",
-  "finished_at": "2026-12-26T19:15:59+00:00",
-  "parent_commit": "72185fc10cb0fb70b05a3774b00c4be258ad1094",
-  "commit": "020ae8dec17354e835590357a4fc45f46b4c1704",
-  "datalad_run_record": {
-    "chain": [],
-    "cmd": "bash seeber-suthana-2024/capsules/methods-participants/code/run.sh",
-    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
-    "exit": 0,
-    "extra_inputs": [],
-    "inputs": [
-      "seeber-suthana-2024/capsules/methods-participants/code",
-      "seeber-suthana-2024/capsules/methods-participants/sourcedata",
-      "seeber-suthana-2024/code/navigation",
-      "seeber-suthana-2024/code/stamped",
-      "seeber-suthana-2024/project.json"
-    ],
-    "outputs": [
-      "seeber-suthana-2024/capsules/methods-participants/derivatives"
-    ],
-    "pwd": "."
-  },
-  "rerun": "datalad rerun 020ae8dec17354e835590357a4fc45f46b4c1704",
+  "started_at": "2026-12-26T19:17:19+00:00",
+  "finished_at": "2026-12-26T19:17:20+00:00",
+  "parent_commit": "5a11715a77daa2e8c6bbd5c01c6b52599f16207f",
+  "commit": null,
+  "datalad_run_record": null,
+  "rerun": null,
   "github_actions": null
 }

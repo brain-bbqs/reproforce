@@ -1,0 +1,28 @@
+{
+  "capsule": "deposit-agreement",
+  "exit_code": 0,
+  "started_at": "2026-12-26T19:16:06+00:00",
+  "finished_at": "2026-12-26T19:16:07+00:00",
+  "parent_commit": "0ca8098cf0e44a79a40a52738c8398e9ce234b96",
+  "commit": "5032ffa939bbae1f0b69605174acc1df62918436",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash seeber-suthana-2024/capsules/deposit-agreement/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "seeber-suthana-2024/capsules/deposit-agreement/code",
+      "seeber-suthana-2024/capsules/deposit-agreement/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/deposit-agreement/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 5032ffa939bbae1f0b69605174acc1df62918436",
+  "github_actions": null
+}

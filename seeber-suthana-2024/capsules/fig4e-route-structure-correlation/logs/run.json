@@ -1,0 +1,28 @@
+{
+  "capsule": "fig4e-route-structure-correlation",
+  "exit_code": 0,
+  "started_at": "2026-12-26T19:16:47+00:00",
+  "finished_at": "2026-12-26T19:16:50+00:00",
+  "parent_commit": "ef80ce2a11a48c77addc23a6d0609f704407f1f2",
+  "commit": "a8087b49fc62da0557f97d02d7702ff9d46f8897",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash seeber-suthana-2024/capsules/fig4e-route-structure-correlation/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "seeber-suthana-2024/capsules/fig4e-route-structure-correlation/code",
+      "seeber-suthana-2024/capsules/fig4e-route-structure-correlation/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/fig4e-route-structure-correlation/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun a8087b49fc62da0557f97d02d7702ff9d46f8897",
+  "github_actions": null
+}

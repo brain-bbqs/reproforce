@@ -1,0 +1,6 @@
+run(ok): /home/user/reproforce (dataset) [bash seeber-suthana-2024/capsules/fig3d-...]
+add(ok): seeber-suthana-2024/capsules/fig3d-consistency-imagined/derivatives/claims.json (file)
+add(ok): seeber-suthana-2024/capsules/fig3d-consistency-imagined/derivatives/claims.jsonld (file)
+add(ok): seeber-suthana-2024/capsules/fig3d-consistency-imagined/derivatives/temporal_consistency.png (file)
+add(ok): seeber-suthana-2024/capsules/fig3d-consistency-imagined/derivatives/temporal_consistency.tsv (file)
+save(ok): . (dataset)
