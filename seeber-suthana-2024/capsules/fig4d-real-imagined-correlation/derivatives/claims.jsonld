@@ -1,0 +1,88 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/seeber-suthana-2024/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1038/s41562-025-02119-3",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Human neural dynamics of real-world and imagined navigation"
+    },
+    {
+      "@id": "reproforce:fig4d-real-imagined-correlation#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule fig4d-real-imagined-correlation",
+      "prov:used": [
+        {
+          "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-group/sub-group.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ca5/63a/ca563ad5-7f29-4c90-8df5-a23a5446ea13",
+      "schema:sha256": "7d5cf520790956e8094e90f446ba69abbc0a7c533793a6dc8629031604175a44",
+      "schema:contentSize": 13604855,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000479/draft"
+      }
+    },
+    {
+      "@id": "reproforce:fig4d-real-imagined-correlation#correlation",
+      "@type": "schema:Claim",
+      "schema:text": "Theta dynamics exhibited a significant correlation between real-world and imagined navigation.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Reconstructing imagined positions\"; Fig. 4d",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig4d-real-imagined-correlation#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+      "schema:description": "The file holds, for each condition and route, the reconstructed cosine and -sine route representation with every segment brought to one length, 7327 samples at 250 Hz. As in the authors' plot_Figure4.m, the left and the right route are summed, and the correlation is taken over every sample of both components.",
+      "schema:value": 0.2966,
+      "schema:claimReviewed": "{\"value\": 0.3}"
+    },
+    {
+      "@id": "reproforce:fig4d-real-imagined-correlation#interval",
+      "@type": "schema:Claim",
+      "schema:text": "Theta dynamics exhibited a significant correlation between real-world and imagined navigation. (95% confidence interval)",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Reconstructing imagined positions\"; Fig. 4d",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig4d-real-imagined-correlation#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if both bounds round to the bounds the paper prints. Qualitatively reproduced if the interval lies on the same side of zero, or includes zero, as the printed one does.",
+      "schema:description": "The file holds, for each condition and route, the reconstructed cosine and -sine route representation with every segment brought to one length, 7327 samples at 250 Hz. As in the authors' plot_Figure4.m, the left and the right route are summed, and the correlation is taken over every sample of both components. The paper does not name the method of its interval. Samples are resampled with replacement here, 2000 times, which treats neighbouring samples as independent.",
+      "schema:value": 0.2812,
+      "schema:claimReviewed": "{\"text\": \"0.28 to 0.31\"}"
+    },
+    {
+      "@id": "reproforce:fig4d-real-imagined-correlation#shift-test",
+      "@type": "schema:Claim",
+      "schema:text": "Theta dynamics exhibited a significant correlation between real-world and imagined navigation. (one-sided permutation test)",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Reconstructing imagined positions\"; Fig. 4d",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig4d-real-imagined-correlation#run"
+      },
+      "schema:reviewRating": "qualitatively reproduced",
+      "schema:reviewBody": "Reproduced if P is below the bound the paper prints (P < 0.001), or, where the paper prints a value, on the same side of 0.05 and within a factor of three of it. Qualitatively reproduced if only on the same side of 0.05.",
+      "schema:description": "The file holds, for each condition and route, the reconstructed cosine and -sine route representation with every segment brought to one length, 7327 samples at 250 Hz. As in the authors' plot_Figure4.m, the left and the right route are summed, and the correlation is taken over every sample of both components. The paper shifted the data at random 10,000 times; every circular shift of the averaged series is used here. The paper may have shifted single trials, which the Dandiset does not hold.",
+      "schema:result": "supported",
+      "schema:claimReviewed": "{\"p\": 0.003}"
+    }
+  ]
+}
