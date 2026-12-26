@@ -1,0 +1,54 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/seeber-suthana-2024/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1038/s41562-025-02119-3",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Human neural dynamics of real-world and imagined navigation"
+    },
+    {
+      "@id": "reproforce:fig2d-theta-band-before-turns#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule fig2d-theta-band-before-turns",
+      "prov:used": [
+        {
+          "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-group/sub-group.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ca5/63a/ca563ad5-7f29-4c90-8df5-a23a5446ea13",
+      "schema:sha256": "7d5cf520790956e8094e90f446ba69abbc0a7c533793a6dc8629031604175a44",
+      "schema:contentSize": 13604855,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000479/draft"
+      }
+    },
+    {
+      "@id": "reproforce:fig2d-theta-band-before-turns#theta-band-before-turns",
+      "@type": "schema:Claim",
+      "schema:text": "Time-frequency activity aligned with all turns shows theta activity preceding turns.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Theta dynamics during real-world navigation\"; Fig. 2d",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig2d-theta-band-before-turns#run"
+      },
+      "schema:reviewRating": "qualitatively reproduced",
+      "schema:reviewBody": "Qualitatively reproduced if the largest value of the map lies within the paper's theta range of 3 to 12 Hz and before the turn. The cluster-based permutation test (P < 0.001) needs the activity of each channel, which the Dandiset does not hold, so the claim cannot be more than qualitatively reproduced.",
+      "schema:description": "The file holds the group mean map of 1,001 time points by 65 frequencies. The description of its series names the unit z and the metric power.",
+      "schema:result": "supported",
+      "schema:claimReviewed": "{\"text\": \"theta activity precedes turns, cluster-based permutation test P < 0.001\"}"
+    }
+  ]
+}

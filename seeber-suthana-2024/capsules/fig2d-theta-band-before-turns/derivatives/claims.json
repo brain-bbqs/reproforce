@@ -1,0 +1,39 @@
+{
+  "capsule": "fig2d-theta-band-before-turns",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "theta-band-before-turns": {
+      "statement": "Time-frequency activity aligned with all turns shows theta activity preceding turns.",
+      "location": "Results, \"Theta dynamics during real-world navigation\"; Fig. 2d",
+      "text": "largest activity at 9.8 Hz, 0.71 s before the turn",
+      "test": {
+        "name": "time and frequency of the largest value of the group mean time-frequency activity, 1 to 84 Hz, from 3 s before to 1 s after a turn",
+        "peak_frequency_hz": 9.85,
+        "peak_time_s": -0.712,
+        "peak_z": 0.532,
+        "theta_band_hz": [
+          3.0,
+          12.0
+        ]
+      },
+      "supported": true,
+      "reported": {
+        "text": "theta activity precedes turns, cluster-based permutation test P < 0.001"
+      },
+      "agreement": {
+        "criterion": "Qualitatively reproduced if the largest value of the map lies within the paper's theta range of 3 to 12 Hz and before the turn. The cluster-based permutation test (P < 0.001) needs the activity of each channel, which the Dandiset does not hold, so the claim cannot be more than qualitatively reproduced.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds the group mean map of 1,001 time points by 65 frequencies. The description of its series names the unit z and the metric power."
+    }
+  }
+}
