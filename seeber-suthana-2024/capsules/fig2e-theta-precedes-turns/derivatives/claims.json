@@ -1,0 +1,80 @@
+{
+  "capsule": "fig2e-theta-precedes-turns",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "theta-peak-lead": {
+      "statement": "Theta activity reached its peak significantly before the actual physical turns occurred, as captured by hip rotation.",
+      "location": "Results, \"Theta dynamics during real-world navigation\"; Fig. 2e and Extended Data Fig. 6c",
+      "value": -0.564,
+      "text": "-0.56 s",
+      "unit": "s",
+      "reported": {
+        "value": -0.94,
+        "unit": "s",
+        "ci": [
+          -1.05,
+          -0.8
+        ],
+        "p": "< 0.001",
+        "d": -1.09
+      },
+      "agreement": {
+        "criterion": "Reproduced if the peak of the group mean theta leads the peak of hip rotation by a time within the paper's 95% interval, -1.05 to -0.80 s. Qualitatively reproduced if it leads it at all.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds the group means of theta, hip speed and hip angular velocity from 3 s before to 1 s after a turn, not the series of each channel. The paper's -0.94 s is the mean over 18 channels of each channel's peak time, which the peak of the group mean need not equal. The file gives both behavioural series a starting time of 0 s; they are read here on the window of the theta series, as the authors plot them.",
+      "detail": {
+        "theta_peak_s": -0.5680000000000001,
+        "hip_rotation_peak_s": -0.0040000000000000036
+      }
+    },
+    "slowing-at-turns": {
+      "statement": "As participants approached a turn, they naturally reduced their walking speed.",
+      "location": "Results, \"Theta dynamics during real-world navigation\"; Fig. 2e and Extended Data Fig. 6c",
+      "text": "slowest 0.08 s before the turn, at 0.55 m/s against 1.10 m/s",
+      "test": {
+        "name": "time of the lowest group mean hip speed in the window around a turn",
+        "slowest_time_s": -0.08,
+        "lowest_speed_m_per_s": 0.553,
+        "highest_speed_m_per_s": 1.101
+      },
+      "supported": true,
+      "reported": {
+        "text": "walking speed falls towards a turn"
+      },
+      "agreement": {
+        "criterion": "Qualitatively reproduced if the group mean speed is lowest within 0.5 s of the turn. The paper gives no number.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds the group means of theta, hip speed and hip angular velocity from 3 s before to 1 s after a turn, not the series of each channel. The paper's -0.94 s is the mean over 18 channels of each channel's peak time, which the peak of the group mean need not equal. The file gives both behavioural series a starting time of 0 s; they are read here on the window of the theta series, as the authors plot them."
+    },
+    "theta-before-slowing": {
+      "statement": "There was a significant increase in power at theta frequencies preceding this deceleration.",
+      "location": "Results, \"Theta dynamics during real-world navigation\"; Fig. 2e and Extended Data Fig. 6c",
+      "text": "theta peaks 0.49 s before the speed is lowest",
+      "test": {
+        "name": "time of the peak of group mean theta against the time of the lowest group mean hip speed",
+        "theta_peak_s": -0.568,
+        "slowest_time_s": -0.08
+      },
+      "supported": true,
+      "reported": {
+        "text": "theta increases before the deceleration, cluster-based permutation test P < 0.001"
+      },
+      "agreement": {
+        "criterion": "Qualitatively reproduced if the group mean theta peaks before the group mean speed is lowest. The paper's test needs the activity of each channel, which the Dandiset does not hold.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds the group means of theta, hip speed and hip angular velocity from 3 s before to 1 s after a turn, not the series of each channel. The paper's -0.94 s is the mean over 18 channels of each channel's peak time, which the peak of the group mean need not equal. The file gives both behavioural series a starting time of 0 s; they are read here on the window of the theta series, as the authors plot them."
+    }
+  }
+}
