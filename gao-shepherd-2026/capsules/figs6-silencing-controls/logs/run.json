@@ -1,10 +1,10 @@
 {
   "capsule": "figs6-silencing-controls",
   "exit_code": 0,
-  "started_at": "2026-12-25T17:50:07+00:00",
-  "finished_at": "2026-12-25T17:50:18+00:00",
-  "parent_commit": "2bd62ac13df80de3d170df265d9f57f457221019",
-  "commit": "27d90f9b27e360738341f386d36d44d04b9b0f9b",
+  "started_at": "2026-12-26T18:16:17+00:00",
+  "finished_at": "2026-12-26T18:16:30+00:00",
+  "parent_commit": "fd92e89cfc1612b4ef2b48f6ed1a8bddbecf8c54",
+  "commit": "e6e13557319cbdcaf533b15e5c7786eacae2d019",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/figs6-silencing-controls/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun 27d90f9b27e360738341f386d36d44d04b9b0f9b",
+  "rerun": "datalad rerun e6e13557319cbdcaf533b15e5c7786eacae2d019",
   "github_actions": null
 }

@@ -1,10 +1,10 @@
 {
   "capsule": "figs5-ob-stimulation",
   "exit_code": 0,
-  "started_at": "2026-12-25T17:49:31+00:00",
-  "finished_at": "2026-12-25T17:50:07+00:00",
-  "parent_commit": "2cb51adf8ae2d0f691e7cb884ffe5126eb00570d",
-  "commit": "2bd62ac13df80de3d170df265d9f57f457221019",
+  "started_at": "2026-12-26T18:15:34+00:00",
+  "finished_at": "2026-12-26T18:16:17+00:00",
+  "parent_commit": "6dcedadf292dc9c13e7ac1f36f88e0cba6f7599a",
+  "commit": "fd92e89cfc1612b4ef2b48f6ed1a8bddbecf8c54",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/figs5-ob-stimulation/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun 2bd62ac13df80de3d170df265d9f57f457221019",
+  "rerun": "datalad rerun fd92e89cfc1612b4ef2b48f6ed1a8bddbecf8c54",
   "github_actions": null
 }

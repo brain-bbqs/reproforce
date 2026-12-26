@@ -1,10 +1,10 @@
 {
   "capsule": "fig3f-head-hand-lag",
   "exit_code": 0,
-  "started_at": "2026-12-25T17:48:33+00:00",
-  "finished_at": "2026-12-25T17:48:48+00:00",
-  "parent_commit": "b5516c45654e5e2118708c2f3f8c3088cc844b67",
-  "commit": "c40ba6a0c8f78ff8a3399c852e1d1e0e83d60963",
+  "started_at": "2026-12-26T18:14:25+00:00",
+  "finished_at": "2026-12-26T18:14:44+00:00",
+  "parent_commit": "8df2978b5ce35e512a858d52e28655702896b8ae",
+  "commit": "a7a605f745d89c00e69375f3401223cffb91157c",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/fig3f-head-hand-lag/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun c40ba6a0c8f78ff8a3399c852e1d1e0e83d60963",
+  "rerun": "datalad rerun a7a605f745d89c00e69375f3401223cffb91157c",
   "github_actions": null
 }

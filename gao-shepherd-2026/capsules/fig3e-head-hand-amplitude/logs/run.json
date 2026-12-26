@@ -1,10 +1,10 @@
 {
   "capsule": "fig3e-head-hand-amplitude",
   "exit_code": 0,
-  "started_at": "2026-12-25T17:48:03+00:00",
-  "finished_at": "2026-12-25T17:48:17+00:00",
-  "parent_commit": "45a724b6b60927a409934a440eb6a60a46c56922",
-  "commit": "7af398b6e8028e0b33cd76545785210f00dabf27",
+  "started_at": "2026-12-26T18:13:47+00:00",
+  "finished_at": "2026-12-26T18:14:04+00:00",
+  "parent_commit": "8989c48821af26c306a3d33f633bca1757120bb6",
+  "commit": "1cf07a051a6067f23c7afe5bab08476fba3ebb15",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/fig3e-head-hand-amplitude/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun 7af398b6e8028e0b33cd76545785210f00dabf27",
+  "rerun": "datalad rerun 1cf07a051a6067f23c7afe5bab08476fba3ebb15",
   "github_actions": null
 }
