@@ -50,7 +50,7 @@ It uses the `ndx-multisubjects` extension to describe five participants in one f
 ## Corrections that need no decision from the authors
 
 Each follows from the deposit, its scripts or the paper, and `repackage.py` applies all of them to a copy.
-`repackage_check.tsv` is the full comparison of that copy with the original: 35 differences over 135 datasets and 675 attributes, each of them one of these.
+`repackage_check.tsv` is the full comparison of that copy with the original: 34 differences over 135 datasets and 675 attributes, each of them one of these.
 
 | Finding | Correction |
 | --- | --- |
@@ -61,18 +61,18 @@ Each follows from the deposit, its scripts or the paper, and `repackage.py` appl
 | `avg_theta_turns_sem` has the description of the mean. `route_probability_maps` does not say which axis is the actual position. `corr_theta` does not say that its values are averages of 1,000 splits. Typing errors ("recontsructions", "walkling", "fo control"). | Descriptions corrected. The axes follow `plot_Figure4.m`: rows are the actual position. |
 | The control condition's reconstruction along the routes (`Ctrl_recon_L`, `Ctrl_recon_R` of the deposit) is missing, where the real-world and imagined ones are present. | Four more rows in `route_models`. |
 | The turn times of the example participant (`P4_turn_left`, `P4_turn_right`: the vertical lines of Fig. 2b) and the bounds of the five segments of each route (`seg_left`, `seg_right`) are missing. No turn or segment time is in the file at all. | Two tables, `processing/task/example_turns` and `processing/task/route_segments`, in seconds. |
-| `institution`, `lab`, `keywords` and `related_publications` are empty. | University of California, Los Angeles; Suthana Lab; the Dandiset's keywords; the paper's DOI. |
+| `lab`, `keywords` and `related_publications` are empty. | Suthana Lab; the Dandiset's keywords; the paper's DOI. |
 | `file_create_date` | One more entry, the time of the rewrite. |
 
 The corrected copy was checked this way:
 
 | Check | Result |
 | --- | --- |
-| `compare.py` walks both HDF5 trees. | Only the 35 intended differences. Every other dataset, attribute and object ID is the same. |
+| `compare.py` walks both HDF5 trees. | Only the 34 intended differences. Every other dataset, attribute and object ID is the same. |
 | `navigation.nwb.read`, which every capsule uses, on both files. | The same on all 24 fields, so every capsule would write the same result. |
 | The added arrays against the deposit. | The 4 control rows, 8 turn times and 10 segments equal the deposit's values. |
 | `pynwb.validate`, and reading the new tables with PyNWB. | No error. |
-| NWB Inspector | The same 12 messages as for the original, where the two behavioural series now also start before 0 s. |
+| NWB Inspector | 13 messages, against 12 for the original: the one on missing keywords is gone, and the two behavioural series now also start before 0 s. |
 
 ## What needs the authors
 
@@ -81,7 +81,8 @@ These change what the file says, or cannot be settled from the deposit and the p
 | Finding | Question or proposal |
 | --- | --- |
 | **Ages.** The file gives 36, 45, 24, 39 and 30 years. The paper gives 24 to 40 years. | Which is right for the second participant? Capsule [`methods-participants`](../capsules/methods-participants/) reports the disagreement. |
-| **Licence.** The Dandiset is CC-BY-4.0. The deposit it was converted from is CC-BY-NC-ND-4.0, which allows no derivatives. | The authors hold both, and need to state one licence for the data. |
+| **Licence.** The Dandiset is CC-BY-4.0. The deposit it was converted from is CC-BY-NC-ND-4.0, which does not allow sharing adapted versions. | [Issue 6](https://github.com/brain-bbqs/reproforce/issues/6): the Dandiset should follow the deposit, which EMBER's list of licences does not allow yet. |
+| **Institution.** The file names none. The paper and the deposit's scripts say University of California, Los Angeles, and the authors' addresses in `citation.cff` are at Duke University. | Which one should the file name? NWB asks for the institution where the experiment was performed. |
 | **`individual_subj_link`** holds the names of five NWB files, one a participant. No such file is in the Dandiset, and the dates in the names are not recording dates. | Drop the column. |
 | **Session time.** `session_start_time` is the moment of conversion, 9 April 2026, and the archive lists that as the acquisition session. | A file of figure data has no session. Agree on a convention, for example the date of the paper, and say so in the description. |
 | **Which channel?** `P4_theta_trials` and both `wavelet_power` series hold one channel of `S4`, and link all four of its electrodes or none. `walking_spatial_theta` is "one channel per participant" of the left anterior hippocampus, unnamed. `P4_theta_trials` does not say which route its 35 trials walked. | Name the channel of each, and the route. |

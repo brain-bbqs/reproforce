@@ -199,4 +199,4 @@ Where the Methods do not settle it, the capsules do this:
 | **Modular** | One claim per capsule, each with its own inputs and outputs, none reading another's. | Capsules are directories of this repository, not datasets of their own. |
 | **Portable** | Commands use paths relative to the repository root, and the Python environment is pinned exactly. | The environment is a pinned package list, not a container image. |
 | **Ephemeral** | A capsule runs from a fresh clone, and starts from an empty `derivatives/`. | Capsules are run by hand, not by a workflow. |
-| **Distributable** | The repository and the Dandiset are public. | Neither has an archived release yet. The deposit is CC-BY-NC-ND-4.0, so nothing of it is copied here. |
+| **Distributable** | The repository and the Dandiset are public. | Neither has an archived release yet. The deposit is CC-BY-NC-ND-4.0 where the Dandiset is CC-BY-4.0 ([issue 6](https://github.com/brain-bbqs/reproforce/issues/6)). The deposit's files are not copied here, but five tables of the capsules repeat values of it, read from the Dandiset, and the other tables and the figures are computed from them. |

@@ -1,6 +1,6 @@
 """Read the MATLAB files of the authors' deposit (Zenodo 10.5281/zenodo.13743052).
 
-The deposit is licensed CC-BY-NC-ND-4.0, so nothing of it is copied into this repository. ``fetch`` downloads its
+The deposit is licensed CC-BY-NC-ND-4.0, and its files are not copied into this repository. ``fetch`` downloads its
 one archive into the cache outside the repository, checks it against the MD5 Zenodo records, and ``arrays`` reads
 the four MAT files from it. They are MATLAB 5 files of numeric arrays, which ``scipy.io.loadmat`` reads without
 running any code.

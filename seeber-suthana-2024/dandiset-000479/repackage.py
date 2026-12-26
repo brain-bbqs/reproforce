@@ -63,10 +63,7 @@ TURN_ALIGNED = (
     "processing/behavior/hip_speed/hip_speed_turns",
     "processing/behavior/hip_angular_velocity/hip_angular_velocity_turns",
 )
-GENERAL = {
-    "institution": "University of California, Los Angeles",
-    "lab": "Suthana Lab",
-}
+GENERAL = {"lab": "Suthana Lab"}
 KEYWORDS = ["memory", "navigation", "imagination", "iEEG", "hippocampus"]
 PUBLICATIONS = ["doi:10.1038/s41562-025-02119-3"]
 
