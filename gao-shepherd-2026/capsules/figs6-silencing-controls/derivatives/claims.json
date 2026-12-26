@@ -1,0 +1,63 @@
+{
+  "capsule": "figs6-silencing-controls",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "no-effect-littermate-controls": {
+      "statement": "Photostimulation has no effect on food sniffs in littermate controls.",
+      "location": "Results, \"Motor cortex silencing blocks food sniffs\"; fig. S6",
+      "text": "vgc00 6 to 11 events/min, vgc01 7 to 16 events/min",
+      "test": {
+        "name": "Ratio of the food sniff rate during photostimulation to the rate in the 2 s around it, per mouse",
+        "criterion": "the ratio is above 0.5 in every mouse, where the mice of fig6j-m2-silencing are reported to fall to about 0.1",
+        "ratios": {
+          "vgc00": 2.0,
+          "vgc01": 2.29
+        },
+        "n": 2
+      },
+      "supported": true,
+      "reported": {
+        "text": "no effect",
+        "n": "3 mice per group in the Dandiset"
+      },
+      "agreement": {
+        "criterion": "Qualitatively reproduced if the test supports the statement, since the paper gives no number to match.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "2 mice of this group have the laser channel in the Dandiset; vgc02 has pose estimation only, with no DigitalInput, so its trains are unknown. Rates as in the capsule fig6j-m2-silencing. With so few mice there is no test across mice."
+    },
+    "no-effect-primary-motor-cortex": {
+      "statement": "Photostimulation has no effect on food sniffs in primary motor cortex.",
+      "location": "Results, \"Motor cortex silencing blocks food sniffs\"; fig. S6",
+      "text": "vgm100 11 to 6 events/min, vgm101 5 to 5 events/min",
+      "test": {
+        "name": "Ratio of the food sniff rate during photostimulation to the rate in the 2 s around it, per mouse",
+        "criterion": "the ratio is above 0.5 in every mouse, where the mice of fig6j-m2-silencing are reported to fall to about 0.1",
+        "ratios": {
+          "vgm100": 0.6,
+          "vgm101": 1.0
+        },
+        "n": 2
+      },
+      "supported": true,
+      "reported": {
+        "text": "no effect",
+        "n": "3 mice per group in the Dandiset"
+      },
+      "agreement": {
+        "criterion": "Qualitatively reproduced if the test supports the statement, since the paper gives no number to match.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "2 mice of this group have the laser channel in the Dandiset; vgm102 has pose estimation only, with no DigitalInput, so its trains are unknown. Rates as in the capsule fig6j-m2-silencing. With so few mice there is no test across mice."
+    }
+  }
+}

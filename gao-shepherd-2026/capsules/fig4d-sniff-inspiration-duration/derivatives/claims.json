@@ -1,0 +1,94 @@
+{
+  "capsule": "fig4d-sniff-inspiration-duration",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "food-sniff-inspiration": {
+      "statement": "The inspiratory phase of food sniffs lasts 37 +/- 6 ms (median +/- m.a.d.).",
+      "location": "Results, \"Food sniffs differ from other modes of sniffing\"; Fig. 4D",
+      "value": 32.9,
+      "text": "33 ± 5 ms",
+      "unit": "ms",
+      "reported": {
+        "value": 37,
+        "mad": 6,
+        "unit": "ms"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within 8 ms of the reported median, the larger reported m.a.d. Qualitatively reproduced if food-sniff inspirations are shorter with a KS test below 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "276 food-sniff breaths and 6876 other breaths with a pellet in hand, pooled over 6 mice. A food-sniff breath is the one closest to a food sniff, as the authors flag it, and the expiration is the one that follows the inspiration (foodsniff.breathing.detect_breaths)."
+    },
+    "other-inspiration": {
+      "statement": "The inspiratory phase of other breaths during food handling lasts 45 +/- 8 ms.",
+      "location": "Results, \"Food sniffs differ from other modes of sniffing\"; Fig. 4D",
+      "value": 45.5,
+      "text": "46 ± 10 ms",
+      "unit": "ms",
+      "reported": {
+        "value": 45,
+        "mad": 8,
+        "unit": "ms"
+      },
+      "agreement": {
+        "criterion": "Reproduced if within 8 ms of the reported median, the larger reported m.a.d. Qualitatively reproduced if food-sniff inspirations are shorter with a KS test below 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "276 food-sniff breaths and 6876 other breaths with a pellet in hand, pooled over 6 mice. A food-sniff breath is the one closest to a food sniff, as the authors flag it, and the expiration is the one that follows the inspiration (foodsniff.breathing.detect_breaths)."
+    },
+    "food-sniff-inspirations-shorter": {
+      "statement": "The inspiratory phase is shorter for food sniffs than for other breaths during food handling (D = 0.46, P = 6e-12, KS test).",
+      "location": "Results, \"Food sniffs differ from other modes of sniffing\"; Fig. 4D",
+      "text": "D = 0.48, P = 8.2e-56",
+      "test": {
+        "name": "Two-sample Kolmogorov-Smirnov test, two-sided",
+        "criterion": "the food-sniff median is lower and p is below 0.05",
+        "D": 0.4767369805498647,
+        "p": 8.24606510322893e-56,
+        "n_food_sniff": 276,
+        "n_other": 6876
+      },
+      "supported": true,
+      "reported": {
+        "D": 0.46,
+        "p": 6e-12
+      },
+      "agreement": {
+        "criterion": "Reproduced if the test supports the statement.",
+        "outcome": "reproduced"
+      },
+      "evidence": "276 food-sniff breaths and 6876 other breaths with a pellet in hand, pooled over 6 mice. A food-sniff breath is the one closest to a food sniff, as the authors flag it, and the expiration is the one that follows the inspiration (foodsniff.breathing.detect_breaths)."
+    },
+    "expirations-alike": {
+      "statement": "Expiratory durations are essentially identical for food sniffs and other breaths during food handling.",
+      "location": "Results, \"Food sniffs differ from other modes of sniffing\"; Fig. 4D",
+      "text": "105 ms against 138 ms, D = 0.32",
+      "test": {
+        "name": "Two-sample Kolmogorov-Smirnov test of the expiratory durations, two-sided",
+        "criterion": "the medians differ by less than 10 % of the other breaths' median",
+        "D": 0.32341224675620306,
+        "p": 3.5090620797463115e-25,
+        "food_sniff_median_ms": 104.69999999999999,
+        "other_median_ms": 138.0
+      },
+      "supported": false,
+      "reported": {
+        "text": "essentially identical"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the test supports the statement.",
+        "outcome": "not reproduced"
+      },
+      "evidence": "276 food-sniff breaths and 6876 other breaths with a pellet in hand, pooled over 6 mice. A food-sniff breath is the one closest to a food sniff, as the authors flag it, and the expiration is the one that follows the inspiration (foodsniff.breathing.detect_breaths)."
+    }
+  }
+}

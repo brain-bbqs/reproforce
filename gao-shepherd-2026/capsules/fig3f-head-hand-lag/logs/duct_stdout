@@ -1,0 +1,3 @@
+run(ok): /home/user/reproforce (dataset) [bash gao-shepherd-2026/capsules/fig3f-he...]
+add(ok): gao-shepherd-2026/capsules/fig3f-head-hand-lag/derivatives/claims.jsonld (file)
+save(ok): . (dataset)

@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Working files of a capsule run, which no run record names.
+gao-shepherd-2026/capsules/*/intermediate/

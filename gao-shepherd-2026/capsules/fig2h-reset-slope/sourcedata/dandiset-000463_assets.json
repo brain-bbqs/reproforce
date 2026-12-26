@@ -1,0 +1,24 @@
+{
+  "path": {
+    "Description": "The asset's path within the Dandiset."
+  },
+  "asset_id": {
+    "Description": "The archive's identifier of the asset, which changes when the asset is replaced."
+  },
+  "blob": {
+    "Description": "The archive's identifier of the asset's content."
+  },
+  "size": {
+    "Description": "The size of the content.",
+    "Units": "B"
+  },
+  "sha256": {
+    "Description": "The SHA-256 digest of the content, which a run checks after downloading it."
+  },
+  "dandi_etag": {
+    "Description": "The multipart ETag the archive computed for the content."
+  },
+  "url": {
+    "Description": "Where the content downloads from, on the archive's open S3 bucket."
+  }
+}

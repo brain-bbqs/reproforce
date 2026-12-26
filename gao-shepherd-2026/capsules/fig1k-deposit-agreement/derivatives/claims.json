@@ -1,0 +1,163 @@
+{
+  "capsule": "fig1k-deposit-agreement",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "table-events-per-mouse": {
+      "statement": "The mice contributed 15 to 155 events each, 57.3 on average.",
+      "location": "Results, \"Food sniff kinematics synchronize with a single inhalation\"; Fig. 1K",
+      "value": 57.3,
+      "text": "15 to 155, mean 57.3",
+      "unit": "events per mouse",
+      "reported": {
+        "minimum": 15,
+        "maximum": 155,
+        "mean": 57.3,
+        "unit": "events per mouse"
+      },
+      "agreement": {
+        "criterion": "Reproduced if equal to the reported value at its reported precision.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The authors' table sniff_df_P_6mice.pkl, through annotations/published_fig1_events.tsv."
+    },
+    "table-mean-of-mouse-medians": {
+      "statement": "The time difference is 3.4 +/- 3.2 ms, calculated as the mean +/- SD for n = 6 mice.",
+      "location": "Results, \"Food sniff kinematics synchronize with a single inhalation\"; Fig. 1K",
+      "value": 3.36,
+      "text": "3.4 ± 3.2 ms",
+      "unit": "ms",
+      "reported": {
+        "value": 3.4,
+        "sd": 3.2,
+        "unit": "ms",
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if equal to the reported value at its reported precision.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The authors' table sniff_df_P_6mice.pkl, through annotations/published_fig1_events.tsv.",
+      "detail": {
+        "mice": {
+          "msn01": {
+            "n": 42,
+            "median": 3.1999999999996476,
+            "mad": 3.5999999999987153
+          },
+          "msn02": {
+            "n": 22,
+            "median": 1.0000000000012221,
+            "mad": 1.9999999999988916
+          },
+          "msn04": {
+            "n": 79,
+            "median": 4.400000000000404,
+            "mad": 4.699999999999704
+          },
+          "msn05": {
+            "n": 155,
+            "median": 8.800000000000807,
+            "mad": 7.400000000000961
+          },
+          "msn06": {
+            "n": 31,
+            "median": 3.240000000001686,
+            "mad": 5.040000000001044
+          },
+          "msn07": {
+            "n": 15,
+            "median": -0.46000000000390173,
+            "mad": 6.619999999990966
+          }
+        }
+      }
+    },
+    "table-mean-of-mouse-mads": {
+      "statement": "The median absolute deviation is 4.9 +/- 2.0 ms, as the mean +/- SD of individual mice.",
+      "location": "Results, \"Food sniff kinematics synchronize with a single inhalation\"; Fig. 1K",
+      "value": 4.89,
+      "text": "4.9 ± 2.0 ms",
+      "unit": "ms",
+      "reported": {
+        "value": 4.9,
+        "sd": 2.0,
+        "unit": "ms",
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if equal to the reported value at its reported precision.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The authors' table sniff_df_P_6mice.pkl, through annotations/published_fig1_events.tsv."
+    },
+    "dandiset-holds-the-analysed-pose": {
+      "statement": "The hand-nose distance around each published food sniff is the one the Dandiset's pose estimation gives.",
+      "location": "Data, code, and materials availability",
+      "text": "325 of 344",
+      "test": {
+        "name": "Share of the 344 published food sniffs with correlation above 0.99 between the authors' saved trace and the distance from the NWB file's keypoints N0, L3b, L4b, R3b and R4b, over 150 ms either side of the food sniff",
+        "criterion": "at least 95 %",
+        "count": 325,
+        "share": 0.945
+      },
+      "supported": false,
+      "reported": {
+        "text": "All data and code needed to evaluate and reproduce the results are present in the paper, the Dandiset and the Zenodo deposit."
+      },
+      "agreement": {
+        "criterion": "Reproduced if at least 95 % of the published events are regenerated. Qualitatively reproduced if at least half are.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "events.tsv holds every published event with its nearest regenerated inspiration and food sniff."
+    },
+    "published-code-regenerates-inspirations": {
+      "statement": "The authors' published breath detection, run on the Dandiset, finds the inspiration start of each published food sniff.",
+      "location": "Data, code, and materials availability",
+      "text": "337 of 344",
+      "test": {
+        "name": "Share of the 344 published food sniffs with an inspiration start within 0.5 ms of the published one",
+        "criterion": "at least 95 %",
+        "count": 337,
+        "share": 0.98
+      },
+      "supported": true,
+      "reported": {
+        "text": "All data and code needed to evaluate and reproduce the results are present in the paper, the Dandiset and the Zenodo deposit."
+      },
+      "agreement": {
+        "criterion": "Reproduced if at least 95 % of the published events are regenerated. Qualitatively reproduced if at least half are.",
+        "outcome": "reproduced"
+      },
+      "evidence": "events.tsv holds every published event with its nearest regenerated inspiration and food sniff."
+    },
+    "published-code-regenerates-food-sniffs": {
+      "statement": "The authors' published food sniff detection, run on the Dandiset, finds each published food sniff.",
+      "location": "Data, code, and materials availability",
+      "text": "131 of 344",
+      "test": {
+        "name": "Share of the 344 published food sniffs with a food sniff within 0.5 ms of the published one, with the parameters of the published example notebook and the food-handling window of each video",
+        "criterion": "at least 95 %",
+        "count": 131,
+        "share": 0.381
+      },
+      "supported": false,
+      "reported": {
+        "text": "All data and code needed to evaluate and reproduce the results are present in the paper, the Dandiset and the Zenodo deposit."
+      },
+      "agreement": {
+        "criterion": "Reproduced if at least 95 % of the published events are regenerated. Qualitatively reproduced if at least half are.",
+        "outcome": "not reproduced"
+      },
+      "evidence": "events.tsv holds every published event with its nearest regenerated inspiration and food sniff."
+    }
+  }
+}

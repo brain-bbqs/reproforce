@@ -1,0 +1,27 @@
+{
+  "capsule": "figs6-silencing-controls",
+  "exit_code": 0,
+  "started_at": "2026-12-25T17:50:07+00:00",
+  "finished_at": "2026-12-25T17:50:18+00:00",
+  "parent_commit": "67ee898bc99e113bd3fdc121c417e4c2d842d589",
+  "commit": "530e09c68d481e1d8b67af7f2dae2e8fb880c075",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/figs6-silencing-controls/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/figs6-silencing-controls/code",
+      "gao-shepherd-2026/capsules/figs6-silencing-controls/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/figs6-silencing-controls/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 530e09c68d481e1d8b67af7f2dae2e8fb880c075",
+  "github_actions": null
+}

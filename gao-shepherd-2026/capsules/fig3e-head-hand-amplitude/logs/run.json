@@ -1,0 +1,27 @@
+{
+  "capsule": "fig3e-head-hand-amplitude",
+  "exit_code": 0,
+  "started_at": "2026-12-25T17:48:03+00:00",
+  "finished_at": "2026-12-25T17:48:17+00:00",
+  "parent_commit": "694e7d9171e27a627d4e374a0e75cb8712652c13",
+  "commit": "6d4e5d07e79d5a442fc8f84cfa5f5efd3628664a",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/fig3e-head-hand-amplitude/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/fig3e-head-hand-amplitude/code",
+      "gao-shepherd-2026/capsules/fig3e-head-hand-amplitude/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/fig3e-head-hand-amplitude/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 6d4e5d07e79d5a442fc8f84cfa5f5efd3628664a",
+  "github_actions": null
+}

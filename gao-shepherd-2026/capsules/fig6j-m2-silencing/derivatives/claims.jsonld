@@ -1,0 +1,440 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/shepherd/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1126/sciadv.aed3610",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Dexterous single sniffs for ethological active olfaction"
+    },
+    {
+      "@id": "reproforce:fig6j-m2-silencing#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule fig6j-m2-silencing",
+      "prov:used": [
+        {
+          "@id": "dandiasset:450390b0-df69-4679-b6d9-7441d9ff9d3f"
+        },
+        {
+          "@id": "dandiasset:72aa6bf9-cc7f-4a2d-851e-51afaf4502b8"
+        },
+        {
+          "@id": "dandiasset:0d6df394-0082-4516-8647-60aeb9a7fe13"
+        },
+        {
+          "@id": "dandiasset:6ca0893d-85a3-48c0-845b-966c2c92cbde"
+        },
+        {
+          "@id": "dandiasset:0adf30dc-eab9-49fd-b4bc-bf65bb9b98d7"
+        },
+        {
+          "@id": "dandiasset:50b28323-0db0-414c-86f3-b460a36dea4a"
+        },
+        {
+          "@id": "dandiasset:1dec15a9-9c26-4ead-8011-b7e1d7d8b02c"
+        },
+        {
+          "@id": "dandiasset:599ddae6-c185-4a70-b913-e1f2f5482146"
+        },
+        {
+          "@id": "dandiasset:07527598-3a75-4088-b9d9-fa3cf7cc1aef"
+        },
+        {
+          "@id": "dandiasset:674b54f7-469e-4904-b735-9351e8ea4ae4"
+        },
+        {
+          "@id": "dandiasset:40746f07-0a7d-40b2-b189-938027631b02"
+        },
+        {
+          "@id": "dandiasset:294801c4-2b8e-4cab-a66d-78ab0a239d2e"
+        },
+        {
+          "@id": "dandiasset:44a99f0e-c923-4483-9070-30b7ddb9232e"
+        },
+        {
+          "@id": "dandiasset:11f05588-8f59-4855-acb0-999bfc167c0c"
+        },
+        {
+          "@id": "dandiasset:1fda8689-d71b-4ef1-ac4d-3dfc84d4d510"
+        },
+        {
+          "@id": "dandiasset:88e95e21-8f41-49b7-b01f-00f0ee14c30a"
+        },
+        {
+          "@id": "dandiasset:f5f86fb4-d511-496b-97b6-859d9ead22a9"
+        },
+        {
+          "@id": "dandiasset:2416b458-878f-418c-aefe-a8ea81ce7897"
+        },
+        {
+          "@id": "dandiasset:01769ecf-3272-403c-96a6-f03af50bbd28"
+        },
+        {
+          "@id": "dandiasset:8679e205-26c5-46c6-b887-5ac704850fdb"
+        },
+        {
+          "@id": "dandiasset:1c9d4007-ea7d-4302-9150-07917ff3109d"
+        },
+        {
+          "@id": "dandiasset:6166ac2e-dec4-4b38-9879-38195bb470df"
+        },
+        {
+          "@id": "dandiasset:159aea07-7a07-4590-964b-295593de4685"
+        },
+        {
+          "@id": "dandiasset:058afc4b-bb28-4675-8f46-4d03e33000e8"
+        },
+        {
+          "@id": "dandiasset:e8a3390b-cc60-424f-90ee-ffdfbc591299"
+        },
+        {
+          "@id": "dandiasset:891e7e89-e466-4e5d-b047-a989e598fc9b"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:450390b0-df69-4679-b6d9-7441d9ff9d3f",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg02/sub-vg02_ses-20250403T170235_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/976/b43/976b43cb-74ad-4147-81bc-a82e7299ef05",
+      "schema:sha256": "b0fe8c819c4349970042e8835e060809ae0e82dd1deaba52ca270386e211e1bc",
+      "schema:contentSize": 66689244,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:72aa6bf9-cc7f-4a2d-851e-51afaf4502b8",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg02/sub-vg02_ses-20250403T170654_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/89f/447/89f4473c-132d-4efe-9ff3-a4deb4d99183",
+      "schema:sha256": "8cdb72ff9771e7fe9367e29843e316c38612ce4b1af875db91b922c25108ef2b",
+      "schema:contentSize": 66883060,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:0d6df394-0082-4516-8647-60aeb9a7fe13",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg03/sub-vg03_ses-20250418T171654_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/9b7/a12/9b7a12e2-9cd8-4ece-9988-54cf38063e40",
+      "schema:sha256": "46d3ed855433b9df1501670a845ae55b863c20ab4607c80d5c399363b90bd8e6",
+      "schema:contentSize": 67941770,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:6ca0893d-85a3-48c0-845b-966c2c92cbde",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg03/sub-vg03_ses-20250418T172847_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/a0c/761/a0c761ec-0e49-4942-b688-92fd5db80f72",
+      "schema:sha256": "f77f4b69a81244f18b796eb2af713a7960ab7b74b0aa3e7c5bd11f9c05bc21ff",
+      "schema:contentSize": 66861489,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:0adf30dc-eab9-49fd-b4bc-bf65bb9b98d7",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg03/sub-vg03_ses-20250418T173508_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/015/922/015922ca-4b95-41d9-ad5e-aa909b17cff8",
+      "schema:sha256": "329ab750ea0a5b7c9a17b16f920dca9135ce14de311f55287c2e9782a9813d47",
+      "schema:contentSize": 68314278,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:50b28323-0db0-414c-86f3-b460a36dea4a",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg03/sub-vg03_ses-20250418T174249_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/de5/162/de516274-eb33-4bda-b38e-f32472511ee4",
+      "schema:sha256": "8fd74bc78f5688492232798677ebc6da167cfa8564c7914e32909339a57baa00",
+      "schema:contentSize": 67811331,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:1dec15a9-9c26-4ead-8011-b7e1d7d8b02c",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg04/sub-vg04_ses-20250520T150521_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/08b/43d/08b43dca-1a33-4c4e-9bc9-950a91744fbd",
+      "schema:sha256": "f8720e2ad25bc9d8223611e7e547c760c3e692188d1a5ee97ea207798d3f828a",
+      "schema:contentSize": 44053376,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:599ddae6-c185-4a70-b913-e1f2f5482146",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg04/sub-vg04_ses-20250520T150735_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/b97/bd7/b97bd762-8627-4ce5-a721-043b3da5d6b0",
+      "schema:sha256": "cca32fac4b4243ea5689c2754a9faa6c81cb6eb0c097f307851e619cc542d941",
+      "schema:contentSize": 43947381,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:07527598-3a75-4088-b9d9-fa3cf7cc1aef",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg04/sub-vg04_ses-20250520T151555_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/346/290/3462902b-49c4-4197-b1a5-bc807dfde7f1",
+      "schema:sha256": "b645cfd473c8b781f7a09c05f35c7b7c61febe4372472ac0bf9f09912674491c",
+      "schema:contentSize": 44423019,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:674b54f7-469e-4904-b735-9351e8ea4ae4",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg04/sub-vg04_ses-20250520T153133_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/580/853/58085380-ca7d-430c-a6e7-6dc85f3ce49d",
+      "schema:sha256": "f97b232aeac47e249a1102365e8725fd623594a3f52a36657e4673b17ab1c4c4",
+      "schema:contentSize": 43984683,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:40746f07-0a7d-40b2-b189-938027631b02",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg05/sub-vg05_ses-20250603T182823_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/121/a1c/121a1c94-f7cf-48b7-bfe2-bc83369d7384",
+      "schema:sha256": "7761b4fd1f270bd91ea840e44fb29f0dffb2ba3f42d469f0719de610e9e1a7bd",
+      "schema:contentSize": 65459111,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:294801c4-2b8e-4cab-a66d-78ab0a239d2e",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg05/sub-vg05_ses-20250603T183341_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/275/5e2/2755e27f-aa47-4eec-be80-9c48ec12cd9a",
+      "schema:sha256": "7e25310666ec1329053f32d7445ebdb9f2acfabc416c6b8a70fc5f245e9ce7ef",
+      "schema:contentSize": 64980967,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:44a99f0e-c923-4483-9070-30b7ddb9232e",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg05/sub-vg05_ses-20250603T192227_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/dbf/0fe/dbf0fe2d-a7c3-4b4e-a75d-2b921ebfe0c7",
+      "schema:sha256": "a73472d7129d28481c9762f1dbe03f23dd8907c536eb34bd9f70640e2e1403ae",
+      "schema:contentSize": 65715296,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:11f05588-8f59-4855-acb0-999bfc167c0c",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg06/sub-vg06_ses-20250616T143135_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/9c1/f78/9c1f78f8-b3f1-40b3-a52c-1642b2dc0e51",
+      "schema:sha256": "5a90307f26b0dfe41aae2ab78310ffb026ae4d77cca7093fbc22b5a71ad63666",
+      "schema:contentSize": 68030613,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:1fda8689-d71b-4ef1-ac4d-3dfc84d4d510",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg06/sub-vg06_ses-20250616T150514_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/34b/05b/34b05b70-8659-405a-af63-f3ed19b753a3",
+      "schema:sha256": "52a9ba1aea07af821bafdaafc52bf47e208b5f3fe7677b1f1991614823bcd53d",
+      "schema:contentSize": 68214784,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:88e95e21-8f41-49b7-b01f-00f0ee14c30a",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg06/sub-vg06_ses-20250616T152233_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/d51/25b/d5125b04-e1b9-4b89-a36a-cda8931d5d6a",
+      "schema:sha256": "f7e8f38806e8cc6a8763927219e7973555dffc26e1738b998ea623414652564e",
+      "schema:contentSize": 60741897,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:f5f86fb4-d511-496b-97b6-859d9ead22a9",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg06/sub-vg06_ses-20250616T153738_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/c44/8ca/c448ca0a-902d-49fd-9bf5-8a9144a86e38",
+      "schema:sha256": "b1ca725e7ac0ed298527b645f18fb428db3b0db1ed7e0a9d85a26ecf4c9376f7",
+      "schema:contentSize": 68376745,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:2416b458-878f-418c-aefe-a8ea81ce7897",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg06/sub-vg06_ses-20250616T154202_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/e97/c31/e97c3182-4c9e-4599-902e-7d722313a70b",
+      "schema:sha256": "92cd25e1e1da25f2d3dbda776a1c8ebf6661405634b208fd42dc6b7035e4f1d7",
+      "schema:contentSize": 68175071,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:01769ecf-3272-403c-96a6-f03af50bbd28",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg06/sub-vg06_ses-20250616T155021_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/21c/44d/21c44d56-6d28-4a48-af4c-3d07eea59433",
+      "schema:sha256": "456a5c634f84752d5a80060002e62aa7353af0bc29a8975671db9914279f6984",
+      "schema:contentSize": 68122438,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:8679e205-26c5-46c6-b887-5ac704850fdb",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg07/sub-vg07_ses-20250627T152816_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/22a/3e3/22a3e39f-50f4-4f4f-8c1c-f593baaae2df",
+      "schema:sha256": "72d0a66d3e0d6661bb06e8fc4dddb0b13bea4921a63559509463580497d0df62",
+      "schema:contentSize": 67299358,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:1c9d4007-ea7d-4302-9150-07917ff3109d",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg07/sub-vg07_ses-20250627T154014_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/800/41f/80041fce-9c92-4b86-9a86-b0fccf44a37c",
+      "schema:sha256": "0ca828956ed8e1182bca102f23a4d74f44ac9e8053c259e874613bd814d1c1e5",
+      "schema:contentSize": 68092580,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:6166ac2e-dec4-4b38-9879-38195bb470df",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg07/sub-vg07_ses-20250627T154238_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/c31/b34/c31b3472-09e5-4b81-9d98-7e048453a73d",
+      "schema:sha256": "7272efc04bd35c2d95ada13620839f52fc27e0b12ce2c0868741fb791ff336b9",
+      "schema:contentSize": 67855892,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:159aea07-7a07-4590-964b-295593de4685",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg07/sub-vg07_ses-20250627T154610_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/0ef/5e3/0ef5e3a9-9ece-4b4c-81ae-82ad5ca1115c",
+      "schema:sha256": "fbbe7bf87b0b941ddfb24423d466d67b5f1fe08c3056965c0ca894ed8bedb53d",
+      "schema:contentSize": 67834696,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:058afc4b-bb28-4675-8f46-4d03e33000e8",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg07/sub-vg07_ses-20250627T155851_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/0ce/a69/0cea6993-a636-471f-9fdc-36a0d3ee1261",
+      "schema:sha256": "b01ef3c873927ae677cfec5a667a5a4959ce658de89f985159fcc358a646d765",
+      "schema:contentSize": 67719175,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:e8a3390b-cc60-424f-90ee-ffdfbc591299",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg07/sub-vg07_ses-20250627T160842_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/39c/e94/39ce94b7-5ba4-480b-bf17-75c9c89083e9",
+      "schema:sha256": "9bc05f135849b31d92817dd58fade58db7c9561357bd78e9b9b166f000e76f2d",
+      "schema:contentSize": 67652640,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:891e7e89-e466-4e5d-b047-a989e598fc9b",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-vg07/sub-vg07_ses-20250627T163609_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/70d/391/70d3913c-1c7b-488a-9ab4-34c2c044cb63",
+      "schema:sha256": "2146079a7f9b8611b643721452e3d0c38626f1729f6e5d624dc1b54653493805",
+      "schema:contentSize": 67838628,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "reproforce:fig6j-m2-silencing#baseline-rate",
+      "@type": "schema:Claim",
+      "schema:text": "The baseline rate, averaged 2 s before and after photostimulation, is 36.6 +/- 13.3 events/min (median +/- m.a.d., n = 6 mice).",
+      "schema:appearance": {
+        "@id": "doi:10.1126/sciadv.aed3610"
+      },
+      "schema:citation": "Results, \"Motor cortex silencing blocks food sniffs\"; Fig. 6I and 6J",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig6j-m2-silencing#run"
+      },
+      "schema:reviewRating": "not reproduced",
+      "schema:reviewBody": "Reproduced if within the reported m.a.d. of the reported median. Qualitatively reproduced if every mouse sniffs less during photostimulation and the signed-rank test is below 0.05.",
+      "schema:description": "85 trains of 2 s photostimulation (50 Hz, 5 ms pulses, from the laser channel of DigitalInput) of 6 mice, kept as the authors' notebook keeps them: at least 4 s from other trains and 2 s inside the food-handling window. As in that notebook, the rate of a train is the number of food sniffs in its 2 s times 30, the baseline is the mean of the same for the 2 s before and the 2 s after, and a mouse's rate is the mean over its trains (foodsniff.analyses.train_rates).",
+      "schema:value": 11.5,
+      "schema:unitText": "events/min",
+      "schema:claimReviewed": "{\"mad\": 13.3, \"n\": \"6 mice\", \"unit\": \"events/min\", \"value\": 36.6}"
+    },
+    {
+      "@id": "reproforce:fig6j-m2-silencing#photostimulation-rate",
+      "@type": "schema:Claim",
+      "schema:text": "The rate during photostimulation is 4.2 +/- 2.3 events/min (median +/- m.a.d., n = 6 mice).",
+      "schema:appearance": {
+        "@id": "doi:10.1126/sciadv.aed3610"
+      },
+      "schema:citation": "Results, \"Motor cortex silencing blocks food sniffs\"; Fig. 6I and 6J",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig6j-m2-silencing#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if within the reported m.a.d. of the reported median. Qualitatively reproduced if every mouse sniffs less during photostimulation and the signed-rank test is below 0.05.",
+      "schema:description": "85 trains of 2 s photostimulation (50 Hz, 5 ms pulses, from the laser channel of DigitalInput) of 6 mice, kept as the authors' notebook keeps them: at least 4 s from other trains and 2 s inside the food-handling window. As in that notebook, the rate of a train is the number of food sniffs in its 2 s times 30, the baseline is the mean of the same for the 2 s before and the 2 s after, and a mouse's rate is the mean over its trains (foodsniff.analyses.train_rates).",
+      "schema:value": 4.1,
+      "schema:unitText": "events/min",
+      "schema:claimReviewed": "{\"mad\": 2.3, \"n\": \"6 mice\", \"unit\": \"events/min\", \"value\": 4.2}"
+    },
+    {
+      "@id": "reproforce:fig6j-m2-silencing#silencing-suppresses-food-sniffs",
+      "@type": "schema:Claim",
+      "schema:text": "Food sniffs nearly cease during photostimulation of secondary motor cortex (W = 0, P = 0.031).",
+      "schema:appearance": {
+        "@id": "doi:10.1126/sciadv.aed3610"
+      },
+      "schema:citation": "Results, \"Motor cortex silencing blocks food sniffs\"; Fig. 6I and 6J",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig6j-m2-silencing#run"
+      },
+      "schema:reviewRating": "not reproduced",
+      "schema:reviewBody": "Reproduced if the test supports the statement.",
+      "schema:description": "85 trains of 2 s photostimulation (50 Hz, 5 ms pulses, from the laser channel of DigitalInput) of 6 mice, kept as the authors' notebook keeps them: at least 4 s from other trains and 2 s inside the food-handling window. As in that notebook, the rate of a train is the number of food sniffs in its 2 s times 30, the baseline is the mean of the same for the 2 s before and the 2 s after, and a mouse's rate is the mean over its trains (foodsniff.analyses.train_rates).",
+      "schema:result": "not supported",
+      "schema:claimReviewed": "{\"W\": 0, \"n\": \"6 mice\", \"p\": 0.031}"
+    }
+  ]
+}
