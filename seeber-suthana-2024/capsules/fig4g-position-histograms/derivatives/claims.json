@@ -1,0 +1,69 @@
+{
+  "capsule": "fig4g-position-histograms",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "real-world-diagonal": {
+      "statement": "During real-world navigation, the estimated positions clustered closely around the actual physical positions within each segment.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4g",
+      "text": "2.31 times the chance level within 10% of the diagonal",
+      "test": {
+        "name": "mean probability within 10% of segment length of the diagonal, over the mean of the histogram",
+        "diagonal_ratio": 2.314
+      },
+      "supported": true,
+      "reported": {
+        "text": "diagonal pattern"
+      },
+      "agreement": {
+        "criterion": "The paper gives no number. Qualitatively reproduced if the probability within 10% of the diagonal exceeds one and a half times the mean of the histogram.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds one 91 by 91 histogram per condition, normalised to the value a uniform distribution would give. It does not say which axis is the actual position, which this measure does not depend on. The histograms are taken as given: the file holds no single estimate to rebuild them from."
+    },
+    "imagined-diagonal": {
+      "statement": "During imagined navigation, the estimated positions also aligned consistently with the positions estimated from the duration of the imagination periods.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4g",
+      "text": "1.52 times the chance level within 10% of the diagonal",
+      "test": {
+        "name": "mean probability within 10% of segment length of the diagonal, over the mean of the histogram",
+        "diagonal_ratio": 1.519
+      },
+      "supported": true,
+      "reported": {
+        "text": "diagonal pattern"
+      },
+      "agreement": {
+        "criterion": "The paper gives no number. Qualitatively reproduced if the probability within 10% of the diagonal exceeds one and a half times the mean of the histogram.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds one 91 by 91 histogram per condition, normalised to the value a uniform distribution would give. It does not say which axis is the actual position, which this measure does not depend on. The histograms are taken as given: the file holds no single estimate to rebuild them from."
+    },
+    "control-no-diagonal": {
+      "statement": "During sole treadmill walking where imagined navigation was absent, reconstruction failed to yield accurate results.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4g",
+      "text": "0.74 times the chance level within 10% of the diagonal",
+      "test": {
+        "name": "mean probability within 10% of segment length of the diagonal, over the mean of the histogram",
+        "diagonal_ratio": 0.738
+      },
+      "supported": true,
+      "reported": {
+        "text": "no diagonal pattern"
+      },
+      "agreement": {
+        "criterion": "The paper gives no number. Qualitatively reproduced if the probability within 10% of the diagonal stays below one and a half times the mean of the histogram.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds one 91 by 91 histogram per condition, normalised to the value a uniform distribution would give. It does not say which axis is the actual position, which this measure does not depend on. The histograms are taken as given: the file holds no single estimate to rebuild them from."
+    }
+  }
+}
