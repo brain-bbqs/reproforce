@@ -1,0 +1,53 @@
+{
+  "Name": "Participants walked the instructed routes",
+  "Description": "The distance between each participant's average walk and the instructed route, for the left and the right route (Fig. 2a).",
+  "BIDSVersion": "1.10.1",
+  "DatasetType": "study",
+  "License": "CC-BY-4.0",
+  "GeneratedBy": [
+    {
+      "Name": "claim.py",
+      "Description": "The analysis of this capsule and the claims it writes.",
+      "CodeURL": "seeber-suthana-2024/capsules/fig2a-routes-walked/code/claim.py"
+    },
+    {
+      "Name": "navigation",
+      "Description": "The reading of the NWB file and the statistics the capsules share.",
+      "CodeURL": "seeber-suthana-2024/code/navigation"
+    },
+    {
+      "Name": "stamped",
+      "Description": "The pinning and fetching of Dandiset assets and the writing of claims.",
+      "CodeURL": "seeber-suthana-2024/code/stamped"
+    }
+  ],
+  "SourceDatasets": [
+    {
+      "URL": "https://dandi.emberarchive.org/dandiset/000479/draft",
+      "Version": "draft",
+      "Path": "sourcedata/dandiset-000479_assets.tsv",
+      "Description": "The assets this capsule reads, each pinned by its asset ID and the SHA-256 of its content, since a draft Dandiset has no version of its own to pin."
+    }
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1038/s41562-025-02119-3"
+  ],
+  "Capsule": {
+    "command": "bash seeber-suthana-2024/capsules/fig2a-routes-walked/code/run.sh",
+    "dandiset": "000479",
+    "assets": [
+      "sub-group/sub-group.nwb"
+    ],
+    "inputs": [
+      "seeber-suthana-2024/capsules/fig2a-routes-walked/code",
+      "seeber-suthana-2024/capsules/fig2a-routes-walked/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/fig2a-routes-walked/derivatives"
+    ],
+    "environment": "seeber-suthana-2024/requirements.txt"
+  }
+}
