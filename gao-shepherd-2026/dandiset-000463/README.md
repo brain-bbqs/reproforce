@@ -14,16 +14,14 @@ In December 2026 every NWB file of 000463 was replaced and every video re-encode
 | Size of 000463 | 3,259.7 GB | 41.8 GB |
 | Videos | 3,246.0 GB, raw frames, 1 to 12 files a session | 31.25 GB, H.264, one file a session |
 | NWB files | 13.64 GB | 10.55 GB |
-| [Dandiset 000696](https://dandi.emberarchive.org/dandiset/000696/draft) | empty | the 2,839 original AVI segments, 3,246.0 GB |
+| [Dandiset 000696](https://dandi.emberarchive.org/dandiset/000696/draft) | empty | every original file of 000463: the 533 NWB files and the 2,839 AVI segments, 3,259.7 GB |
 
 Both Dandisets are drafts with no published version, and the archive reports both as valid.
 
-**The original videos are kept in 000696**, at the paths they had in 000463 and holding the same blobs.
+**Every original file is kept in 000696**, at the path it had in 000463 and holding the same blob: the video segments, and the NWB files as they were before they were replaced.
 The archive stores a file once by its checksum, so registering them there moved no data.
-
-**The original NWB files are assets of no Dandiset.**
-`assets_original.tsv` lists the asset ID, blob, SHA-256 and URL of each.
-The archive still served all 533 on 25 December 2026, but nothing obliges it to keep a blob that no asset holds.
+000696 is therefore 000463 as it was, and each original NWB file there names the segments beside it.
+`assets_original.tsv` lists the asset ID, blob, SHA-256 and URL of each original NWB file.
 
 ### What changed in an NWB file
 
@@ -75,6 +73,7 @@ The frames are dark and noisy, and what a lossy encoding loses first is that noi
 | Check | Result |
 | --- | --- |
 | Every original segment is an asset of 000696 before it leaves 000463. `reencode_videos.py` refuses a session otherwise. | 2,839 of 2,839, listed again after the run |
+| Every original NWB file is an asset of 000696 with the blob, size and SHA-256 it had in 000463, and 000696 holds every segment it names at the path it names. | 533 of 533, naming 2,839 of 2,839 segments. Three downloaded from 000696 and checked against their SHA-256. |
 | Each downloaded segment has the SHA-256 the archive records. | every segment, at encoding time |
 | Each MP4 holds as many frames as its segments together. | 492 of 492, at encoding time |
 | Each MP4, probed in the archive, is H.264 High, 4:2:0, 480 by 480, 300 frames a second, and holds as many frames as the session has pose rows. | 492 of 492 (`videos.tsv`), 8,911,940 frames |
@@ -104,6 +103,7 @@ What was not checked:
 | `audit.py` | Pins every NWB asset in `assets.tsv` and writes `audit.tsv`. |
 | `repackage.py` | Rewrites one NWB file with the changes of the table above, and changes nothing else. |
 | `backup_videos.py` | Registers the videos of 000463 in 000696. |
+| `backup_nwb.py` | Registers the original NWB files, listed in `assets_original.tsv`, in 000696. |
 | `reencode_videos.py` | For one session: downloads and checks the segments, encodes the MP4, rewrites the NWB file, and with `--replace` uploads both and removes the segments. |
 | `reencode_all.py` | Runs `reencode_videos.py --replace` over every session that still has segments. |
 | `replace_nwb.py` | Replaces the NWB files that have no video. |
@@ -135,6 +135,14 @@ PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/dandiset-000463/compa
 ```
 
 `compare_replaced.py` needs the original NWB files in the cache of `foodsniff.dandiset`, which `audit.py` fills when it runs before the replacement.
+
+The original NWB files were registered in 000696 after they had been replaced, from the records the archive still kept of them:
+
+```bash
+python gao-shepherd-2026/dandiset-000463/backup_nwb.py
+```
+
+Registering them before the replacement, as for the videos, would not depend on the archive keeping those records.
 
 The capsules under `../capsules/` pin assets by SHA-256, and were pinned again after the replacement.
 
