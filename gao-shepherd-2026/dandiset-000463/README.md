@@ -64,6 +64,8 @@ The capsules do not use these tables: they read the laser channel and group puls
 
 Any series of a file can be aligned to either table.
 In [Neurosift](https://neurosift.app), a `TimeIntervals` table offers that as "Event Related Signal", against any series with a clock: the thermistor, the keypoints, or the digital channels.
+The view opens with a window from 2.5 s before each event to 5 s after, and with that window it stopped with "Maximum call stack size exceeded" on these files, in the build tested: at 50 kHz a window of 4 s already holds more samples than the view's plotting code takes in one call.
+A shorter window works, and can be given in the address of the view, as `#ta_win=-0.5,1` at its end.
 
 The tables say when the laser was triggered and nothing else.
 The paper gives a 470 nm laser at 7.5 mW at the fibre tip, over the olfactory bulb or the motor cortex, but which site a session used is not in its file (see "What needs the authors").
@@ -110,6 +112,7 @@ The frames are dark and noisy, and what a lossy encoding loses first is that noi
 | Where the file holds acquisition timestamps, every video frame time equals the pose timestamp of that frame. | 138 of 138 |
 | In those files, a frame's time is the time of its falling edge on the camera's exposure channel, to the sample. The 19,067 frames past the last edge, in 14 sessions, have the times the pose estimation gives them. | 138 of 138, over 2,488,084 frames |
 | The tables of laser events, derived again by `compare_replaced.py` from the laser channel of the original file: every pulse is a row, and the trains are cut at the pauses and nowhere else. | 87 of 87 files, 516 trains, 34,558 pulses |
+| Neurosift, built from its source (commit `b35c42c`) and run locally on files in the archive, lists `optogenetic_stimulation` and offers "Event Related Signal" on it. The view draws the thermistor around each train with a window of 1.5 s and of 2 s, and a keypoint with a window of 0.3 s. | 2 files |
 | `pynwb.validate` reports no error. | 533 of 533 |
 | The `ImageSeries` names one video, and the archive holds it at that path. No MP4 is left that no file names. | 492 of 492 |
 | NWB Inspector, on one file of each of four layouts, before and after: `check_data_orientation` and `check_regular_timestamps` no longer fire. On one session laid out as in the archive, with the NWB file beside its video, only the missing session metadata listed below is reported. | 4 files, 1 session |
@@ -119,9 +122,9 @@ The frames are dark and noisy, and what a lossy encoding loses first is that noi
 
 What was not checked:
 
-- **The "Event Related Signal" view of Neurosift was not opened on a file.** Neurosift could not be reached from where this was run. Its source offers the view on any group whose type is `TimeIntervals` beside a series with a clock, which is what the files hold.
 - **DeepLabCut was not run on the re-encoded videos.** The pose estimation in the NWB files was made on the originals. Whether the network gives the same keypoints on the MP4s is untested.
 - The PSNR of the whole of each session was measured only for the session of the table above.
+- Why Neurosift's view also stops on a keypoint series, sampled at 300 Hz, with a window of 4 s was not found. It draws one with a window of 0.3 s.
 - The overlay shows that orientation and scale agree. It does not show that frames align one to one, since the mouse moves little over a few frames. That rests on the frame counts.
 
 ## The files and scripts here
