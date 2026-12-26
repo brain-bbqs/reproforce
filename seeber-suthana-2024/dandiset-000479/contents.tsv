@@ -1,0 +1,136 @@
+path	type	shape	dtype	unit	starting_time_s	rate_hz	value	description
+/file_create_date	n/a	1	object	n/a	n/a	n/a	['2026-04-09T14:37:54.186783-05:00']	n/a
+/general/SubjectsTable/age	VectorData	5	object	n/a	n/a	n/a	['P36Y', 'P45Y', 'P24Y', 'P39Y', 'P30Y']	Age of subject. Can be supplied instead of date_of_birth. Must be in ISO 8601 format, e.g., P70D for 70 days or if it is a range, must be [lower]/[upper], e.g., P10W/P12W which means between 10 and 12 weeks.
+/general/SubjectsTable/id	ElementIdentifiers	5	int64	n/a	n/a	n/a	n/a	Subjects in this experiment
+/general/SubjectsTable/individual_subj_link	VectorData	5	object	n/a	n/a	n/a	['relfilepath/sub-S1_ses-20220703T043729_behavior+ecephys.nwb', 'relfilepath/sub-S2_ses-20230723T012252_behavior+ecephys.nwb', 'relfilepath/sub-S3_ses-20230219T002943_behavior+ecephys.nwb', 'relfilepath/sub-S4_ses-20230811T134728_behavior+ecephys.nwb', 'relfilepath/sub-S5_ses-20220104T081228_behavior+ecephys.nwb']	Link to individual subject nwb file, if any. Should be relative file paths or URI.
+/general/SubjectsTable/sex	VectorData	5	object	n/a	n/a	n/a	['M', 'M', 'F', 'M', 'F']	Gender of subject. Must be M, F, O (other), or U (unknown).
+/general/SubjectsTable/species	VectorData	5	object	n/a	n/a	n/a	['Homo sapiens', 'Homo sapiens', 'Homo sapiens', 'Homo sapiens', 'Homo sapiens']	Species of subject. Can be Latin binomial e.g., Mus musculus or NCBI taxonomic identifier.
+/general/SubjectsTable/subject_description	VectorData	5	object	n/a	n/a	n/a	['Subject S1', 'Subject S2', 'Subject S3', 'Subject S4', 'Subject S5']	Description of subject and where subject came from (e.g., breeder, if animal).
+/general/SubjectsTable/subject_id	VectorData	5	object	n/a	n/a	n/a	['S1', 'S2', 'S3', 'S4', 'S5']	ID of animal/person used/participating in experiment (lab convention).
+/general/extracellular_ephys/electrodes/chan_number	VectorData	18	int64	n/a	n/a	n/a	n/a	Channel number within the participant (1-based)
+/general/extracellular_ephys/electrodes/electrode_number	VectorData	18	int64	n/a	n/a	n/a	n/a	Electrode number within the file
+/general/extracellular_ephys/electrodes/group	VectorData	18	object	n/a	n/a	n/a	n/a	Reference to the ElectrodeGroup.
+/general/extracellular_ephys/electrodes/group_name	VectorData	18	object	n/a	n/a	n/a	n/a	Name of the ElectrodeGroup.
+/general/extracellular_ephys/electrodes/id	ElementIdentifiers	18	int64	n/a	n/a	n/a	n/a	metadata about extracellular electrodes
+/general/extracellular_ephys/electrodes/label	VectorData	18	object	n/a	n/a	n/a	n/a	Label for the electrode, e.g. S4_Chan1
+/general/extracellular_ephys/electrodes/location	VectorData	18	object	n/a	n/a	n/a	n/a	Location of the electrode (channel).
+/general/extracellular_ephys/electrodes/paper_subject_id	VectorData	18	object	n/a	n/a	n/a	n/a	Participant ID used in the paper
+/identifier	n/a	scalar	object	n/a	n/a	n/a	84464b58-b54f-4520-88b4-23bc0f9a3457	n/a
+/processing/analysis/circular_reconstruction_error/err_ctrl_left	VectorData	7327x2	float64	n/a	n/a	n/a	n/a	Complex circular reconstruction error values for control condition, left routes
+/processing/analysis/circular_reconstruction_error/err_ctrl_left_index	VectorIndex	1	uint16	n/a	n/a	n/a	n/a	Index for VectorData 'err_ctrl_left'
+/processing/analysis/circular_reconstruction_error/err_ctrl_right	VectorData	7748x2	float64	n/a	n/a	n/a	n/a	Complex circular reconstruction error values for control condition, right routes
+/processing/analysis/circular_reconstruction_error/err_ctrl_right_index	VectorIndex	1	uint16	n/a	n/a	n/a	n/a	Index for VectorData 'err_ctrl_right'
+/processing/analysis/circular_reconstruction_error/err_imag_left	VectorData	7327x2	float64	n/a	n/a	n/a	n/a	Complex circular reconstruction error values for imagined condition, left routes
+/processing/analysis/circular_reconstruction_error/err_imag_left_index	VectorIndex	1	uint16	n/a	n/a	n/a	n/a	Index for VectorData 'err_imag_left'
+/processing/analysis/circular_reconstruction_error/err_imag_right	VectorData	7748x2	float64	n/a	n/a	n/a	n/a	Complex circular reconstruction error values for imagined condition, right routes
+/processing/analysis/circular_reconstruction_error/err_imag_right_index	VectorIndex	1	uint16	n/a	n/a	n/a	n/a	Index for VectorData 'err_imag_right'
+/processing/analysis/circular_reconstruction_error/err_walk_left	VectorData	7327x2	float64	n/a	n/a	n/a	n/a	Complex circular reconstruction error values for walking condition, left routes stored as Nx2, where first column is real part and second column is the imaginary part
+/processing/analysis/circular_reconstruction_error/err_walk_left_index	VectorIndex	1	uint16	n/a	n/a	n/a	n/a	Index for VectorData 'err_walk_left'
+/processing/analysis/circular_reconstruction_error/err_walk_right	VectorData	7748x2	float64	n/a	n/a	n/a	n/a	Complex circular reconstruction error values for walking condition, right routes stored as Nx2, where first column is real part and second column is the imaginary part
+/processing/analysis/circular_reconstruction_error/err_walk_right_index	VectorIndex	1	uint16	n/a	n/a	n/a	n/a	Index for VectorData 'err_walk_right'
+/processing/analysis/circular_reconstruction_error/id	ElementIdentifiers	1	int64	n/a	n/a	n/a	n/a	Complex-valued circular reconstruction error data with shared circular axis. first number is real part, second number is imaginary part. The ph_ax vector defines the circular histogram axis in radians.
+/processing/analysis/circular_reconstruction_error/ph_ax	VectorData	36	float64	n/a	n/a	n/a	n/a	Circular histogram bin edges in radians, approximately spanning -3 to 3
+/processing/analysis/circular_reconstruction_error/ph_ax_index	VectorIndex	1	uint8	n/a	n/a	n/a	n/a	Index for VectorData 'ph_ax'
+/processing/analysis/corr_theta/condition	VectorData	3	object	n/a	n/a	n/a	['control', 'imagined', 'real']	Condition label (control, imagined, real)
+/processing/analysis/corr_theta/correlation	VectorData	3x18	float64	n/a	n/a	n/a	n/a	correlation value for each electrode in the experiment (across all participants) (18 x 1)
+/processing/analysis/corr_theta/id	ElementIdentifiers	3	int64	n/a	n/a	n/a	n/a	Correlation between the mean theta signals from different halves of participants' trials fo control, imagined, and real walks
+/processing/analysis/reconstructed_route_rep/condition	VectorData	16	object	n/a	n/a	n/a	n/a	Condition label  (control, imagined, real)
+/processing/analysis/reconstructed_route_rep/direction	VectorData	16	object	n/a	n/a	n/a	n/a	Direction of route model (left, right)
+/processing/analysis/reconstructed_route_rep/id	ElementIdentifiers	16	int64	n/a	n/a	n/a	n/a	Reconstructed route representations of real-world and imagined navigation. Each data point represents data averaged over 0.5-s time bins, derived from data pooled across all channels.
+/processing/analysis/reconstructed_route_rep/model_type	VectorData	16	object	n/a	n/a	n/a	n/a	Type of route model (-sine, cosine)
+/processing/analysis/reconstructed_route_rep/route_reconstruction	VectorData	117232	float64	n/a	n/a	n/a	n/a	reconstructed route representations using 0.5-s time bins of theta (Z)
+/processing/analysis/reconstructed_route_rep/route_reconstruction_index	VectorIndex	16	uint32	n/a	n/a	n/a	n/a	Index for VectorData 'route_reconstruction'
+/processing/analysis/rel_pos_theta/id	ElementIdentifiers	181	int64	n/a	n/a	n/a	n/a	Theta activity for each segment of the route
+/processing/analysis/rel_pos_theta/segment_position	VectorData	181	float64	n/a	n/a	n/a	n/a	Relative position along the segmented route (0 to 2pi)
+/processing/analysis/rel_pos_theta/theta_S1_Chan1	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S1_Chan1
+/processing/analysis/rel_pos_theta/theta_S1_Chan2	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S1_Chan2
+/processing/analysis/rel_pos_theta/theta_S1_Chan3	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S1_Chan3
+/processing/analysis/rel_pos_theta/theta_S1_Chan4	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S1_Chan4
+/processing/analysis/rel_pos_theta/theta_S2_Chan1	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S2_Chan1
+/processing/analysis/rel_pos_theta/theta_S2_Chan2	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S2_Chan2
+/processing/analysis/rel_pos_theta/theta_S2_Chan3	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S2_Chan3
+/processing/analysis/rel_pos_theta/theta_S3_Chan1	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S3_Chan1
+/processing/analysis/rel_pos_theta/theta_S3_Chan3	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S3_Chan3
+/processing/analysis/rel_pos_theta/theta_S3_Chan4	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S3_Chan4
+/processing/analysis/rel_pos_theta/theta_S4_Chan1	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S4_Chan1
+/processing/analysis/rel_pos_theta/theta_S4_Chan2	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S4_Chan2
+/processing/analysis/rel_pos_theta/theta_S4_Chan3	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S4_Chan3
+/processing/analysis/rel_pos_theta/theta_S4_Chan4	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S4_Chan4
+/processing/analysis/rel_pos_theta/theta_S5_Chan1	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S5_Chan1
+/processing/analysis/rel_pos_theta/theta_S5_Chan2	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S5_Chan2
+/processing/analysis/rel_pos_theta/theta_S5_Chan3	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S5_Chan3
+/processing/analysis/rel_pos_theta/theta_S5_Chan4	VectorData	181	float64	n/a	n/a	n/a	n/a	Theta activity (z) for electrode S5_Chan4
+/processing/analysis/route_models/condition	VectorData	12	object	n/a	n/a	n/a	n/a	Condition label  (baseline_model, imagined, real)
+/processing/analysis/route_models/direction	VectorData	12	object	n/a	n/a	n/a	n/a	Direction of route model (left, right)
+/processing/analysis/route_models/id	ElementIdentifiers	12	int64	n/a	n/a	n/a	n/a	-sine and cosine route models for left and right walks for reconstructed real and imagined walks
+/processing/analysis/route_models/model_type	VectorData	12	object	n/a	n/a	n/a	n/a	Type of route model (-sine, cosine)
+/processing/analysis/route_models/theta_reconstruction	VectorData	90450	float64	n/a	n/a	n/a	n/a	theta recontsructions during the walkling routes (Z)
+/processing/analysis/route_models/theta_reconstruction_index	VectorIndex	12	uint32	n/a	n/a	n/a	n/a	Index for VectorData 'theta_reconstruction'
+/processing/analysis/route_probability_maps/H2D_ctrl	VectorData	91x91	float64	n/a	n/a	n/a	n/a	2D probability map for control walks, rows and columns corresopnd to lin_ax
+/processing/analysis/route_probability_maps/H2D_ctrl_index	VectorIndex	1	uint8	n/a	n/a	n/a	n/a	Index for VectorData 'H2D_ctrl'
+/processing/analysis/route_probability_maps/H2D_imag	VectorData	91x91	float64	n/a	n/a	n/a	n/a	2D probability map for imagined walks, rows and columns corresopnd to lin_ax
+/processing/analysis/route_probability_maps/H2D_imag_index	VectorIndex	1	uint8	n/a	n/a	n/a	n/a	Index for VectorData 'H2D_imag'
+/processing/analysis/route_probability_maps/H2D_walk	VectorData	91x91	float64	n/a	n/a	n/a	n/a	2D probability map for walked routes, rows and columns corresopnd to lin_ax
+/processing/analysis/route_probability_maps/H2D_walk_index	VectorIndex	1	uint8	n/a	n/a	n/a	n/a	Index for VectorData 'H2D_walk'
+/processing/analysis/route_probability_maps/id	ElementIdentifiers	1	int64	n/a	n/a	n/a	n/a	2D route-position probability maps stored row-wise by condition
+/processing/analysis/route_probability_maps/lin_ax	VectorData	1x91	float64	n/a	n/a	n/a	n/a	Route position in percent from 0 to 100, shared by rows and columns
+/processing/analysis/walk_theta/direction	VectorData	4	object	n/a	n/a	n/a	['left', 'left', 'right', 'right']	left or right route
+/processing/analysis/walk_theta/id	ElementIdentifiers	4	int64	n/a	n/a	n/a	n/a	Theta for real and imagined walks aligned to average spatial coordinates of left and right walks
+/processing/analysis/walk_theta/theta	VectorData	30150	float64	n/a	n/a	n/a	n/a	Z score theta
+/processing/analysis/walk_theta/theta_index	VectorIndex	4	uint16	n/a	n/a	n/a	n/a	Index for VectorData 'theta'
+/processing/analysis/walk_theta/walk_type	VectorData	4	object	n/a	n/a	n/a	['real', 'imagined', 'real', 'imagined']	Type of walk (real or imagined)
+/processing/analysis/walking_spatial_theta/direction	VectorData	2	object	n/a	n/a	n/a	['left', 'right']	Route identifier (e.g., left, right)
+/processing/analysis/walking_spatial_theta/id	ElementIdentifiers	2	int64	n/a	n/a	n/a	n/a	Theta activity associated with walking route spatial coordinates
+/processing/analysis/walking_spatial_theta/theta	VectorData	15075x1	float64	n/a	n/a	n/a	n/a	Z-scored average theta activity associated with all participants' average walking route
+/processing/analysis/walking_spatial_theta/theta_index	VectorIndex	2	uint16	n/a	n/a	n/a	n/a	Index for VectorData 'theta'
+/processing/behavior/average_walks/direction	VectorData	10	object	n/a	n/a	n/a	n/a	Route label (left/right)
+/processing/behavior/average_walks/id	ElementIdentifiers	10	int64	n/a	n/a	n/a	n/a	Average spatial walk per subject and route
+/processing/behavior/average_walks/subject_id	VectorData	10	object	n/a	n/a	n/a	n/a	Subject identifier
+/processing/behavior/average_walks/x_coordinates	VectorData	75375	float64	n/a	n/a	n/a	n/a	Average spatial walk x coordinates in meters
+/processing/behavior/average_walks/x_coordinates_index	VectorIndex	10	uint32	n/a	n/a	n/a	n/a	Index for VectorData 'x_coordinates'
+/processing/behavior/average_walks/y_coordinates	VectorData	75375	float64	n/a	n/a	n/a	n/a	Average spatial walk y coordinates in meters
+/processing/behavior/average_walks/y_coordinates_index	VectorIndex	10	uint32	n/a	n/a	n/a	n/a	Index for VectorData 'y_coordinates'
+/processing/behavior/hip_angular_velocity/hip_angular_velocity_turns/data	TimeSeries	1001x1	float64	degrees/s	0	250	n/a	Mean angular velocity of hips aligned with all turns across participants
+/processing/behavior/hip_angular_velocity/hip_angular_velocity_turns/starting_time	n/a	scalar	float64	seconds	n/a	n/a	0.0	Mean angular velocity of hips aligned with all turns across participants
+/processing/behavior/hip_speed/hip_speed_turns/data	TimeSeries	1001x1	float64	m/s^2	0	250	n/a	Mean speed of hips aligned with all turns across participants
+/processing/behavior/hip_speed/hip_speed_turns/starting_time	n/a	scalar	float64	seconds	n/a	n/a	0.0	Mean speed of hips aligned with all turns across participants
+/processing/ecephys/P4_theta_trials/data	TimeSeries	7056x35	float64	Z	0	250	n/a	Theta activity for all 35 individual trials for participant S4
+/processing/ecephys/P4_theta_trials/starting_time	n/a	scalar	float64	seconds	n/a	n/a	0.0	Theta activity for all 35 individual trials for participant S4
+/processing/ecephys/avg_theta_turns/data	TimeSeries	1001x1	float64	Z	-3	250	n/a	Average theta activity aligned with all turns across participants
+/processing/ecephys/avg_theta_turns/starting_time	n/a	scalar	float64	seconds	n/a	n/a	-3.0	Average theta activity aligned with all turns across participants
+/processing/ecephys/avg_theta_turns_sem/data	TimeSeries	1001x1	float64	Z	-3	250	n/a	Average theta activity aligned with all turns across participants
+/processing/ecephys/avg_theta_turns_sem/starting_time	n/a	scalar	float64	seconds	n/a	n/a	-3.0	Average theta activity aligned with all turns across participants
+/processing/ecephys/processed_broadband_iEEG/data	ElectricalSeries	1251x4	float64	volts	0	250	n/a	Exemplary broadband iEEG from S4 during real-world navigation (z score)
+/processing/ecephys/processed_broadband_iEEG/electrodes	DynamicTableRegion	4	int64	n/a	n/a	n/a	n/a	Electrodes for participant S4
+/processing/ecephys/processed_broadband_iEEG/starting_time	n/a	scalar	float64	seconds	n/a	n/a	0.0	Exemplary broadband iEEG from S4 during real-world navigation (z score)
+/processing/ecephys/processed_theta_iEEG/data	ElectricalSeries	1251x4	float64	volts	0	250	n/a	Exemplary theta (4-12 Hz) iEEG from S4 during real-world navigation (z score)
+/processing/ecephys/processed_theta_iEEG/starting_time	n/a	scalar	float64	seconds	n/a	n/a	0.0	Exemplary theta (4-12 Hz) iEEG from S4 during real-world navigation (z score)
+/processing/ecephys/time_freq_turns/bands/band_limits	VectorData	65x2	float64	n/a	n/a	n/a	n/a	Low and high limit of each band in Hz.
+/processing/ecephys/time_freq_turns/bands/band_mean	VectorData	65	float64	n/a	n/a	n/a	n/a	The mean Gaussian filters, in Hz.
+/processing/ecephys/time_freq_turns/bands/band_name	VectorData	65	object	n/a	n/a	n/a	n/a	Name of the band, e.g. theta.
+/processing/ecephys/time_freq_turns/bands/id	ElementIdentifiers	65	int64	n/a	n/a	n/a	n/a	Table for describing the bands that DecompositionSeries was generated from.
+/processing/ecephys/time_freq_turns/data	DecompositionSeries	1001x1x65	float64	z	-3	250	n/a	Average time frequency aligned with all turns across participants
+/processing/ecephys/time_freq_turns/metric	n/a	scalar	object	n/a	n/a	n/a	power	Average time frequency aligned with all turns across participants
+/processing/ecephys/time_freq_turns/starting_time	n/a	scalar	float64	seconds	n/a	n/a	-3.0	Average time frequency aligned with all turns across participants
+/processing/ecephys/wavelet_power_left_walks/bands/band_limits	VectorData	65x2	float64	n/a	n/a	n/a	n/a	Low and high limit of each band in Hz.
+/processing/ecephys/wavelet_power_left_walks/bands/band_mean	VectorData	65	float64	n/a	n/a	n/a	n/a	The mean Gaussian filters, in Hz.
+/processing/ecephys/wavelet_power_left_walks/bands/band_name	VectorData	65	object	n/a	n/a	n/a	n/a	Name of the band, e.g. theta.
+/processing/ecephys/wavelet_power_left_walks/bands/id	ElementIdentifiers	65	int64	n/a	n/a	n/a	n/a	Table for describing the bands that DecompositionSeries was generated from.
+/processing/ecephys/wavelet_power_left_walks/data	DecompositionSeries	6708x1x65	float64	uV^2	0	250	n/a	Wavelet power at specific frequencies for left walks, participant S4
+/processing/ecephys/wavelet_power_left_walks/metric	n/a	scalar	object	n/a	n/a	n/a	power	Wavelet power at specific frequencies for left walks, participant S4
+/processing/ecephys/wavelet_power_left_walks/starting_time	n/a	scalar	float64	seconds	n/a	n/a	0.0	Wavelet power at specific frequencies for left walks, participant S4
+/processing/ecephys/wavelet_power_right_walks/bands/band_limits	VectorData	65x2	float64	n/a	n/a	n/a	n/a	Low and high limit of each band in Hz.
+/processing/ecephys/wavelet_power_right_walks/bands/band_mean	VectorData	65	float64	n/a	n/a	n/a	n/a	The mean Gaussian filters, in Hz.
+/processing/ecephys/wavelet_power_right_walks/bands/band_name	VectorData	65	object	n/a	n/a	n/a	n/a	Name of the band, e.g. theta.
+/processing/ecephys/wavelet_power_right_walks/bands/id	ElementIdentifiers	65	int64	n/a	n/a	n/a	n/a	Table for describing the bands that DecompositionSeries was generated from.
+/processing/ecephys/wavelet_power_right_walks/data	DecompositionSeries	6708x1x65	float64	uV^2	0	250	n/a	Wavelet power at specific frequencies for right walks, participant S4
+/processing/ecephys/wavelet_power_right_walks/metric	n/a	scalar	object	n/a	n/a	n/a	power	Wavelet power at specific frequencies for right walks, participant S4
+/processing/ecephys/wavelet_power_right_walks/starting_time	n/a	scalar	float64	seconds	n/a	n/a	0.0	Wavelet power at specific frequencies for right walks, participant S4
+/processing/task/instructed_routes/direction	VectorData	2	object	n/a	n/a	n/a	['left', 'right']	Route identifier (e.g., left, right)
+/processing/task/instructed_routes/id	ElementIdentifiers	2	int64	n/a	n/a	n/a	n/a	Instructed walking routes
+/processing/task/instructed_routes/x_coordinates	VectorData	2x6	float64	n/a	n/a	n/a	n/a	x coordinates in path coordinate frame (m)
+/processing/task/instructed_routes/y_coordinates	VectorData	2x6	float64	n/a	n/a	n/a	n/a	y coordinates in path coordinate frame (m)
+/scratch/n_seg	ScratchData	scalar	int64	n/a	n/a	n/a	1628	n/a
+/session_description	n/a	scalar	object	n/a	n/a	n/a	test multi subjects	n/a
+/session_start_time	n/a	scalar	object	n/a	n/a	n/a	2026-04-09T19:37:54.186512+00:00	n/a
+/timestamps_reference_time	n/a	scalar	object	n/a	n/a	n/a	2026-04-09T19:37:54.186512+00:00	n/a

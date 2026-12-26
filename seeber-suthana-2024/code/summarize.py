@@ -31,7 +31,11 @@ def reported_text(reported: dict, /) -> str:
         return f"{reported['value']}{spread}{unit}"
     if "mean" in reported:
         return f"{reported['minimum']} to {reported['maximum']}, mean {reported['mean']}"
-    parts = [f"{key} = {reported[key]}" for key in ("W", "D", "r", "beta", "d", "p", "P") if key in reported]
+    parts = [
+        f"{key} {reported[key]}" if str(reported[key]).startswith("<") else f"{key} = {reported[key]}"
+        for key in ("W", "D", "r", "beta", "d", "p", "P")
+        if key in reported
+    ]
     return ", ".join(parts)
 
 

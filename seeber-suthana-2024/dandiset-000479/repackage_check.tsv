@@ -1,0 +1,36 @@
+path	difference	first	second
+/file_create_date	shape	(1,)	(2,)
+/general/institution	only in second		
+/general/keywords	only in second		
+/general/lab	only in second		
+/general/related_publications	only in second		
+/processing/analysis/corr_theta@description	attribute	Correlation between the mean theta signals from different halves of participants' trials fo control, imagined, and real walks	Temporal consistency: the correlation between the mean theta signals of two random halves of the trials, averaged over 1,000 splits, for the control, imagine...
+/processing/analysis/reconstructed_route_rep@description	attribute	Reconstructed route representations of real-world and imagined navigation. Each data point represents data averaged over 0.5-s time bins, derived from data p...	Reconstructed route representations of real-world navigation, imagined navigation and the control condition, and the route structure (baseline_model), with e...
+/processing/analysis/reconstructed_route_rep/condition@description	attribute	Condition label  (control, imagined, real)	Condition label (real, imagined, control, baseline_model)
+/processing/analysis/reconstructed_route_rep/route_reconstruction@description	attribute	reconstructed route representations using 0.5-s time bins of theta (Z)	Reconstructed route representation, one value per sample at 250 Hz (z). Fig. 4d shows means over 0.5 s.
+/processing/analysis/route_models@description	attribute	-sine and cosine route models for left and right walks for reconstructed real and imagined walks	-sine and cosine route models (baseline_model) for the left and right routes, and their reconstruction from theta dynamics in real-world navigation, imagined...
+/processing/analysis/route_models/condition	shape	(12,)	(16,)
+/processing/analysis/route_models/condition@description	attribute	Condition label  (baseline_model, imagined, real)	Condition label (baseline_model, real, imagined, control)
+/processing/analysis/route_models/direction	shape	(12,)	(16,)
+/processing/analysis/route_models/id	shape	(12,)	(16,)
+/processing/analysis/route_models/model_type	shape	(12,)	(16,)
+/processing/analysis/route_models/theta_reconstruction	shape	(90450,)	(120600,)
+/processing/analysis/route_models/theta_reconstruction@description	attribute	theta recontsructions during the walkling routes (Z)	Theta reconstructions during the walking routes (z)
+/processing/analysis/route_models/theta_reconstruction_index	shape	(12,)	(16,)
+/processing/analysis/route_probability_maps@description	attribute	2D route-position probability maps stored row-wise by condition	2D histograms of actual against estimated relative position within a route segment, normalised to the value of a uniform distribution. Rows are the actual po...
+/processing/behavior/hip_angular_velocity/hip_angular_velocity_turns/starting_time	values	0.0	-3.0
+/processing/behavior/hip_speed/hip_speed_turns/data@unit	attribute	m/s^2	m/s
+/processing/behavior/hip_speed/hip_speed_turns/starting_time	values	0.0	-3.0
+/processing/ecephys/avg_theta_turns_sem@description	attribute	Average theta activity aligned with all turns across participants	Standard error of the mean theta activity aligned with all turns across participants
+/processing/task/example_turns	only in second		
+/processing/task/example_turns/direction	only in second		
+/processing/task/example_turns/id	only in second		
+/processing/task/example_turns/turn	only in second		
+/processing/task/example_turns/turn_time	only in second		
+/processing/task/route_segments	only in second		
+/processing/task/route_segments/direction	only in second		
+/processing/task/route_segments/id	only in second		
+/processing/task/route_segments/segment	only in second		
+/processing/task/route_segments/start_time	only in second		
+/processing/task/route_segments/stop_time	only in second		
+/session_description	values	test multi subjects	Data behind the figures of Seeber et al. (2025), Human neural dynamics of real-world and imagined navigation: group means, example recordings and model outpu...
