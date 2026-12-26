@@ -1,0 +1,54 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/seeber-suthana-2024/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1038/s41562-025-02119-3",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Human neural dynamics of real-world and imagined navigation"
+    },
+    {
+      "@id": "reproforce:fig2c-theta-before-turns#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule fig2c-theta-before-turns",
+      "prov:used": [
+        {
+          "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-group/sub-group.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ca5/63a/ca563ad5-7f29-4c90-8df5-a23a5446ea13",
+      "schema:sha256": "7d5cf520790956e8094e90f446ba69abbc0a7c533793a6dc8629031604175a44",
+      "schema:contentSize": 13604855,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000479/draft"
+      }
+    },
+    {
+      "@id": "reproforce:fig2c-theta-before-turns#theta-before-turns",
+      "@type": "schema:Claim",
+      "schema:text": "MTL amplitudes within the theta-frequency range increase, most pronounced at upcoming turns just before the completion of a linear segment.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Theta dynamics during real-world navigation\"; Fig. 2c",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig2c-theta-before-turns#run"
+      },
+      "schema:reviewRating": "not reproduced",
+      "schema:reviewBody": "The paper gives no number for this panel. Qualitatively reproduced if, on both routes, the mean z-scored theta in the second before the turns is above the route mean (zero) and exceeds that of the same windows at 95% of the circular shifts. Not reproduced otherwise.",
+      "schema:description": "The file holds the group mean theta of one left anterior hippocampal channel a participant along each route, and no turn times. A turn is taken as the sample at which the group mean walk passes closest to a corner of the instructed route. The file holds no single channel or trial, so the test is over time points of one average, not over participants.",
+      "schema:result": "not supported",
+      "schema:claimReviewed": "{\"text\": \"theta increases before turns\"}"
+    }
+  ]
+}
