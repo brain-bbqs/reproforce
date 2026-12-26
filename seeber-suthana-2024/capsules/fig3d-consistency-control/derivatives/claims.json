@@ -1,0 +1,36 @@
+{
+  "capsule": "fig3d-consistency-control",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "control-consistency": {
+      "statement": "Temporal consistency was absent during sole treadmill walking.",
+      "location": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3d",
+      "text": "mean -0.039, P = 0.960",
+      "test": {
+        "name": "one-sided sign-flip permutation test that the mean temporal consistency over channels exceeds zero",
+        "mean": -0.0386,
+        "p": 0.96000399960004,
+        "permutations": 10000,
+        "channels": 18
+      },
+      "supported": true,
+      "reported": {
+        "p": 0.964
+      },
+      "agreement": {
+        "criterion": "Reproduced if P is below the bound the paper prints (P < 0.001), or, where the paper prints a value, on the same side of 0.05 and within a factor of three of it. Qualitatively reproduced if only on the same side of 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the temporal consistency of each of the 18 channels in the control condition. The paper does not say how it tested a single condition; the sign of each channel's value is flipped at random here, which keeps every value within its participant."
+    }
+  }
+}
