@@ -1,0 +1,54 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/seeber-suthana-2024/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1038/s41562-025-02119-3",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Human neural dynamics of real-world and imagined navigation"
+    },
+    {
+      "@id": "reproforce:fig2a-routes-walked#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule fig2a-routes-walked",
+      "prov:used": [
+        {
+          "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-group/sub-group.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ca5/63a/ca563ad5-7f29-4c90-8df5-a23a5446ea13",
+      "schema:sha256": "7d5cf520790956e8094e90f446ba69abbc0a7c533793a6dc8629031604175a44",
+      "schema:contentSize": 13604855,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000479/draft"
+      }
+    },
+    {
+      "@id": "reproforce:fig2a-routes-walked#routes-walked",
+      "@type": "schema:Claim",
+      "schema:text": "All participants were able to successfully learn the navigational routes as instructed.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Theta dynamics during real-world navigation\"; Fig. 2a",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig2a-routes-walked#run"
+      },
+      "schema:reviewRating": "qualitatively reproduced",
+      "schema:reviewBody": "The paper gives no number. Qualitatively reproduced if the average walk of every participant on both routes stays within 0.5 m, root mean square, of the instructed route, in a room of 14.6 by 13.5 m. Not reproduced otherwise.",
+      "schema:description": "The file holds one average walk per participant and route, 10 in all, and the corner points of both instructed routes. It holds no single walk, so the spread between trials is not tested.",
+      "schema:result": "supported",
+      "schema:claimReviewed": "{\"text\": \"all participants learned the routes\"}"
+    }
+  ]
+}
