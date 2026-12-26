@@ -36,7 +36,7 @@ SERIES_GROUPS = tuple(f"/acquisition/{name}" for name in repackage.SERIES)
 VIDEO_CLOCK = ("timestamps", "starting_time")
 TRAINS, PULSES = "/intervals/optogenetic_stimulation", "/intervals/optogenetic_pulses"
 LASER_CHANNEL = 1
-TRAIN_BREAK = 1.5
+TRAIN_BREAK, LONGEST_INTERVAL = 1.5, 0.5
 
 
 def members(file: h5py.File, /) -> dict[str, h5py.HLObject]:
@@ -158,7 +158,12 @@ def stimulation_row(*, original: h5py.File, replaced: h5py.File) -> dict:
         row["problems"].append("the table of pulses is not the laser's rises and falls")
         return row
     intervals = numpy.diff(rises)
-    first = numpy.concatenate([[0], numpy.flatnonzero(intervals > TRAIN_BREAK * numpy.median(intervals)) + 1])
+    beside = [
+        min(intervals[max(k - 1, 0) : k].tolist() + intervals[k + 1 : k + 2].tolist(), default=numpy.inf)
+        for k in range(len(intervals))
+    ]
+    pauses = [k for k, gap in enumerate(intervals) if gap > LONGEST_INTERVAL or gap > TRAIN_BREAK * beside[k]]
+    first = numpy.array([0, *(k + 1 for k in pauses)])
     last = numpy.concatenate([first[1:] - 1, [len(rises) - 1]])
     checks = {
         "start_time": numpy.array_equal(trains["start_time"][()], rises[first]),

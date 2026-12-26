@@ -1,10 +1,11 @@
 """
 Write ``videos.tsv``: one row for every combined video of EMBER Dandiset 000463 and the segments it replaced.
 
-The segments are read from Dandiset 000696, which keeps them, and each combined video is probed where the archive
-stores it, so that a row holds what the archive serves and not what a run of ``reencode_videos.py`` reported.
-A session whose segments are still in 000463 has no combined video yet and gets a row without one. Needs
-``ffprobe``. Run from the repository root:
+The segments are read from Dandiset 000528, which keeps the original files of 000463 under
+``sourcedata/raw/mouse_food_sniff_source/``, and each combined video is probed where the archive stores it, so
+that a row holds what the archive serves and not what a run of ``reencode_videos.py`` reported. 000528 is
+embargoed, so listing it needs an owner's API key in ``EMBER_DANDI_API_KEY``. Needs ``ffprobe``. Run from the
+repository root:
 
     python gao-shepherd-2026/dandiset-000463/video_table.py
 """
@@ -19,7 +20,8 @@ import archive
 
 HERE = pathlib.Path(__file__).resolve().parent
 DANDISET = "000463"
-BACKUP = "000696"
+ORIGINALS = "000528"
+FOLDER = "sourcedata/raw/mouse_food_sniff_source/"
 PROBED = "codec_name,profile,pix_fmt,width,height,r_frame_rate,nb_frames,duration"
 PROBES = 8
 # The originals are raw frames of 480 by 480 pixels in one of three layouts, told apart by the bytes a frame takes.
@@ -57,8 +59,8 @@ def pose_frames() -> dict[str, str]:
 
 def main() -> None:
     segments: dict[str, list[dict]] = {}
-    for asset in archive.list_assets(BACKUP, glob="*.avi"):
-        segments.setdefault(folder_of(asset["path"]), []).append(asset)
+    for asset in archive.list_assets(ORIGINALS, glob=f"{FOLDER}*.avi"):
+        segments.setdefault(folder_of(asset["path"].removeprefix(FOLDER)), []).append(asset)
     videos = {folder_of(asset["path"]): asset for asset in archive.list_assets(DANDISET, glob="*.mp4", metadata=True)}
     urls = {
         folder: next(link for link in asset["metadata"]["contentUrl"] if "/blobs/" in link)
@@ -101,9 +103,9 @@ def main() -> None:
 
     done = [row for row in rows if "video" in row]
     before, after = sum(row["segment_bytes"] for row in done), sum(row["video_bytes"] for row in done)
-    print(f"{len(rows)} sessions with segments in {BACKUP}, {len(done)} with a combined video in {DANDISET}")
+    print(f"{len(rows)} sessions with segments in {ORIGINALS}, {len(done)} with a combined video in {DANDISET}")
     print(f"those {len(done)}: {before / 1e9:.1f} GB of segments, {after / 1e9:.2f} GB of video")
-    print(f"combined videos without segments in {BACKUP}: {sorted(set(videos) - set(segments))}")
+    print(f"combined videos without segments in {ORIGINALS}: {sorted(set(videos) - set(segments))}")
 
 
 if __name__ == "__main__":

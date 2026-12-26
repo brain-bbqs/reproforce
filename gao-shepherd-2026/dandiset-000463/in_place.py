@@ -9,6 +9,18 @@ import dandi.dandiapi
 import reencode_videos
 
 DANDISET = "000463"
+ATTEMPTS = 3
+
+
+def download(asset: dict, /, *, directory: pathlib.Path) -> pathlib.Path:
+    """One asset, checked against its SHA-256, tried again when a transfer is cut short or fails."""
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            return reencode_videos.download(asset, directory=directory)
+        except (RuntimeError, OSError):
+            if attempt == ATTEMPTS:
+                raise
+    raise AssertionError("unreachable")
 
 
 def edit_assets(paths: list[str], /, *, work: pathlib.Path, edit: Callable[[pathlib.Path], dict], label: str) -> None:
@@ -29,7 +41,7 @@ def edit_assets(paths: list[str], /, *, work: pathlib.Path, edit: Callable[[path
         client.dandi_authenticate()
         dandiset = client.get_dandiset(DANDISET, "draft")
         for asset in assets:
-            local = reencode_videos.download(asset, directory=work)
+            local = download(asset, directory=work)
             record = {"nwb": asset["path"], label: edit(local), "replaced": False}
             if record[label]:
                 dandiset.upload_raw_asset(
