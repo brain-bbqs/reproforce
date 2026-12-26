@@ -11,12 +11,12 @@ So a capsule here can recompute a statistic from the values of a figure, and can
 
 Four findings stand above the single claims:
 
-- **The Dandiset holds the deposit's values exactly.** All 48 arrays the file holds equal the deposit's, bit for bit. Six variables of the deposit are missing from it, none of which a number of the paper rests on (capsule [`deposit-agreement`](capsules/deposit-agreement/)).
-- **The statistics of Figs. 3 and 4 follow from those values.** Of the 31 numbers, intervals and tests of the paper that the capsules recompute for Figs. 3d,e and 4d,e,g,h, 24 come out as printed, among them every point estimate and the whole mixed-effects model of Fig. 3e.
-- **Seven do not come out as printed.** The effect sizes of Fig. 3d (1.76 and 2.72 here, 1.83 and 3.06 in the paper), its two intervals, and two of the shift tests of Fig. 4 differ, in each case where the Methods leave the computation open. The seventh is the "r = 0.67" of Fig. 3e, which is Spearman's coefficient; Pearson's, which the Methods name, is 0.60.
+- **The Dandiset holds the deposit's values exactly.** 44 of the deposit's 54 arrays are in the file and equal the deposit's, bit for bit. Four more are not stored, and come out the same when they are recomputed from the file. Six are missing, none of which a number of the paper rests on (capsule [`deposit-agreement`](capsules/deposit-agreement/)).
+- **The statistics of Figs. 3 and 4 follow from those values.** The capsules recompute 31 numbers, intervals and tests of Figs. 3d,e and 4d,e,g,h. 24 are reproduced: 21 come out as printed, among them the whole mixed-effects model of Fig. 3e, and three P values come within a factor of three.
+- **Seven are not.** The effect sizes of Fig. 3d (1.76 and 2.72 here, 1.83 and 3.06 in the paper), its two intervals, and two of the shift tests of Fig. 4 differ, in each case where the Methods leave the computation open. The seventh is the "r = 0.67" of Fig. 3e, which is Spearman's coefficient; Pearson's, which the Methods name, is 0.60.
 - **The file disagrees with the paper on the participants' ages**: 24 to 45 years in the file, 24 to 40 in the paper.
 
-25 claims cannot be tested, because they need recordings, single channels or single trials ([`untested_claims.tsv`](untested_claims.tsv)).
+25 claims are not tested ([`untested_claims.tsv`](untested_claims.tsv)). Most need recordings, single channels or single trials. Three have no capsule yet, though the Dandiset holds at least part of what they need.
 [`dandiset-000479/`](dandiset-000479/) reviews how the Dandiset is packaged, and holds corrections that are ready and not applied.
 
 ## Outcomes
@@ -153,7 +153,7 @@ PYTHONPATH=seeber-suthana-2024/code python seeber-suthana-2024/code/pin_assets.p
 | `new_capsule.py`, `pin_assets.py`, `run_capsule.py`, `summarize.py` | the scripts of the same names | Paths and titles come from `project.json` and from where the script lies. |
 
 `requirements.txt` is the Shepherd project's, so both projects run in one environment.
-The repository's `.datalad/config` and `.noannex` are the same files as on that branch, so the two merge without conflict.
+The repository's `.datalad/config` and `.noannex` are the same files as on that branch. The root `README.md` and `.gitignore` differ, and need merging by hand.
 
 The tools are copied and not shared, for two reasons.
 Pull request 3 is not merged, so this branch cannot import from it.
@@ -185,7 +185,7 @@ Where the Methods do not settle it, the capsules do this:
 | To do: linting. | `pyproject.toml` configures ruff, and the new code passes `ruff check` and `ruff format`. The scripts of pull request 2 are excluded. No workflow runs it yet. |
 | To do: clean up the code. | Done for the conversion script's paths only. The figure scripts and the notebook are untouched. |
 | To do: save outputs. | Each capsule saves its tables, figures and claims under `derivatives/`, in the commit of its run. |
-| To do: dump the plotted data from MATLAB and compute an error. | The authors' scripts plot the deposit's arrays as they are, so the arrays are the plotted data. `deposit-agreement` compares all of them with the Dandiset: the error is zero. No figure was redrawn in MATLAB. |
+| To do: dump the plotted data from MATLAB and compute an error. | The authors' scripts plot the deposit's arrays as they are, so the arrays are the plotted data. `deposit-agreement` compares the 48 that the Dandiset holds or allows to be recomputed: the error is zero. No figure was redrawn in MATLAB. |
 
 `envs/Dockerfile` and `derivatives/` of pull request 2 are unchanged. The Dockerfile installs unpinned packages and was not built here.
 
@@ -199,4 +199,4 @@ Where the Methods do not settle it, the capsules do this:
 | **Modular** | One claim per capsule, each with its own inputs and outputs, none reading another's. | Capsules are directories of this repository, not datasets of their own. |
 | **Portable** | Commands use paths relative to the repository root, and the Python environment is pinned exactly. | The environment is a pinned package list, not a container image. |
 | **Ephemeral** | A capsule runs from a fresh clone, and starts from an empty `derivatives/`. | Capsules are run by hand, not by a workflow. |
-| **Distributable** | The repository and the Dandiset are public. | Neither has an archived release yet. The deposit is CC-BY-NC-ND-4.0 where the Dandiset is CC-BY-4.0 ([issue 6](https://github.com/brain-bbqs/reproforce/issues/6)). The deposit's files are not copied here, but five tables of the capsules repeat values of it, read from the Dandiset, and the other tables and the figures are computed from them. |
+| **Distributable** | The repository and the Dandiset are public. | Neither has an archived release yet. The deposit is CC-BY-NC-ND-4.0 where the Dandiset is CC-BY-4.0 ([issue 6](https://github.com/brain-bbqs/reproforce/issues/6)). The deposit's files are not copied here, but files made from the Dandiset repeat its values: tables and figures of the capsules, and the saved output of the notebook. |

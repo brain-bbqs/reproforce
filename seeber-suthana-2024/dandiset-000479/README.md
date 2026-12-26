@@ -40,9 +40,9 @@ It uses the `ndx-multisubjects` extension to describe five participants in one f
 
 | Check | Result |
 | --- | --- |
-| Every array of the deposit against its copy in the file, value by value (capsule [`deposit-agreement`](../capsules/deposit-agreement/)). | 48 of 48 arrays identical, bit for bit, 1,735,747 values. 6 of the deposit's 54 variables are not in the file (below). |
+| Every array of the deposit against its copy in the file, value by value (capsule [`deposit-agreement`](../capsules/deposit-agreement/)). | 44 of the deposit's 54 arrays are in the file, identical bit for bit. Four more are not stored, and come out identical when recomputed from it. Six are missing (below). |
 | The conversion script of pull request 2, given its paths as arguments and run on the deposit, against the file in the archive (`compare.py`). | Every array is the same. The script writes a different session description, start time and identifier, and wavelet frequencies that differ in the last digit (2e-15). So the file in the archive came from an earlier state of the script. |
-| The deposit's files in the lab's staging Dandiset 000530, under `sourcedata/raw/Seeber_etal_2024_data_code/`, against Zenodo's. | 10 of 10 files have the same SHA-256. |
+| The copy of the deposit in the lab's staging Dandiset, which is not public, against Zenodo's. | 10 of 10 files have the same SHA-256. |
 | `pynwb.validate` | No error. |
 | NWB Inspector, with the DANDI configuration | 1 critical (`Subject is missing`, which follows from the multi-subject extension) and 11 suggestions. |
 | The capsules of this project read the file. | 17 of 17 run. |
@@ -130,6 +130,6 @@ python seeber-suthana-2024/dandiset-000479/compare.py ~/.cache/reproforce/sha256
 
 ## If the replacement is approved
 
-1. Register the original file in the lab's staging Dandiset 000530 under `sourcedata/raw/{name}_source/sub-group/sub-group.nwb`, holding the same blob, which moves no data. The deposit's own files are already there under `sourcedata/raw/Seeber_etal_2024_data_code/`. The folder name is to be confirmed.
+1. Register the original file in the lab's staging Dandiset under `sourcedata/raw/{name}_source/sub-group/sub-group.nwb`, holding the same blob, which moves no data. The folder name is to be confirmed ([issue 5](https://github.com/brain-bbqs/reproforce/issues/5)).
 2. Upload the corrected copy in place of the asset, download it again, and compare it with the copy checked here.
 3. Pin the new asset in every capsule, run them again, and confirm that every table and outcome is the same.
