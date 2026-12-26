@@ -1,0 +1,90 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/seeber-suthana-2024/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1038/s41562-025-02119-3",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Human neural dynamics of real-world and imagined navigation"
+    },
+    {
+      "@id": "reproforce:fig4g-real-world-position#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule fig4g-real-world-position",
+      "prov:used": [
+        {
+          "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-group/sub-group.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ca5/63a/ca563ad5-7f29-4c90-8df5-a23a5446ea13",
+      "schema:sha256": "7d5cf520790956e8094e90f446ba69abbc0a7c533793a6dc8629031604175a44",
+      "schema:contentSize": 13604855,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000479/draft"
+      }
+    },
+    {
+      "@id": "reproforce:fig4g-real-world-position#median-error",
+      "@type": "schema:Claim",
+      "schema:text": "Relative segment positions could be reconstructed better than chance during real-world navigation.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Reconstructing imagined positions\"; Fig. 4g,h",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig4g-real-world-position#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+      "schema:description": "The file holds 15075 reconstruction errors of real-world navigation as complex numbers of length one. The paper does not define delta; the median size of the error angle, in radians, gives the printed value, and half of pi is the value of errors at random. The errors are taken as given: the file holds no theta series of single channels, so the reconstruction model cannot be fitted again. The angle between the reconstruction and the route structure that the file also holds differs from the stored error by a median of 1.05 rad, and has a median size of 0.67 rad, so the stored errors were not computed from them.",
+      "schema:value": 0.6253,
+      "schema:unitText": "rad",
+      "schema:claimReviewed": "{\"unit\": \"rad\", \"value\": 0.63}"
+    },
+    {
+      "@id": "reproforce:fig4g-real-world-position#interval",
+      "@type": "schema:Claim",
+      "schema:text": "Relative segment positions could be reconstructed better than chance during real-world navigation. (95% confidence interval)",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Reconstructing imagined positions\"; Fig. 4g,h",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig4g-real-world-position#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if both bounds round to the bounds the paper prints. Qualitatively reproduced if the interval lies on the same side of zero, or includes zero, as the printed one does.",
+      "schema:description": "The file holds 15075 reconstruction errors of real-world navigation as complex numbers of length one. The paper does not define delta; the median size of the error angle, in radians, gives the printed value, and half of pi is the value of errors at random. The errors are taken as given: the file holds no theta series of single channels, so the reconstruction model cannot be fitted again. The angle between the reconstruction and the route structure that the file also holds differs from the stored error by a median of 1.05 rad, and has a median size of 0.67 rad, so the stored errors were not computed from them. The paper does not name the method of its interval. Errors are resampled with replacement here, 2000 times, which treats neighbouring samples as independent.",
+      "schema:value": 0.612,
+      "schema:unitText": "rad",
+      "schema:claimReviewed": "{\"text\": \"0.61 to 0.64\"}"
+    },
+    {
+      "@id": "reproforce:fig4g-real-world-position#permutation-test",
+      "@type": "schema:Claim",
+      "schema:text": "Relative segment positions could be reconstructed better than chance during real-world navigation. (permutation test against the control condition)",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Reconstructing imagined positions\"; Fig. 4g,h",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig4g-real-world-position#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if P is below the bound the paper prints (P < 0.001), or, where the paper prints a value, on the same side of 0.05 and within a factor of three of it. Qualitatively reproduced if only on the same side of 0.05.",
+      "schema:description": "The file holds 15075 reconstruction errors of real-world navigation as complex numbers of length one. The paper does not define delta; the median size of the error angle, in radians, gives the printed value, and half of pi is the value of errors at random. The errors are taken as given: the file holds no theta series of single channels, so the reconstruction model cannot be fitted again. The angle between the reconstruction and the route structure that the file also holds differs from the stored error by a median of 1.05 rad, and has a median size of 0.67 rad, so the stored errors were not computed from them. The Methods describe this reassignment of labels, and a second null of positions shifted at random, which needs the estimated positions and is not run.",
+      "schema:result": "supported",
+      "schema:claimReviewed": "{\"p\": \"< 0.001\"}"
+    }
+  ]
+}
