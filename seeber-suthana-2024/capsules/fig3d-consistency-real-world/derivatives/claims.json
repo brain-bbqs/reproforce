@@ -1,0 +1,91 @@
+{
+  "capsule": "fig3d-consistency-real-world",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "difference": {
+      "statement": "The highest level of temporal consistency was observed during real-world navigation.",
+      "location": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3d",
+      "value": 0.2647,
+      "text": "0.26",
+      "unit": "correlation coefficient",
+      "reported": {
+        "value": 0.26,
+        "unit": "correlation coefficient"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the temporal consistency of each of the 18 channels in each condition, already averaged over 1,000 random splits of the trials, and the participant of each channel. It holds no trial, so the consistency values themselves are taken as given. The value is the mean over channels of the difference to the control condition.",
+      "detail": {
+        "difference": 0.2646695747440631,
+        "ci_low": 0.20551003961982195,
+        "ci_high": 0.33563056244936135,
+        "p": 9.999000099990002e-05,
+        "d": 2.7246567245238476,
+        "d_control_sd": 3.1317560237119646,
+        "d_paired": 2.2674681125679292,
+        "channels": 18,
+        "channels_above_control": 18
+      }
+    },
+    "interval": {
+      "statement": "The highest level of temporal consistency was observed during real-world navigation. (95% confidence interval)",
+      "location": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3d",
+      "value": 0.2055,
+      "text": "0.21 to 0.34",
+      "unit": "correlation coefficient",
+      "reported": {
+        "text": "0.22 to 0.36"
+      },
+      "agreement": {
+        "criterion": "Reproduced if both bounds round to the bounds the paper prints. Qualitatively reproduced if the interval lies on the same side of zero, or includes zero, as the printed one does.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds the temporal consistency of each of the 18 channels in each condition, already averaged over 1,000 random splits of the trials, and the participant of each channel. It holds no trial, so the consistency values themselves are taken as given. Cluster bootstrap: participants are drawn with replacement, then the channels of each drawn participant, 2000 times. The Methods name the method and not its levels."
+    },
+    "permutation-test": {
+      "statement": "The highest level of temporal consistency was observed during real-world navigation. (one-sided permutation test)",
+      "location": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3d",
+      "text": "P < 0.0001",
+      "test": {
+        "name": "one-sided permutation test, condition labels exchanged within each channel",
+        "p": 9.999000099990002e-05,
+        "permutations": 10000
+      },
+      "supported": true,
+      "reported": {
+        "p": "< 0.001"
+      },
+      "agreement": {
+        "criterion": "Reproduced if P is below the bound the paper prints (P < 0.001), or, where the paper prints a value, on the same side of 0.05 and within a factor of three of it. Qualitatively reproduced if only on the same side of 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the temporal consistency of each of the 18 channels in each condition, already averaged over 1,000 random splits of the trials, and the participant of each channel. It holds no trial, so the consistency values themselves are taken as given. The paper's multilevel block permutation test restricts exchanges to each participant; exchanging the two condition labels of a channel does so. The family-wise error correction over the paper's comparisons is not applied."
+    },
+    "effect-size": {
+      "statement": "The highest level of temporal consistency was observed during real-world navigation. (Cohen's d)",
+      "location": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3d",
+      "value": 2.725,
+      "text": "2.72",
+      "unit": null,
+      "reported": {
+        "value": 3.06
+      },
+      "agreement": {
+        "criterion": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds the temporal consistency of each of the 18 channels in each condition, already averaged over 1,000 random splits of the trials, and the participant of each channel. It holds no trial, so the consistency values themselves are taken as given. Cohen's d is the difference of the two condition means over the pooled sample standard deviation of the channels. The paper does not say which standard deviation it used: over the control condition's alone d is 3.13, and over that of the paired differences 2.27."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+run(ok): /home/user/reproforce (dataset) [bash seeber-suthana-2024/capsules/deposi...]
+add(ok): seeber-suthana-2024/capsules/deposit-agreement/derivatives/agreement.tsv (file)
+add(ok): seeber-suthana-2024/capsules/deposit-agreement/derivatives/claims.json (file)
+add(ok): seeber-suthana-2024/capsules/deposit-agreement/derivatives/claims.jsonld (file)
+save(ok): . (dataset)

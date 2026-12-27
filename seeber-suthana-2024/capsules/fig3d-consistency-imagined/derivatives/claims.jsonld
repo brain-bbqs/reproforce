@@ -1,0 +1,107 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/seeber-suthana-2024/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1038/s41562-025-02119-3",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Human neural dynamics of real-world and imagined navigation"
+    },
+    {
+      "@id": "reproforce:fig3d-consistency-imagined#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule fig3d-consistency-imagined",
+      "prov:used": [
+        {
+          "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-group/sub-group.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ca5/63a/ca563ad5-7f29-4c90-8df5-a23a5446ea13",
+      "schema:sha256": "7d5cf520790956e8094e90f446ba69abbc0a7c533793a6dc8629031604175a44",
+      "schema:contentSize": 13604855,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000479/draft"
+      }
+    },
+    {
+      "@id": "reproforce:fig3d-consistency-imagined#difference",
+      "@type": "schema:Claim",
+      "schema:text": "The temporal consistency across trials was significantly higher for theta dynamics during imagined navigation compared with the control condition of sole treadmill walking.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3d",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig3d-consistency-imagined#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+      "schema:description": "The file holds the temporal consistency of each of the 18 channels in each condition, already averaged over 1,000 random splits of the trials, and the participant of each channel. It holds no trial, so the consistency values themselves are taken as given. The value is the mean over channels of the difference to the control condition.",
+      "schema:value": 0.1508,
+      "schema:unitText": "correlation coefficient",
+      "schema:claimReviewed": "{\"unit\": \"correlation coefficient\", \"value\": 0.15}"
+    },
+    {
+      "@id": "reproforce:fig3d-consistency-imagined#interval",
+      "@type": "schema:Claim",
+      "schema:text": "The temporal consistency across trials was significantly higher for theta dynamics during imagined navigation compared with the control condition of sole treadmill walking. (95% confidence interval)",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3d",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig3d-consistency-imagined#run"
+      },
+      "schema:reviewRating": "qualitatively reproduced",
+      "schema:reviewBody": "Reproduced if both bounds round to the bounds the paper prints. Qualitatively reproduced if the interval lies on the same side of zero, or includes zero, as the printed one does.",
+      "schema:description": "The file holds the temporal consistency of each of the 18 channels in each condition, already averaged over 1,000 random splits of the trials, and the participant of each channel. It holds no trial, so the consistency values themselves are taken as given. Cluster bootstrap: participants are drawn with replacement, then the channels of each drawn participant, 2000 times. The Methods name the method and not its levels.",
+      "schema:value": 0.0861,
+      "schema:unitText": "correlation coefficient",
+      "schema:claimReviewed": "{\"text\": \"0.09 to 0.26\"}"
+    },
+    {
+      "@id": "reproforce:fig3d-consistency-imagined#permutation-test",
+      "@type": "schema:Claim",
+      "schema:text": "The temporal consistency across trials was significantly higher for theta dynamics during imagined navigation compared with the control condition of sole treadmill walking. (one-sided permutation test)",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3d",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig3d-consistency-imagined#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if P is below the bound the paper prints (P < 0.001), or, where the paper prints a value, on the same side of 0.05 and within a factor of three of it. Qualitatively reproduced if only on the same side of 0.05.",
+      "schema:description": "The file holds the temporal consistency of each of the 18 channels in each condition, already averaged over 1,000 random splits of the trials, and the participant of each channel. It holds no trial, so the consistency values themselves are taken as given. The paper's multilevel block permutation test restricts exchanges to each participant; exchanging the two condition labels of a channel does so. The family-wise error correction over the paper's comparisons is not applied.",
+      "schema:result": "supported",
+      "schema:claimReviewed": "{\"p\": \"< 0.001\"}"
+    },
+    {
+      "@id": "reproforce:fig3d-consistency-imagined#effect-size",
+      "@type": "schema:Claim",
+      "schema:text": "The temporal consistency across trials was significantly higher for theta dynamics during imagined navigation compared with the control condition of sole treadmill walking. (Cohen's d)",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3d",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig3d-consistency-imagined#run"
+      },
+      "schema:reviewRating": "qualitatively reproduced",
+      "schema:reviewBody": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+      "schema:description": "The file holds the temporal consistency of each of the 18 channels in each condition, already averaged over 1,000 random splits of the trials, and the participant of each channel. It holds no trial, so the consistency values themselves are taken as given. Cohen's d is the difference of the two condition means over the pooled sample standard deviation of the channels. The paper does not say which standard deviation it used: over the control condition's alone d is 1.78, and over that of the paired differences 1.44.",
+      "schema:value": 1.756,
+      "schema:claimReviewed": "{\"value\": 1.83}"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+run(ok): /home/user/reproforce (dataset) [bash seeber-suthana-2024/capsules/fig2e-...]
+add(ok): seeber-suthana-2024/capsules/fig2e-theta-precedes-turns/derivatives/claims.json (file)
+add(ok): seeber-suthana-2024/capsules/fig2e-theta-precedes-turns/derivatives/claims.jsonld (file)
+add(ok): seeber-suthana-2024/capsules/fig2e-theta-precedes-turns/derivatives/turn_aligned.png (file)
+add(ok): seeber-suthana-2024/capsules/fig2e-theta-precedes-turns/derivatives/turn_aligned.tsv (file)
+save(ok): . (dataset)

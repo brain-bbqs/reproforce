@@ -1,0 +1,95 @@
+{
+  "capsule": "methods-participants",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "participants": {
+      "statement": "Five participants volunteered for this study.",
+      "location": "Methods, \"Participants\", \"iEEG recording\" and \"Reconstructing imagined positions\"",
+      "value": 5,
+      "text": "5",
+      "unit": null,
+      "reported": {
+        "value": 5,
+        "unit": "participants"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the count in the file is the count the paper gives.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Read from general/SubjectsTable and general/extracellular_ephys/electrodes of the NWB file."
+    },
+    "age-range": {
+      "statement": "The participants were 24 to 40 years old.",
+      "location": "Methods, \"Participants\", \"iEEG recording\" and \"Reconstructing imagined positions\"",
+      "value": 45,
+      "text": "24 to 45 years",
+      "unit": "years",
+      "reported": {
+        "text": "24 to 40 years"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the youngest and the oldest participant in the file are 24 and 40 years old. Qualitatively reproduced if every age in the file lies within 24 to 40 years.",
+        "outcome": "not reproduced"
+      },
+      "evidence": "Read from general/SubjectsTable and general/extracellular_ephys/electrodes of the NWB file. The file gives the ages 36, 45, 24, 39, 30 years, 1 of them outside the range the paper gives.",
+      "detail": {
+        "ages_years": [
+          36,
+          45,
+          24,
+          39,
+          30
+        ]
+      }
+    },
+    "sex": {
+      "statement": "Three participants were male and two female.",
+      "location": "Methods, \"Participants\", \"iEEG recording\" and \"Reconstructing imagined positions\"",
+      "value": 3,
+      "text": "3 male, 2 female",
+      "unit": null,
+      "reported": {
+        "text": "3 male, 2 female"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the count in the file is the count the paper gives.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Read from general/SubjectsTable and general/extracellular_ephys/electrodes of the NWB file."
+    },
+    "channels": {
+      "statement": "The analyses used 18 channels within the medial temporal lobe, up to four in each participant.",
+      "location": "Methods, \"Participants\", \"iEEG recording\" and \"Reconstructing imagined positions\"",
+      "value": 18,
+      "text": "18 channels, 3 to 4 a participant",
+      "unit": null,
+      "reported": {
+        "value": 18,
+        "unit": "channels"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the count in the file is the count the paper gives. No participant may have more than four.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Read from general/SubjectsTable and general/extracellular_ephys/electrodes of the NWB file.",
+      "detail": {
+        "channels_by_participant": {
+          "S1": 4,
+          "S2": 3,
+          "S3": 3,
+          "S4": 4,
+          "S5": 4
+        }
+      }
+    }
+  }
+}

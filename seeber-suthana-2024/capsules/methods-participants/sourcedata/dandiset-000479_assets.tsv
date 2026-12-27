@@ -1,0 +1,2 @@
+path	asset_id	blob	size	sha256	dandi_etag	url
+sub-group/sub-group.nwb	38746f39-7f4e-48b7-9a2f-4f8ae612c8d0	ca563ad5-7f29-4c90-8df5-a23a5446ea13	13604855	7d5cf520790956e8094e90f446ba69abbc0a7c533793a6dc8629031604175a44	011eeae7e3dfd9f7f2f0e1c068992196-1	https://ember-open-data.s3.amazonaws.com/blobs/ca5/63a/ca563ad5-7f29-4c90-8df5-a23a5446ea13

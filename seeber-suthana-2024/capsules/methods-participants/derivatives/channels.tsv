@@ -1,0 +1,19 @@
+label	subject	channel	location
+S1_Chan1	S1	1	Left HP/HP
+S1_Chan2	S1	2	Left HP/Sub
+S1_Chan3	S1	3	Right HP/HP
+S1_Chan4	S1	4	Right HP/Sub
+S2_Chan1	S2	1	Left HP/PRC
+S2_Chan2	S2	2	Left PRC/PHC
+S2_Chan3	S2	3	Right PHC/Fs
+S3_Chan1	S3	1	Left HP/PRC
+S3_Chan3	S3	3	Right HP/PRC
+S3_Chan4	S3	4	Right PRC/PHC
+S4_Chan1	S4	1	Left Amy/HP
+S4_Chan2	S4	2	Left HP/HP
+S4_Chan3	S4	3	Right Tp/PRC
+S4_Chan4	S4	4	Right PRC/HP
+S5_Chan1	S5	1	Left HP/HP
+S5_Chan2	S5	2	Left HP/HP
+S5_Chan3	S5	3	Right HP/HP
+S5_Chan4	S5	4	Right HP/PHC

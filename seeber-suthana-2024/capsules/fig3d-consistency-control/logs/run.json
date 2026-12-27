@@ -1,0 +1,28 @@
+{
+  "capsule": "fig3d-consistency-control",
+  "exit_code": 0,
+  "started_at": "2026-12-26T19:16:33+00:00",
+  "finished_at": "2026-12-26T19:16:35+00:00",
+  "parent_commit": "0dc798d04d702dc59a7cc1b27dc27d488ba50d8e",
+  "commit": "c93f6343eaf32b60e29595a17abb92be6a1664f5",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash seeber-suthana-2024/capsules/fig3d-consistency-control/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "seeber-suthana-2024/capsules/fig3d-consistency-control/code",
+      "seeber-suthana-2024/capsules/fig3d-consistency-control/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/fig3d-consistency-control/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun c93f6343eaf32b60e29595a17abb92be6a1664f5",
+  "github_actions": null
+}

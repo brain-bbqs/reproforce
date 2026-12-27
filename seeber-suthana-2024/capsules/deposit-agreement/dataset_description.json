@@ -1,0 +1,58 @@
+{
+  "Name": "The Dandiset holds the values of the authors' deposit",
+  "Description": "Every array of the four MATLAB files of the authors' Zenodo deposit, compared value by value with the array the NWB file holds for it.",
+  "BIDSVersion": "1.10.1",
+  "DatasetType": "study",
+  "License": "CC-BY-4.0",
+  "GeneratedBy": [
+    {
+      "Name": "claim.py",
+      "Description": "The analysis of this capsule and the claims it writes.",
+      "CodeURL": "seeber-suthana-2024/capsules/deposit-agreement/code/claim.py"
+    },
+    {
+      "Name": "navigation",
+      "Description": "The reading of the NWB file and the statistics the capsules share.",
+      "CodeURL": "seeber-suthana-2024/code/navigation"
+    },
+    {
+      "Name": "stamped",
+      "Description": "The pinning and fetching of Dandiset assets and the writing of claims.",
+      "CodeURL": "seeber-suthana-2024/code/stamped"
+    }
+  ],
+  "SourceDatasets": [
+    {
+      "URL": "https://dandi.emberarchive.org/dandiset/000479/draft",
+      "Version": "draft",
+      "Path": "sourcedata/dandiset-000479_assets.tsv",
+      "Description": "The assets this capsule reads, each pinned by its asset ID and the SHA-256 of its content, since a draft Dandiset has no version of its own to pin."
+    },
+    {
+      "URL": "https://doi.org/10.5281/zenodo.13743052",
+      "Version": "md5:fe4b22e895a729a26c009d1992dc257e (Seeber_etal_2024_data_code.zip)",
+      "Description": "The authors' deposit of the data behind the figures and the MATLAB scripts that plot them, licensed CC-BY-NC-ND-4.0. The capsule downloads it into a cache outside the repository, checks its MD5, and writes only how far each array differs from the Dandiset's copy."
+    }
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1038/s41562-025-02119-3"
+  ],
+  "Capsule": {
+    "command": "bash seeber-suthana-2024/capsules/deposit-agreement/code/run.sh",
+    "dandiset": "000479",
+    "assets": [
+      "sub-group/sub-group.nwb"
+    ],
+    "inputs": [
+      "seeber-suthana-2024/capsules/deposit-agreement/code",
+      "seeber-suthana-2024/capsules/deposit-agreement/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/deposit-agreement/derivatives"
+    ],
+    "environment": "seeber-suthana-2024/requirements.txt"
+  }
+}

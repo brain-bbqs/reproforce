@@ -1,0 +1,18 @@
+{
+  "name": "seeber-suthana-2024",
+  "package": "navigation",
+  "package_description": "The reading of the NWB file and the statistics the capsules share.",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "repository": "https://github.com/brain-bbqs/reproforce",
+  "sources": [],
+  "inputs": []
+}

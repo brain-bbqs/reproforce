@@ -1,0 +1,235 @@
+{
+  "capsule": "fig4e-route-structure-correlation",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "real-correlation": {
+      "statement": "Theta dynamics were related to the route structure for real-world navigation.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4e",
+      "value": 0.5068,
+      "text": "0.51",
+      "unit": null,
+      "reported": {
+        "value": 0.51
+      },
+      "agreement": {
+        "criterion": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the reconstructed -sine route representation of each condition and route and the -sine route structure, every segment brought to one length. As in the authors' plot_Figure4.m, the value is MATLAB's xcorr(..., 'coeff') at lag 0, averaged over the left and the right route."
+    },
+    "real-interval": {
+      "statement": "Theta dynamics were related to the route structure for real-world navigation. (95% confidence interval)",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4e",
+      "value": 0.4943,
+      "text": "0.49 to 0.52",
+      "unit": null,
+      "reported": {
+        "text": "0.49 to 0.52"
+      },
+      "agreement": {
+        "criterion": "Reproduced if both bounds round to the bounds the paper prints. Qualitatively reproduced if the interval lies on the same side of zero, or includes zero, as the printed one does.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the reconstructed -sine route representation of each condition and route and the -sine route structure, every segment brought to one length. As in the authors' plot_Figure4.m, the value is MATLAB's xcorr(..., 'coeff') at lag 0, averaged over the left and the right route. The paper does not name the method of its interval. Samples are resampled with replacement here, 2000 times, which treats neighbouring samples as independent."
+    },
+    "real-shift-test": {
+      "statement": "Theta dynamics were related to the route structure for real-world navigation. (one-sided permutation test)",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4e",
+      "text": "P = 0.018",
+      "test": {
+        "name": "share of the circular shifts of the reconstruction against the route structure whose lag-0 value reaches the unshifted one",
+        "p": 0.018288521905281834,
+        "shifts": 7327
+      },
+      "supported": true,
+      "reported": {
+        "p": "< 0.001"
+      },
+      "agreement": {
+        "criterion": "Reproduced if P is below the bound the paper prints (P < 0.001), or, where the paper prints a value, on the same side of 0.05 and within a factor of three of it. Qualitatively reproduced if only on the same side of 0.05.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds the reconstructed -sine route representation of each condition and route and the -sine route structure, every segment brought to one length. As in the authors' plot_Figure4.m, the value is MATLAB's xcorr(..., 'coeff') at lag 0, averaged over the left and the right route. Every circular shift of the averaged series is used. The route structure repeats once a segment, so a shift by a whole segment keeps much of the correlation, which a shift of single trials at random, if that is what the paper did, need not."
+    },
+    "imagined-correlation": {
+      "statement": "Theta dynamics were related to the route structure for imagined navigation.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4e",
+      "value": 0.293,
+      "text": "0.29",
+      "unit": null,
+      "reported": {
+        "value": 0.29
+      },
+      "agreement": {
+        "criterion": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the reconstructed -sine route representation of each condition and route and the -sine route structure, every segment brought to one length. As in the authors' plot_Figure4.m, the value is MATLAB's xcorr(..., 'coeff') at lag 0, averaged over the left and the right route."
+    },
+    "imagined-interval": {
+      "statement": "Theta dynamics were related to the route structure for imagined navigation. (95% confidence interval)",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4e",
+      "value": 0.2798,
+      "text": "0.28 to 0.31",
+      "unit": null,
+      "reported": {
+        "text": "0.28 to 0.31"
+      },
+      "agreement": {
+        "criterion": "Reproduced if both bounds round to the bounds the paper prints. Qualitatively reproduced if the interval lies on the same side of zero, or includes zero, as the printed one does.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the reconstructed -sine route representation of each condition and route and the -sine route structure, every segment brought to one length. As in the authors' plot_Figure4.m, the value is MATLAB's xcorr(..., 'coeff') at lag 0, averaged over the left and the right route. The paper does not name the method of its interval. Samples are resampled with replacement here, 2000 times, which treats neighbouring samples as independent."
+    },
+    "imagined-shift-test": {
+      "statement": "Theta dynamics were related to the route structure for imagined navigation. (one-sided permutation test)",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4e",
+      "text": "P = 0.015",
+      "test": {
+        "name": "share of the circular shifts of the reconstruction against the route structure whose lag-0 value reaches the unshifted one",
+        "p": 0.014740002729630134,
+        "shifts": 7327
+      },
+      "supported": true,
+      "reported": {
+        "p": 0.01
+      },
+      "agreement": {
+        "criterion": "Reproduced if P is below the bound the paper prints (P < 0.001), or, where the paper prints a value, on the same side of 0.05 and within a factor of three of it. Qualitatively reproduced if only on the same side of 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the reconstructed -sine route representation of each condition and route and the -sine route structure, every segment brought to one length. As in the authors' plot_Figure4.m, the value is MATLAB's xcorr(..., 'coeff') at lag 0, averaged over the left and the right route. Every circular shift of the averaged series is used. The route structure repeats once a segment, so a shift by a whole segment keeps much of the correlation, which a shift of single trials at random, if that is what the paper did, need not."
+    },
+    "control-correlation": {
+      "statement": "No correlation between theta dynamics and the route structure was observed during treadmill walking alone.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4e",
+      "value": -0.0105,
+      "text": "-0.01",
+      "unit": null,
+      "reported": {
+        "value": -0.01
+      },
+      "agreement": {
+        "criterion": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the reconstructed -sine route representation of each condition and route and the -sine route structure, every segment brought to one length. As in the authors' plot_Figure4.m, the value is MATLAB's xcorr(..., 'coeff') at lag 0, averaged over the left and the right route."
+    },
+    "control-interval": {
+      "statement": "No correlation between theta dynamics and the route structure was observed during treadmill walking alone. (95% confidence interval)",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4e",
+      "value": -0.0264,
+      "text": "-0.03 to 0.01",
+      "unit": null,
+      "reported": {
+        "text": "-0.03 to 0.01"
+      },
+      "agreement": {
+        "criterion": "Reproduced if both bounds round to the bounds the paper prints. Qualitatively reproduced if the interval lies on the same side of zero, or includes zero, as the printed one does.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the reconstructed -sine route representation of each condition and route and the -sine route structure, every segment brought to one length. As in the authors' plot_Figure4.m, the value is MATLAB's xcorr(..., 'coeff') at lag 0, averaged over the left and the right route. The paper does not name the method of its interval. Samples are resampled with replacement here, 2000 times, which treats neighbouring samples as independent."
+    },
+    "control-shift-test": {
+      "statement": "No correlation between theta dynamics and the route structure was observed during treadmill walking alone. (one-sided permutation test)",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4e",
+      "text": "P = 0.557",
+      "test": {
+        "name": "share of the circular shifts of the reconstruction against the route structure whose lag-0 value reaches the unshifted one",
+        "p": 0.5568445475638051,
+        "shifts": 7327
+      },
+      "supported": true,
+      "reported": {
+        "p": 0.528
+      },
+      "agreement": {
+        "criterion": "Reproduced if P is below the bound the paper prints (P < 0.001), or, where the paper prints a value, on the same side of 0.05 and within a factor of three of it. Qualitatively reproduced if only on the same side of 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the reconstructed -sine route representation of each condition and route and the -sine route structure, every segment brought to one length. As in the authors' plot_Figure4.m, the value is MATLAB's xcorr(..., 'coeff') at lag 0, averaged over the left and the right route. Every circular shift of the averaged series is used. The route structure repeats once a segment, so a shift by a whole segment keeps much of the correlation, which a shift of single trials at random, if that is what the paper did, need not."
+    },
+    "lateral-peaks": {
+      "statement": "Cross-correlations between theta-range dynamics and route layout revealed four lateral peaks at multiples of the segment length.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4e",
+      "text": "real-world navigation: peaks at 4 of the 4 lags of one and two segments; imagined navigation: peaks at 4 of the 4 lags of one and two segments; treadmill walking alone: peaks at 1 of the 4 lags of one and two segments",
+      "test": {
+        "name": "local maxima of the cross-correlogram within 0.15 segments of lags -2, -1, 1 and 2 segments",
+        "peaks_lag_segments_and_value": {
+          "real": [
+            [
+              -1.93,
+              0.28
+            ],
+            [
+              -0.94,
+              0.37
+            ],
+            [
+              1.05,
+              0.39
+            ],
+            [
+              2.05,
+              0.29
+            ]
+          ],
+          "imagined": [
+            [
+              -1.95,
+              0.25
+            ],
+            [
+              -0.96,
+              0.25
+            ],
+            [
+              1.02,
+              0.2
+            ],
+            [
+              2.01,
+              0.15
+            ]
+          ],
+          "control": [
+            [
+              -1.96,
+              -0.0
+            ],
+            [
+              -1.1,
+              0.05
+            ],
+            [
+              0.8,
+              0.16
+            ],
+            [
+              1.72,
+              0.14
+            ]
+          ]
+        }
+      },
+      "supported": true,
+      "reported": {
+        "text": "four lateral peaks at multiples of the segment length"
+      },
+      "agreement": {
+        "criterion": "Qualitatively reproduced if the cross-correlograms of real-world and of imagined navigation each have a positive local maximum within 0.15 segments of each of the lags -2, -1, 1 and 2 segments. The paper gives no number.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "Local maxima at least half a segment apart, in the cross-correlograms of the figure. One segment is 1628 samples."
+    }
+  }
+}

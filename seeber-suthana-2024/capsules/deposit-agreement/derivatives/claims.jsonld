@@ -1,0 +1,72 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/seeber-suthana-2024/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1038/s41562-025-02119-3",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Human neural dynamics of real-world and imagined navigation"
+    },
+    {
+      "@id": "reproforce:deposit-agreement#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule deposit-agreement",
+      "prov:used": [
+        {
+          "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:38746f39-7f4e-48b7-9a2f-4f8ae612c8d0",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-group/sub-group.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ca5/63a/ca563ad5-7f29-4c90-8df5-a23a5446ea13",
+      "schema:sha256": "7d5cf520790956e8094e90f446ba69abbc0a7c533793a6dc8629031604175a44",
+      "schema:contentSize": 13604855,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000479/draft"
+      }
+    },
+    {
+      "@id": "reproforce:deposit-agreement#values-kept",
+      "@type": "schema:Claim",
+      "schema:text": "Every array of the deposit that the NWB file holds has the deposit's values.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Data availability; Source Data Figs. 3 and 4; Zenodo 10.5281/zenodo.13743052",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:deposit-agreement#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if every array compared is identical, bit for bit. Qualitatively reproduced if every difference is below 1e-9. Not reproduced otherwise.",
+      "schema:description": "navigation.agreement.MAPPING names where each variable of the deposit lies in the file. The group mean walks (left_track, right_track) are not stored: they are derived from the walks of the five participants as the deposit's plot_Figure2.m derives them, and compared too. Complex errors are stored as two real columns.",
+      "schema:result": "supported",
+      "schema:claimReviewed": "{\"text\": \"the Dandiset is a conversion of the deposit\"}"
+    },
+    {
+      "@id": "reproforce:deposit-agreement#arrays-present",
+      "@type": "schema:Claim",
+      "schema:text": "The NWB file holds every array of the deposit.",
+      "schema:appearance": {
+        "@id": "doi:10.1038/s41562-025-02119-3"
+      },
+      "schema:citation": "Data availability; Source Data Figs. 3 and 4; Zenodo 10.5281/zenodo.13743052",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:deposit-agreement#run"
+      },
+      "schema:reviewRating": "qualitatively reproduced",
+      "schema:reviewBody": "Reproduced if the file holds every variable of the deposit's four MAT files. Qualitatively reproduced if it holds every variable that a number or test of the paper rests on. Not reproduced otherwise.",
+      "schema:description": "The absent variables are the turn samples of the example participant (the vertical lines of Fig. 2b), the samples that bound the segments of each route, and the control condition's reconstruction along the routes, which the deposit's scripts load and do not plot. No number of the paper rests on them. A capsule that needs turn times derives them from the walks.",
+      "schema:value": 48,
+      "schema:unitText": "arrays",
+      "schema:claimReviewed": "{\"unit\": \"arrays\", \"value\": 54}"
+    }
+  ]
+}

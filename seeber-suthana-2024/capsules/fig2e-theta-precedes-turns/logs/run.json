@@ -1,0 +1,28 @@
+{
+  "capsule": "fig2e-theta-precedes-turns",
+  "exit_code": 0,
+  "started_at": "2026-12-26T19:16:14+00:00",
+  "finished_at": "2026-12-26T19:16:15+00:00",
+  "parent_commit": "c07391330d8a4f14860100e3d6fd13afab8963a5",
+  "commit": "8e0d2da0c2ad466f19d08637807f2876c7b1715d",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash seeber-suthana-2024/capsules/fig2e-theta-precedes-turns/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "seeber-suthana-2024/capsules/fig2e-theta-precedes-turns/code",
+      "seeber-suthana-2024/capsules/fig2e-theta-precedes-turns/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/fig2e-theta-precedes-turns/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 8e0d2da0c2ad466f19d08637807f2876c7b1715d",
+  "github_actions": null
+}

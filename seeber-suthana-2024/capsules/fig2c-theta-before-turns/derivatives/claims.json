@@ -1,0 +1,42 @@
+{
+  "capsule": "fig2c-theta-before-turns",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "theta-before-turns": {
+      "statement": "MTL amplitudes within the theta-frequency range increase, most pronounced at upcoming turns just before the completion of a linear segment.",
+      "location": "Results, \"Theta dynamics during real-world navigation\"; Fig. 2c",
+      "text": "1.11 z (left route) and 1.06 z (right route) in the second before turns; above the route mean before 7 of 8 turns",
+      "test": {
+        "name": "mean theta in the second before the four turns, against the same windows at every circular shift along the route",
+        "mean_before_turns_z": {
+          "left": 1.113,
+          "right": 1.065
+        },
+        "p": {
+          "left": 0.0614,
+          "right": 0.0315
+        },
+        "turns_above_route_mean": 7,
+        "turns": 8
+      },
+      "supported": false,
+      "reported": {
+        "text": "theta increases before turns"
+      },
+      "agreement": {
+        "criterion": "The paper gives no number for this panel. Qualitatively reproduced if, on both routes, the mean z-scored theta in the second before the turns is above the route mean (zero) and exceeds that of the same windows at 95% of the circular shifts. Not reproduced otherwise.",
+        "outcome": "not reproduced"
+      },
+      "evidence": "The file holds the group mean theta of one left anterior hippocampal channel a participant along each route, and no turn times. A turn is taken as the sample at which the group mean walk passes closest to a corner of the instructed route. The file holds no single channel or trial, so the test is over time points of one average, not over participants."
+    }
+  }
+}

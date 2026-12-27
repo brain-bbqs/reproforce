@@ -1,3 +1,13 @@
+"""
+Convert the authors' deposit of figure data (Zenodo 10.5281/zenodo.13743052) to one NWB file.
+
+    python seeber-suthana-2024/Suthana_Zenodo_Conversion.py --data /path/to/Seeber_etal_2024_data_code/data --out sub-group.nwb
+
+Needs pynwb, neuroconv and ndx-multisubjects. ``dandiset-000479/README.md`` says how the file this writes compares
+with the file in EMBER Dandiset 000479.
+"""
+
+import argparse
 import h5py
 import os
 
@@ -33,7 +43,11 @@ backend_config = {
     }
 }
 
-folder = '/Users/thoman1/Library/CloudStorage/Box-Box/NIH BBQS EMBER/Development - Analytics and Integration/Sample Data/Suthana-R61MH135106 In-Lab/Seeber_etal_2024_data_code/data'
+parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+parser.add_argument("--data", required=True, help="The 'data' directory of the unzipped deposit, with data_1.mat to data_4.mat")
+parser.add_argument("--out", required=True, help="The NWB file to write")
+arguments = parser.parse_args()
+folder = arguments.data
 
 nwbfile = NdxMultiSubjectsNWBFile(
     session_description="Data for Figures of Seeber et al., 2025: Human neural dynamics of real-world and imagined navigation",
@@ -92,7 +106,6 @@ subjects_table.add_row(
 
 nwbfile.subjects_table = subjects_table
 
-saveNWBFolder = "/Users/thoman1/Documents/Projects/EMBER/Code/Suthana Zenodo NWB"
 
 # list all .mat files in this folder
 files = [f for f in os.listdir(folder) if f.endswith(".mat")]
@@ -1221,7 +1234,7 @@ backend_configuration.apply_global_compression(
     },
 )
 
-nwbfile_path = os.path.join(saveNWBFolder, "Zenodo_compressed_groupSubject.nwb")
+nwbfile_path = arguments.out
 
 configure_and_write_nwbfile(
     nwbfile, nwbfile_path=nwbfile_path, backend_configuration=backend_configuration

@@ -1,0 +1,4 @@
+condition	samples	median_absolute_error_rad	mean_direction_rad	resultant_length
+real	15075	0.6253487258	-0.04751590441	0.5295928997
+imagined	15075	1.319230001	-0.1238875452	0.1633446635
+control	15075	1.753248986	-2.938058384	0.09768945211

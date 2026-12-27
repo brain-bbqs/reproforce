@@ -1,0 +1,132 @@
+{
+  "capsule": "fig4h-imagined-position",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "error-difference": {
+      "statement": "The reconstruction errors for imagined positions were significantly smaller than those derived from the control condition.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4h",
+      "value": -0.434,
+      "text": "-0.43 rad",
+      "unit": "rad",
+      "reported": {
+        "value": -0.43,
+        "unit": "rad"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds 15075 reconstruction errors per condition as complex numbers of length one. Delta is the median size of the error angle, in radians. The errors are taken as given: the file holds no theta series of single channels or trials, so neither the model nor the time warping of the imagined trials can be run again.",
+      "detail": {
+        "imagined_median_error_rad": 1.3192300005843982,
+        "control_median_error_rad": 1.7532489864833585
+      }
+    },
+    "interval": {
+      "statement": "The reconstruction errors for imagined positions were significantly smaller than those derived from the control condition. (95% confidence interval)",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4h",
+      "value": -0.4646,
+      "text": "-0.46 to -0.40 rad",
+      "unit": "rad",
+      "reported": {
+        "text": "-0.46 to -0.40"
+      },
+      "agreement": {
+        "criterion": "Reproduced if both bounds round to the bounds the paper prints. Qualitatively reproduced if the interval lies on the same side of zero, or includes zero, as the printed one does.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds 15075 reconstruction errors per condition as complex numbers of length one. Delta is the median size of the error angle, in radians. The errors are taken as given: the file holds no theta series of single channels or trials, so neither the model nor the time warping of the imagined trials can be run again. The paper does not name the method of its interval. Errors are resampled with replacement here, 2000 times, which treats neighbouring samples as independent."
+    },
+    "permutation-test": {
+      "statement": "The reconstruction errors for imagined positions were significantly smaller than those derived from the control condition. (permutation test)",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4h",
+      "text": "P < 0.0001",
+      "test": {
+        "name": "one-sided permutation test: labels of the errors of imagined navigation and of the control condition reassigned at random",
+        "p": 9.999000099990002e-05,
+        "permutations": 10000
+      },
+      "supported": true,
+      "reported": {
+        "p": "< 0.001"
+      },
+      "agreement": {
+        "criterion": "Reproduced if P is below the bound the paper prints (P < 0.001), or, where the paper prints a value, on the same side of 0.05 and within a factor of three of it. Qualitatively reproduced if only on the same side of 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds 15075 reconstruction errors per condition as complex numbers of length one. Delta is the median size of the error angle, in radians. The errors are taken as given: the file holds no theta series of single channels or trials, so neither the model nor the time warping of the imagined trials can be run again."
+    },
+    "real-world-clustering": {
+      "statement": "In real-world navigation, the reconstruction errors clustered around zero.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4h",
+      "text": "mean cosine of the error 0.53, mean direction -3 degrees",
+      "test": {
+        "name": "V test that the error angles cluster around zero",
+        "mean_cosine": 0.529,
+        "mean_direction_deg": -2.7,
+        "resultant_length": 0.5296,
+        "p": 0.0
+      },
+      "supported": true,
+      "reported": {
+        "text": "errors cluster around zero"
+      },
+      "agreement": {
+        "criterion": "The paper gives no number. Qualitatively reproduced if the V test at 0.05 finds the errors clustered around zero. The test treats neighbouring samples as independent.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds 15075 reconstruction errors per condition as complex numbers of length one. Delta is the median size of the error angle, in radians. The errors are taken as given: the file holds no theta series of single channels or trials, so neither the model nor the time warping of the imagined trials can be run again."
+    },
+    "imagined-clustering": {
+      "statement": "In imagined navigation, the reconstruction errors clustered around zero.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4h",
+      "text": "mean cosine of the error 0.16, mean direction -7 degrees",
+      "test": {
+        "name": "V test that the error angles cluster around zero",
+        "mean_cosine": 0.1621,
+        "mean_direction_deg": -7.1,
+        "resultant_length": 0.1633,
+        "p": 1.36449290268144e-174
+      },
+      "supported": true,
+      "reported": {
+        "text": "errors cluster around zero"
+      },
+      "agreement": {
+        "criterion": "The paper gives no number. Qualitatively reproduced if the V test at 0.05 finds the errors clustered around zero. The test treats neighbouring samples as independent.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds 15075 reconstruction errors per condition as complex numbers of length one. Delta is the median size of the error angle, in radians. The errors are taken as given: the file holds no theta series of single channels or trials, so neither the model nor the time warping of the imagined trials can be run again."
+    },
+    "control-no-clustering": {
+      "statement": "During sole treadmill walking, the clustering of reconstruction errors around zero was absent.",
+      "location": "Results, \"Reconstructing imagined positions\"; Fig. 4h",
+      "text": "mean cosine of the error -0.10, mean direction -168 degrees",
+      "test": {
+        "name": "V test that the error angles cluster around zero",
+        "mean_cosine": -0.0957,
+        "mean_direction_deg": -168.3,
+        "resultant_length": 0.0977,
+        "p": 1.0
+      },
+      "supported": true,
+      "reported": {
+        "text": "no clustering around zero"
+      },
+      "agreement": {
+        "criterion": "The paper gives no number. Qualitatively reproduced if the V test at 0.05 does not find the errors clustered around zero. The test treats neighbouring samples as independent.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds 15075 reconstruction errors per condition as complex numbers of length one. Delta is the median size of the error angle, in radians. The errors are taken as given: the file holds no theta series of single channels or trials, so neither the model nor the time warping of the imagined trials can be run again."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "capsule": "fig2d-theta-band-before-turns",
+  "exit_code": 0,
+  "started_at": "2026-12-26T19:16:12+00:00",
+  "finished_at": "2026-12-26T19:16:13+00:00",
+  "parent_commit": "d19a79ac023e4531532632a16733bf9d8a558fe0",
+  "commit": "c07391330d8a4f14860100e3d6fd13afab8963a5",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash seeber-suthana-2024/capsules/fig2d-theta-band-before-turns/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "seeber-suthana-2024/capsules/fig2d-theta-band-before-turns/code",
+      "seeber-suthana-2024/capsules/fig2d-theta-band-before-turns/sourcedata",
+      "seeber-suthana-2024/code/navigation",
+      "seeber-suthana-2024/code/stamped",
+      "seeber-suthana-2024/project.json"
+    ],
+    "outputs": [
+      "seeber-suthana-2024/capsules/fig2d-theta-band-before-turns/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun c07391330d8a4f14860100e3d6fd13afab8963a5",
+  "github_actions": null
+}

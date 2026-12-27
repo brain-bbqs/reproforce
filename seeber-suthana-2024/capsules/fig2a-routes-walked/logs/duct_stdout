@@ -1,0 +1,6 @@
+run(ok): /home/user/reproforce (dataset) [bash seeber-suthana-2024/capsules/fig2a-...]
+add(ok): seeber-suthana-2024/capsules/fig2a-routes-walked/derivatives/average_walks.png (file)
+add(ok): seeber-suthana-2024/capsules/fig2a-routes-walked/derivatives/claims.json (file)
+add(ok): seeber-suthana-2024/capsules/fig2a-routes-walked/derivatives/claims.jsonld (file)
+add(ok): seeber-suthana-2024/capsules/fig2a-routes-walked/derivatives/route_distance.tsv (file)
+save(ok): . (dataset)

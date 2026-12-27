@@ -1,0 +1,122 @@
+{
+  "capsule": "fig3e-consistency-across-sites",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "slope": {
+      "statement": "Temporal consistency values were spatially correlated between real-world and imagined navigation. (slope of the linear mixed-effects model)",
+      "location": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3e",
+      "value": 0.749,
+      "text": "0.75",
+      "unit": null,
+      "reported": {
+        "value": 0.75,
+        "df": 16
+      },
+      "agreement": {
+        "criterion": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the temporal consistency of each of the 18 channels in each condition and the participant of each channel. The model is real-world consistency on imagined consistency with a random intercept for each participant, fitted by maximum likelihood, with residual degrees of freedom.",
+      "detail": {
+        "beta": 0.749034923840412,
+        "standard_error": 0.2336677246152322,
+        "df": 16,
+        "ci_low": 0.2536814761716085,
+        "ci_high": 1.2443883715092157,
+        "p": 0.005512957547272196,
+        "participant_variance": 0.0,
+        "residual_variance": 0.007052160224316291
+      }
+    },
+    "slope-interval": {
+      "statement": "Temporal consistency values were spatially correlated between real-world and imagined navigation. (95% confidence interval of the slope)",
+      "location": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3e",
+      "value": 0.2537,
+      "text": "0.25 to 1.24",
+      "unit": null,
+      "reported": {
+        "text": "0.25 to 1.24"
+      },
+      "agreement": {
+        "criterion": "Reproduced if both bounds round to the bounds the paper prints. Qualitatively reproduced if the interval lies on the same side of zero, or includes zero, as the printed one does.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the temporal consistency of each of the 18 channels in each condition and the participant of each channel. The model is real-world consistency on imagined consistency with a random intercept for each participant, fitted by maximum likelihood, with residual degrees of freedom."
+    },
+    "slope-test": {
+      "statement": "Temporal consistency values were spatially correlated between real-world and imagined navigation. (two-sided test of the slope)",
+      "location": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3e",
+      "text": "P = 0.006",
+      "test": {
+        "name": "t test of the slope with 16 degrees of freedom",
+        "p": 0.005512957547272196,
+        "df": 16
+      },
+      "supported": true,
+      "reported": {
+        "p": 0.006
+      },
+      "agreement": {
+        "criterion": "Reproduced if P is below the bound the paper prints (P < 0.001), or, where the paper prints a value, on the same side of 0.05 and within a factor of three of it. Qualitatively reproduced if only on the same side of 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "The file holds the temporal consistency of each of the 18 channels in each condition and the participant of each channel. The model is real-world consistency on imagined consistency with a random intercept for each participant, fitted by maximum likelihood, with residual degrees of freedom."
+    },
+    "correlation": {
+      "statement": "Temporal consistency values were spatially correlated between real-world and imagined navigation. (correlation coefficient)",
+      "location": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3e",
+      "value": 0.6028,
+      "text": "0.60 (Pearson), 0.67 (Spearman)",
+      "unit": null,
+      "reported": {
+        "value": 0.67
+      },
+      "agreement": {
+        "criterion": "Reproduced if the value rounds to the number the paper prints. Qualitatively reproduced if it has the same sign and lies within 20% of it. The value compared is Pearson's coefficient, which the Methods name for the consistency analyses.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds the temporal consistency of each of the 18 channels in each condition and the participant of each channel. The model is real-world consistency on imagined consistency with a random intercept for each participant, fitted by maximum likelihood, with residual degrees of freedom. Pearson's coefficient over the 18 channels is 0.603. Spearman's rank coefficient is 0.674, which rounds to the printed 0.67; the paper does not say which it reports.",
+      "detail": {
+        "pearson": 0.6028336916767449,
+        "spearman": 0.6738906088751291
+      }
+    },
+    "left-hippocampus": {
+      "statement": "The highest consistency electrodes were located in the left anterior hippocampus, in contrast to other regions within the MTL.",
+      "location": "Results, \"Shared neural dynamics in real and imagined navigation\"; Fig. 3e",
+      "text": "4 of the 5 most consistent channels have a contact in the left hippocampus, as do 8 of all 18; P = 0.017",
+      "test": {
+        "name": "one-sided Mann-Whitney U test that channels with a contact in the left hippocampus have the higher summed consistency of real-world and imagined navigation",
+        "U": 64.0,
+        "p": 0.01713972302207596,
+        "left_hippocampal_channels": 8,
+        "left_hippocampal_among_top_five": 4,
+        "top_five": [
+          "S3_Chan1 (Left HP/PRC)",
+          "S1_Chan2 (Left HP/Sub)",
+          "S1_Chan3 (Right HP/HP)",
+          "S5_Chan2 (Left HP/HP)",
+          "S1_Chan1 (Left HP/HP)"
+        ]
+      },
+      "supported": true,
+      "reported": {
+        "text": "highest in the left anterior hippocampus (red circles of Fig. 3e)"
+      },
+      "agreement": {
+        "criterion": "The paper gives no test. Qualitatively reproduced if channels with a contact in the left hippocampus have a higher summed consistency than the other channels, one-sided Mann-Whitney U test at 0.05. Not reproduced otherwise.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file gives each bipolar channel a side and the regions of its two contacts, such as 'Left HP/PRC'. It does not say which channels are anterior, nor which the paper drew in red, so every left channel with a contact labelled HP is counted."
+    }
+  }
+}

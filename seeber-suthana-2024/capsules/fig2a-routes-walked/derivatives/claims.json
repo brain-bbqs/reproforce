@@ -1,0 +1,35 @@
+{
+  "capsule": "fig2a-routes-walked",
+  "paper": {
+    "doi": "10.1038/s41562-025-02119-3",
+    "title": "Human neural dynamics of real-world and imagined navigation",
+    "citation": "Seeber et al., Nat. Hum. Behav. 9, 781-793 (2025)"
+  },
+  "dandiset": {
+    "identifier": "000479",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "routes-walked": {
+      "statement": "All participants were able to successfully learn the navigational routes as instructed.",
+      "location": "Results, \"Theta dynamics during real-world navigation\"; Fig. 2a",
+      "text": "largest RMS distance 0.34 m (S2, right route)",
+      "test": {
+        "name": "root-mean-square distance between a participant's average walk and the instructed route",
+        "limit_m": 0.5,
+        "largest_rms_distance_m": 0.336,
+        "walks": 10
+      },
+      "supported": true,
+      "reported": {
+        "text": "all participants learned the routes"
+      },
+      "agreement": {
+        "criterion": "The paper gives no number. Qualitatively reproduced if the average walk of every participant on both routes stays within 0.5 m, root mean square, of the instructed route, in a room of 14.6 by 13.5 m. Not reproduced otherwise.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "The file holds one average walk per participant and route, 10 in all, and the corner points of both instructed routes. It holds no single walk, so the spread between trials is not tested."
+    }
+  }
+}
