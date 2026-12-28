@@ -21,7 +21,7 @@
           "@id": "dandiasset:ccb1b66b-aae9-40cf-8425-c46d3e81e113"
         },
         {
-          "@id": "dandiasset:521a25c6-b8be-4611-b817-5551981fbd0a"
+          "@id": "dandiasset:517a7aa8-281f-4ec8-afdb-698fe2f25a21"
         },
         {
           "@id": "dandiasset:092d18cf-8e46-4773-96bd-dcd369f257c2"
@@ -154,12 +154,12 @@
       }
     },
     {
-      "@id": "dandiasset:521a25c6-b8be-4611-b817-5551981fbd0a",
+      "@id": "dandiasset:517a7aa8-281f-4ec8-afdb-698fe2f25a21",
       "@type": "schema:DataDownload",
       "schema:name": "sub-obchr03/sub-obchr03_ses-20241111T173554.nwb",
-      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/891/a06/891a060d-bd1d-46e1-be30-1f1886f621c8",
-      "schema:sha256": "dfdeb3f0272c250c75eccaf324b4f8b4aa79054142916f57a6b319a192615415",
-      "schema:contentSize": 53383984,
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/59f/c82/59fc8283-87ba-4d2d-8b90-e44a0335f7ad",
+      "schema:sha256": "26fea0b97a68d22a6600a69e29ec8d32b8fca4961e18dd800caaf29fa25b01bb",
+      "schema:contentSize": 53410984,
       "schema:isPartOf": {
         "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
       }
