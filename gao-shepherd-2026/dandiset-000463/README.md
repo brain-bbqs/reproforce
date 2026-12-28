@@ -3,17 +3,18 @@
 [Dandiset 000463](https://dandi.emberarchive.org/dandiset/000463/draft), "Mouse food sniff", holds the data of Gao et al. (2026).
 This directory records what its files held, what has been changed in the archive, how each change was checked, and what is left for the authors.
 It follows up the review in [brain-bbqs/bbqs-ash#22](https://github.com/brain-bbqs/bbqs-ash/issues/22).
+The scripts that made and checked every change are in [`../code/dandiset-000463/`](../code/dandiset-000463/), and the tables here are what they wrote.
 
 ## What changed in the archive
 
-In December 2026 every NWB file of 000463 was replaced and every video re-encoded.
+In December 2026 every NWB file of 000463 was replaced, every video re-encoded, and events and series derived from the recordings added to the files.
 
 | | Before | Now |
 | --- | --- | --- |
 | Assets of 000463 | 3,372: 533 NWB files and 2,839 AVI segments | 1,025: 533 NWB files and 492 MP4 videos |
-| Size of 000463 | 3,259.7 GB | 41.8 GB |
+| Size of 000463 | 3,259.7 GB | 41.9 GB |
 | Videos | 3,246.0 GB, raw frames, 1 to 12 files a session | 31.25 GB, H.264, one file a session |
-| NWB files | 13.64 GB | 10.55 GB |
+| NWB files | 13.64 GB | 10.60 GB |
 | Original files | in 000463 | in the lab's staging [Dandiset 000528](https://dandi.emberarchive.org/dandiset/000528/draft), under `sourcedata/raw/mouse_food_sniff_source/`: the 533 NWB files and the 2,839 AVI segments, 3,259.7 GB |
 
 000463 is a draft with no published version, and the archive reports it as valid.
@@ -41,9 +42,13 @@ The originals were first registered in Dandiset 000696, made to hold them during
 | The description of `AnalogInput` named two channels where the file holds one. It says "Thermistor". | 70 |
 | The description of `DigitalInput` named three channels where the file holds two. It names the two. | 90 |
 | The laser's trigger was only a channel of `DigitalInput`. Its trains and its pulses are also tables of events, `intervals/optogenetic_stimulation` and `intervals/optogenetic_pulses`. | 87 with laser pulses |
+| The files held keypoints and nothing derived from them. They also hold the hand-nose distance, `processing/behavior/hand_nose_distance`. | 492 with pose estimation |
+| No file marked when the mouse handled food. The window the authors set by hand is `intervals/food_handling`. | 182 the authors set one for |
+| No file held food sniffs. Initial estimates by the published detection are `intervals/food_sniff_estimates`, and the authors' own events `intervals/food_sniffs_published` and `intervals/food_sniffs_figure_1`. | 148, 84 and 65 |
+| The food of a session was only in its identifier. A one-row `intervals/trials` gives the food, the day and whether the food is novel. | 93 whose identifier names the food |
 | `file_create_date` has one more entry, the time of the rewrite. | 533 |
 
-Nothing else changed: apart from the two tables, the HDF5 tree, the object IDs, every other dataset and every other attribute are the same.
+Nothing else changed: apart from these additions, the HDF5 tree, the object IDs, every other dataset and every other attribute are the same.
 `foodsniff.nwb.time_first` reads either layout, so the capsules run on the files before and after.
 
 ### Laser events
@@ -69,6 +74,46 @@ A shorter window works, and can be given in the address of the view, as `#ta_win
 
 The tables say when the laser was triggered and nothing else.
 The paper gives a 470 nm laser at 7.5 mW at the fibre tip, over the olfactory bulb or the motor cortex, but which site a session used is not in its file (see "What needs the authors").
+
+### Hand-nose distance, food sniffs and food
+
+`add_behaviour.py` added these from the pose estimation of each file, from the tables of `../annotations/`, which come from the authors' Zenodo deposit (10.5281/zenodo.18634310, CC-BY-4.0), and from the session identifiers.
+
+| Addition | Files | What it holds |
+| --- | --- | --- |
+| `processing/behavior/hand_nose_distance` | 492 | The distance in pixels from the nose tip to the midpoint of the two hands, as the published code computes it, on the clock of the pose estimation. It is NaN in the frames that code does not trust, which leaves a value in a third of the frames of a typical file. |
+| `intervals/food_handling` | 182 | The window in which the mouse handles food, set by hand by the authors, and for the 81 files of the thermistor mice their label of the food in hand. |
+| `intervals/food_sniff_estimates` | 148, 980 sniffs | The food sniffs the published detection finds inside that window, with the parameters of the deposit's example notebook: the time of each and how far the distance dips, in pixels. |
+| `intervals/food_sniffs_published` | 84, 1,098 sniffs | The food sniffs of the authors' event file for the video, with the amplitude it gives. |
+| `intervals/food_sniffs_figure_1` | 65, 344 sniffs | The food sniffs of the authors' table for Fig. 1, each with the start of the inspiration it is paired with. |
+| `intervals/trials` | 93 | One row for the recording: `food`, `day`, `food_exposure_day` and `novel`. |
+
+**The estimates are initial, and are not the paper's events.**
+Within 10 ms, they match 327 of the 1,093 events of the authors' event files and 155 of the 344 of their Fig. 1 table, in the files that have both.
+The deposit does not record the parameters or the curation behind the authors' events, which is why the two are kept in separate tables.
+A later analysis can replace `food_sniff_estimates` without touching the authors' tables.
+
+**Only files with a window have estimates.**
+The detection measures each dip of the distance against a baseline taken inside the window.
+Run over the whole of a recording, it finds 314 of the 980 sniffs it finds inside the windows, so the 311 files without a window were given none.
+Of the 181 files with a window and pose estimation, 33 have no estimates because the detection finds no sniff in the window.
+
+**A sniff is an instant.**
+A row of `TimeIntervals` needs a span, so `stop_time` is one video frame after `start_time`, which is the time of the sniff.
+
+**Food and novelty come from the identifiers.**
+The identifiers of `ADPTM01` to `ADPTM03` name the food and the day: sunflower seeds on days 1 to 3, pellets on days 4 to 6.
+`food_exposure_day` is the rank of a recording's day among the days on which the mouse's identifiers name that food, and `novel` is true on the first, which is when the paper calls a food novel: 30 of the 93 recordings.
+One recording of `ADPTM01`, made on 18 March 2025 after the pellet days, is labelled day 3 of sunflower seeds like those of 10 March, and is given the same day.
+No other file names its food, so no other file has a trial (see "What needs the authors").
+
+**Novelty and food sniffs do not meet in one file.**
+The 93 files with a trial have no food-handling window, in the Dandiset or in the deposit, and therefore no estimates.
+
+The capsules do not read these additions.
+They compute the distance and the food sniffs themselves, from the same code.
+
+In Neurosift, the "Event Related Signal" view on `food_sniff_estimates` draws the thermistor or the hand-nose distance around each sniff, with a window such as `#ta_win=-0.2,0.2` (see "Laser events" for why the window must be short).
 
 ### What changed in a video
 
@@ -101,99 +146,113 @@ The frames are dark and noisy, and what a lossy encoding loses first is that noi
 
 ## How the changes were checked
 
-| Check | Result |
-| --- | --- |
-| Every original segment was an asset of 000696 before it left 000463. `reencode_videos.py` refuses a session otherwise. | 2,839 of 2,839 |
-| Every original file is an asset of 000528 under `sourcedata/raw/mouse_food_sniff_source/`, with the blob and size it had in 000463. The NWB files have the SHA-256 of `assets_original.tsv`, and every segment one names is there at the path it names. | 3,372 of 3,372 files, 533 of 533 NWB files, 2,839 of 2,839 segments. Two downloaded from 000528 and checked against their SHA-256. |
-| Each downloaded segment has the SHA-256 the archive records. | every segment, at encoding time |
-| Each MP4 holds as many frames as its segments together. | 492 of 492, at encoding time |
-| Each MP4, probed in the archive, is H.264 High, 4:2:0, 480 by 480, 300 frames a second, and holds as many frames as the session has pose rows. | 492 of 492 (`videos.tsv`), 8,911,940 frames |
-| Each replaced NWB file equals its original apart from the changes of the table above. `compare_replaced.py` walks both HDF5 trees. | 533 of 533, over 64,548 datasets and 152,183 attributes (`replacement_check.tsv`) |
-| Where the file holds acquisition timestamps, every video frame time equals the pose timestamp of that frame. | 138 of 138 |
-| In those files, a frame's time is the time of its falling edge on the camera's exposure channel, to the sample. The 19,067 frames past the last edge, in 14 sessions, have the times the pose estimation gives them. | 138 of 138, over 2,488,084 frames |
-| The tables of laser events, derived again by `compare_replaced.py` from the laser channel of the original file: every pulse is a row, and the trains are cut at the pauses and nowhere else. | 87 of 87 files, 516 trains, 34,558 pulses |
-| Neurosift, built from its source (commit `b35c42c`) and run locally on files in the archive, lists `optogenetic_stimulation` and offers "Event Related Signal" on it. The view draws the thermistor around each train with a window of 1.5 s and of 2 s, and a keypoint with a window of 0.3 s. | 2 files |
-| `pynwb.validate` reports no error. | 533 of 533 |
-| The `ImageSeries` names one video, and the archive holds it at that path. No MP4 is left that no file names. | 492 of 492 |
-| NWB Inspector, on one file of each of four layouts, before and after: `check_data_orientation` and `check_regular_timestamps` no longer fire. On one session laid out as in the archive, with the NWB file beside its video, only the missing session metadata listed below is reported. | 4 files, 1 session |
-| The 15 capsules, pinned to the replaced files and run again, write the same tables, figures and claim outcomes, byte for byte. Only the asset IDs and checksums in `claims.jsonld` differ. | 15 of 15 |
-| The first 60 frames of one session of each original layout, read by hand from the AVI bytes and compared with the same frames after encoding: the orientation is right, and the luma PSNR is 44.4 dB (I420), 45.7 dB (24-bit) and 47.9 dB (8-bit). | 3 sessions |
-| The keypoints of a pose row, drawn on the same frame of the archived MP4, land on the mouse (`sub-msn04_ses-20230718T142003`). | 2 frames of 1 session |
+Each check names the script that makes it, in `../code/dandiset-000463/`.
+
+| Check | Script | Result |
+| --- | --- | --- |
+| Every original segment was an asset of 000696 before it left 000463. The script refuses a session otherwise. | `reencode_videos.py` | 2,839 of 2,839 |
+| Every original file is an asset of 000528 under `sourcedata/raw/mouse_food_sniff_source/`. The NWB files have the blob, size and SHA-256 of `assets_original.tsv`, and every segment one names is there at the path it names, with the count and size `videos.tsv` gives for the session. | `check_sourcedata.py` | 533 of 533 NWB files, 2,839 of 2,839 segments, 492 of 492 sessions. Three downloaded from 000528 and checked against their SHA-256. |
+| Each downloaded segment has the SHA-256 the archive records, and each MP4 holds as many frames as its segments together. | `reencode_videos.py` | every segment and 492 of 492 videos, at encoding time |
+| Each MP4, probed in the archive, is H.264 High, 4:2:0, 480 by 480, 300 frames a second, and holds as many frames as the session has pose rows. | `video_table.py` | 492 of 492 (`videos.tsv`), 8,911,940 frames |
+| Each replaced NWB file equals its original apart from the changes listed above. The script walks both HDF5 trees. | `compare_replaced.py` | 533 of 533, over 64,548 datasets and 152,183 attributes (`replacement_check.tsv`) |
+| Where the file holds acquisition timestamps, every video frame time equals the pose timestamp of that frame. | `compare_replaced.py` | 138 of 138 |
+| In those files, a frame's time is the time of its falling edge on the camera's exposure channel, to the sample. The 19,067 frames past the last edge, in 14 sessions, have the times the pose estimation gives them. | `check_video_times.py` | 138 of 138, over 2,488,084 frames |
+| The tables of laser events, derived again from the laser channel of the original file: every pulse is a row, and the trains are cut at the pauses and nowhere else. | `compare_replaced.py` | 87 of 87 files, 516 trains, 34,558 pulses |
+| Every train has evenly spaced pulses: the longest interval between the pulses of a train is at most 1.002 times its shortest. | `check_laser_trains.py` | 516 of 516 trains |
+| The hand-nose distance, the food-handling window, the tables of food sniffs and the trial of each file, built again from the original file, equal those of the replaced file. The distance is also computed a second way, from the keypoints of the original. | `compare_replaced.py` | 493 of 493 files with any of them |
+| `pynwb.validate` reports no error. The `ImageSeries` names one video, and the archive holds it at that path. No MP4 is left that no file names. | `validate_files.py` | 533 of 533, 492 of 492 |
+| NWB Inspector on a file laid out beside its video, as in the archive: it reports the missing session metadata listed below, and for a table of one row that such a table might be stored otherwise. | `inspect_files.py` | 2 files |
+| NWB Inspector on one file of each of four layouts, before and after the rewrite: `check_data_orientation` and `check_regular_timestamps` no longer fire. | one-off, before the script above existed | 4 files |
+| The 15 capsules, pinned to the replaced files and run again, write the same tables, figures and claim outcomes, byte for byte. Only the asset IDs and checksums in `claims.jsonld` differ. | `../code/run_capsule.py`, then `git diff` | 15 of 15, after each round of changes |
+| The first 60 frames of one original of each layout, read by hand from the AVI bytes, against the same frames encoded: they agree upright (47.8, 46.5 and 40.6 dB for I420, 8-bit and 24-bit) and not upside down (24.0, 25.3 and 15.6 dB), and the luma PSNR measured by ffmpeg is 47.8, 47.8 and 45.7 dB. | `check_video_formats.py` | 3 originals |
+| The keypoints of a pose row, drawn on the same frame of the archived MP4, land on the mouse when measured from the top left, and on empty background when measured from the bottom left (`sub-msn04_ses-20230718T142003`, at 10.39 s). | `overlay_pose.py` | 1 frame |
+| Neurosift, built from its source (commit `b35c42c`) and run locally on files in the archive, lists the tables and offers "Event Related Signal" on them. The view draws the thermistor around each laser train with a window of 1.5 s and of 2 s, and around each estimated food sniff with a window of 0.4 s. | `neurosift_view.js` | 3 files |
 
 What was not checked:
 
 - **DeepLabCut was not run on the re-encoded videos.** The pose estimation in the NWB files was made on the originals. Whether the network gives the same keypoints on the MP4s is untested.
-- The PSNR of the whole of each session was measured only for the session of the table above.
+- **The estimated food sniffs were not checked by eye against the videos.** They are what the published code finds, and they differ from the authors' own events as said above.
+- The PSNR of the whole of a session was measured only for the session of the table of encodings.
 - Why Neurosift's view also stops on a keypoint series, sampled at 300 Hz, with a window of 4 s was not found. It draws one with a window of 0.3 s.
 - The overlay shows that orientation and scale agree. It does not show that frames align one to one, since the mouse moves little over a few frames. That rests on the frame counts.
 
-## The files and scripts here
+## The tables here and the scripts that write them
 
-| File | What it is |
+| Table | What it is | Written by |
+| --- | --- | --- |
+| `assets_original.tsv`, `audit_original.tsv` | The NWB assets as they were, and the audit of them. The counts of the review below come from this audit. | `audit.py`, before any file was replaced |
+| `assets.tsv`, `audit.tsv` | The NWB assets as they are, and the same audit of them. | `audit.py` |
+| `replacement_check.tsv` | One row per NWB file: its checksums before and after, what was compared, what it now adds, and any unexpected difference. | `compare_replaced.py` |
+| `videos.tsv` | One row per session: its original segments, its MP4 in 000463, their sizes, the frame count, the original layout. | `video_table.py` |
+
+The scripts of `../code/dandiset-000463/` that changed the archive:
+
+| Script | What it does |
 | --- | --- |
-| `assets_original.tsv`, `audit_original.tsv` | The NWB assets as they were, and the audit of them. The counts of the review below come from this audit. |
-| `assets.tsv`, `audit.tsv` | The NWB assets as they are, and the same audit of them. |
-| `replacement_check.tsv` | One row per NWB file: its checksums before and after, what was compared, and any unexpected difference. |
-| `videos.tsv` | One row per session: its original segments, its MP4 in 000463, their sizes, the frame count, the original layout. |
-| `audit.py` | Pins every NWB asset in `assets.tsv` and writes `audit.tsv`. |
-| `repackage.py` | Rewrites one NWB file with the changes of the table above, and changes nothing else. |
-| `backup_videos.py` | Registered the videos of 000463 in 000696, before they were re-encoded. |
-| `backup_nwb.py` | Registered the original NWB files, listed in `assets_original.tsv`, in 000696. |
+| `repackage.py` | Rewrites one NWB file with time-first, compressed acquisition arrays, descriptions of the channels held, and one video named with a time for every frame. It changes nothing else. |
+| `backup_videos.py`, `backup_nwb.py` | Registered the original videos, and then the original NWB files, in Dandiset 000696, which held them during the replacement. |
 | `reencode_videos.py` | For one session: downloads and checks the segments, encodes the MP4, rewrites the NWB file, and with `--replace` uploads both and removes the segments. |
 | `reencode_all.py` | Runs `reencode_videos.py --replace` over every session that still has segments. |
 | `replace_nwb.py` | Replaces the NWB files that have no video. |
 | `align_video_times.py` | Sets the video frame times of a replaced file to its pose timestamps. It repaired the one file written before `repackage.py` did so itself. |
 | `describe_channels.py` | Makes the descriptions of `AnalogInput` and `DigitalInput` name the channels a file holds. It corrected the 90 files written before `repackage.py` did so itself. |
 | `add_stimulation_events.py` | Adds the two tables of laser events to a file with laser pulses. |
-| `in_place.py` | Downloads an NWB asset, lets one of the two scripts above change it, and replaces the asset. |
+| `add_behaviour.py` | Adds the hand-nose distance, the food-handling window, the tables of food sniffs and the trial. |
+| `in_place.py` | Downloads an NWB asset, lets one of the three scripts above change it, and replaces the asset. |
 | `register_sourcedata.py` | Registers every original file in 000528 under `sourcedata/raw/mouse_food_sniff_source/`. |
-| `compare_replaced.py`, `video_table.py` | Write `replacement_check.tsv` and `videos.tsv`. |
 | `archive.py` | The calls to the archive the scripts share. |
 
-The run took about 13 hours on four cores, three sessions at a time, and about four minutes a session.
-To run it again on a Dandiset laid out the same way, from the repository root:
+The scripts that only read:
+
+| Script | What it does |
+| --- | --- |
+| `audit.py`, `compare_replaced.py`, `video_table.py` | Write the tables above. |
+| `validate_files.py`, `inspect_files.py` | Validate the files with PyNWB, and run NWB Inspector on a file beside its video. |
+| `check_sourcedata.py`, `check_video_times.py`, `check_laser_trains.py` | Check the originals in 000528, the frame times against the exposure pulses, and the laser trains. |
+| `survey_sniff_detection.py` | Counts what the sniff detection finds with and without a window, and how its estimates match the authors' events. |
+| `compare_encodings.py`, `check_video_formats.py` | Measure the encodings of the table above on one session, and check an original of each layout against its encoding. |
+| `overlay_pose.py`, `neurosift_view.js` | Draw the pose on a frame of the archived video, and open a table in Neurosift's "Event Related Signal" view. |
+
+The re-encoding took about 13 hours on four cores, three sessions at a time, and about four minutes a session.
+To run it all again on a Dandiset laid out the same way, from the repository root:
 
 ```bash
-python gao-shepherd-2026/dandiset-000463/backup_videos.py
+python gao-shepherd-2026/code/dandiset-000463/backup_videos.py
 ```
 
 ```bash
-python gao-shepherd-2026/dandiset-000463/reencode_all.py --work /scratch/videos --log /scratch/reencode.jsonl --workers 3
+python gao-shepherd-2026/code/dandiset-000463/reencode_all.py --work /scratch/videos --log /scratch/reencode.jsonl --workers 3
 ```
 
 ```bash
-python gao-shepherd-2026/dandiset-000463/replace_nwb.py --work /scratch/nwb
+python gao-shepherd-2026/code/dandiset-000463/replace_nwb.py --work /scratch/nwb
 ```
 
 ```bash
-PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/dandiset-000463/audit.py
+python gao-shepherd-2026/code/dandiset-000463/add_stimulation_events.py --work /scratch/nwb
 ```
 
 ```bash
-PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/dandiset-000463/compare_replaced.py
+PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/code/dandiset-000463/add_behaviour.py --work /scratch/nwb
+```
+
+```bash
+python gao-shepherd-2026/code/dandiset-000463/register_sourcedata.py
+```
+
+```bash
+PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/code/dandiset-000463/audit.py
+```
+
+```bash
+PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/code/dandiset-000463/compare_replaced.py
 ```
 
 `compare_replaced.py` needs the original NWB files in the cache of `foodsniff.dandiset`, which `audit.py` fills when it runs before the replacement.
+`backup_nwb.py` registered the original NWB files after they had been replaced, from the records the archive still kept of them; registering them before, as for the videos, would not depend on the archive keeping those records.
+`register_sourcedata.py` read the originals from 000696, which has since been removed, so it would now start from the files of 000463 before they are replaced.
 
-The original NWB files were registered in 000696 after they had been replaced, from the records the archive still kept of them:
-
-```bash
-python gao-shepherd-2026/dandiset-000463/backup_nwb.py
-```
-
-Registering them before the replacement, as for the videos, would not depend on the archive keeping those records.
-
-Then the laser events were added, and the originals registered in the staging Dandiset:
-
-```bash
-python gao-shepherd-2026/dandiset-000463/add_stimulation_events.py --work /scratch/nwb
-```
-
-```bash
-python gao-shepherd-2026/dandiset-000463/register_sourcedata.py
-```
-
-The capsules under `../capsules/` pin assets by SHA-256, and were pinned again after the replacement.
+The capsules under `../capsules/` pin assets by SHA-256, and were pinned again after each round of changes.
 
 ## What the Dandiset holds
 
@@ -220,8 +279,11 @@ These change what the files say, so they are listed and not applied.
 | `unit` is `V` for the boolean `DigitalInput`, and for a thermistor signal the paper plots in millivolts. Stored breaths span 1 to 3 V. | 179 | State the amplifier gain, or store millivolts at the sensor. |
 | Subject ages run from `P2M` to `P24M`, that is 2 to 24 months. The paper gives 9 to 24 weeks. | 533 | Most ages look like weeks written as months (`P9M` to `P24M`), and those of the cohorts recorded from late 2025 like months (`P2M` to `P4M`). Confirm, and write weeks as `P9W`. |
 | No genotype or strain, though 12 subjects are VGAT-ChR2 mice or their littermates. | 533 | Add `genotype` and `strain`. |
-| The condition of a session is only in the free text of `identifier`: cohort, day, and for some cohorts the food or "Methimazole". The food is named in 105 files. | 533 | Add the food, the treatment, the day and the experiment as fields, for example in `lab_meta_data` or a trials table. |
-| No behavioural annotation: the food-handling window of each video, the food in hand, foraging and rearing epochs, food-sniff times, breath starts, time of food delivery and first grab, rejection of a food ball. | 533 | Add them as `TimeIntervals` and event tables. No claim can be tested without the food-handling windows, which exist only as pickles in the authors' Zenodo deposit, for 182 of the 492 videos (`../annotations/`). |
+| The condition of a session is only in the free text of `identifier`: cohort, day, and for some cohorts the food or "Methimazole". The food is named in 105 files, and 93 of them, of three mice, now have it in a trial. | 533 | Give the food, the treatment, the day and the experiment of every session, so that each can have a trial. |
+| The legend of Fig. 5D says its six mice had pellets for three days and then seeds. The identifiers of `ADPTM01` to `ADPTM03` say seeds on days 1 to 3 and pellets on days 4 to 6, and those of `ADPTM04` to `ADPTM06` name no food. The text says the order was also reversed. | 166 | Which mice had which order? `ADPTM04` to `ADPTM06` were given no trial, since their food would be a guess. |
+| The food-handling window is known for 182 of the 492 videos, from the authors' Zenodo deposit, and none of the food-novelty videos is among them. Food sniffs cannot be estimated without it. | 311 without | Deposit the windows of the other videos, or the food sniffs themselves. |
+| The parameters and the curation behind the authors' food sniffs are not recorded. The published code with its example parameters finds 327 of the 1,093 events of their event files. | 148 with events of the authors | Record how the events of the paper were chosen, so that the estimates can be made to follow them. |
+| Other annotations are still missing: foraging and rearing epochs (the deposit has 151, scored by eye for Fig. 4), breath starts, the time of food delivery and first grab, rejection of a food ball. | 533 | Add them as `TimeIntervals` and event tables. |
 | Among the 182 videos matched to the authors' tables, the `identifier` of 11 files lost the last digits of its time stamp, and that of 3 files names a different day. | 14 | Restore them from the video names. |
 | No optogenetic metadata: site, wavelength, power, the device, the virus. The files now tabulate when the laser fired, and nothing about the light. | 87 with laser pulses | Add a `Device`, an `OptogeneticStimulusSite` for each session's site and an `OptogeneticSeries`. The paper gives the laser (470 nm, 7.5 mW at the fibre tip) but not the site of each session. |
 | `vgc02` and `vgm102` have no `DigitalInput`, so their photostimulation times are unknown. | 8 | Add the acquisition channels. |
