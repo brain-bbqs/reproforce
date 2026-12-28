@@ -228,6 +228,8 @@ def behaviour_row(*, original_path: pathlib.Path, replaced: h5py.File, path: str
         row[name.rsplit("/", 1)[1]] = (
             len(group["id"]) if "id" in group else int(numpy.isfinite(group["data"][()]).sum())
         )
+    if add_behaviour.DISTANCE not in wanted:
+        return row
     with h5py.File(original_path, "r") as original:
         pose = original[foodsniff.nwb.POSE_GROUP]
         series = {name: pose[f"{foodsniff.nwb.SERIES_PREFIX}{name}"] for name in ("N0", "L3b", "L4b", "R3b", "R4b")}

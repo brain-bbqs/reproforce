@@ -57,9 +57,10 @@ ADDITIONS = (DISTANCE, HANDLING, ESTIMATES, PUBLISHED, FIGURE_1, TRIALS)
 NOVELTY_COHORT = "food-novelty"
 FOODS = {"seed": "sunflower seed", "pellet": "pellet"}
 INSTANT = (
-    "start_time is the time of the sniff, in seconds on the clock of the pose estimation. A sniff is an instant "
+    "start_time is the time of the sniff, in seconds on the clock of {clock}. A sniff is an instant "
     "here, and stop_time is one video frame later only because a row of this table needs a span."
 )
+FRAME_RATE = 300.0
 
 
 def events_by_path(name: str, /) -> dict[str, list[dict]]:
@@ -89,9 +90,11 @@ def novelty_labels() -> dict[str, dict]:
     return labels
 
 
-def instants(*, name: str, description: str, times: list[float], frame: float) -> pynwb.epoch.TimeIntervals:
+def instants(
+    *, name: str, description: str, times: list[float], frame: float, clock: str = "the pose estimation"
+) -> pynwb.epoch.TimeIntervals:
     """A table of events that have a time and no duration, each given the span of one video frame."""
-    table = pynwb.epoch.TimeIntervals(name=name, description=f"{description} {INSTANT}")
+    table = pynwb.epoch.TimeIntervals(name=name, description=f"{description} {INSTANT.format(clock=clock)}")
     for time in times:
         table.add_interval(start_time=float(time), stop_time=float(time) + frame)
     return table
@@ -106,13 +109,84 @@ def pose_rate(local: pathlib.Path, /) -> float | None:
     return rate
 
 
+def deposited(*, path: str, sources: dict, frame: float, clock: str) -> list:
+    """The tables of the authors' own food sniffs for the file at ``path``, where they deposited any."""
+    tables = []
+    events = sorted(sources["published"].get(path, []), key=lambda row: float(row["sniff_time_s"]))
+    if events:
+        published = instants(
+            name=PUBLISHED.rsplit("/", 1)[1],
+            description=f"Food sniffs as the authors' event file of this video lists them, from {DEPOSIT}.",
+            times=[float(row["sniff_time_s"]) for row in events],
+            frame=frame,
+            clock=clock,
+        )
+        published.add_column(
+            name="amplitude",
+            description="The amplitude the authors' event file gives for the sniff, in pixels.",
+            data=[float(row["amplitude_px"]) for row in events],
+        )
+        tables.append(published)
+    events = sorted(sources["figure_1"].get(path, []), key=lambda row: float(row["sniff_time_s"]))
+    if events:
+        figure = instants(
+            name=FIGURE_1.rsplit("/", 1)[1],
+            description=(
+                "The food sniffs of this recording among the 344 of Fig. 1 of the paper, from the authors' table of "
+                f"them in {DEPOSIT}."
+            ),
+            times=[float(row["sniff_time_s"]) for row in events],
+            frame=frame,
+            clock=clock,
+        )
+        figure.add_column(
+            name="inspiration_start_time",
+            description="The start of the inspiration the authors pair with the sniff, in seconds.",
+            data=[float(row["inspiration_start_s"]) for row in events],
+        )
+        tables.append(figure)
+    return tables
+
+
+def handling_table(window: dict, /) -> pynwb.epoch.TimeIntervals:
+    """The food-handling window the authors set for a video, with their label of the food where they give one."""
+    handling = pynwb.epoch.TimeIntervals(
+        name=HANDLING.rsplit("/", 1)[1],
+        description=(
+            "The span of the recording in which the mouse handles food, as the authors set it by hand for "
+            f"this video. From {DEPOSIT}; the recording itself does not mark it."
+        ),
+    )
+    labelled = window["food"] != "n/a"
+    if labelled:
+        handling.add_column(
+            name="food_label",
+            description=(
+                "The food in hand, as the authors' table of inspirations labels the breaths of this span: "
+                "P pellet, S seed, N none. The deposit does not explain F."
+            ),
+        )
+    handling.add_interval(
+        start_time=float(window["start_s"]),
+        stop_time=float(window["end_s"]),
+        **({"food_label": window["food"]} if labelled else {}),
+    )
+    return handling
+
+
 def additions(
     *, session: foodsniff.nwb.Session, rate: float | None, path: str, sources: dict
-) -> tuple[pynwb.TimeSeries, list]:
+) -> tuple[pynwb.TimeSeries | None, list]:
     """The distance series and the tables that belong in the file at ``path`` of the Dandiset.
 
-    ``rate`` is that of the pose estimation, or nothing where it has timestamps, which the series then takes.
+    ``rate`` is that of the pose estimation, or nothing where it has timestamps, which the series then takes. A
+    file without pose estimation gets no series, and only what the authors deposited for it.
     """
+    window = sources["windows"].get(path)
+    if not session.has_pose:
+        tables = [handling_table(window)] if window else []
+        tables += deposited(path=path, sources=sources, frame=1 / FRAME_RATE, clock="the acquisition channels")
+        return None, tables
     times = session.pose_times
     frame = float(numpy.median(numpy.diff(times)))
     distance = foodsniff.kinematics.raw_distance(session.pose)
@@ -136,29 +210,9 @@ def additions(
     )
 
     tables = []
-    window = sources["windows"].get(path)
     if window:
-        handling = pynwb.epoch.TimeIntervals(
-            name=HANDLING.rsplit("/", 1)[1],
-            description=(
-                "The span of the recording in which the mouse handles food, as the authors set it by hand for "
-                f"this video. From {DEPOSIT}; the recording itself does not mark it."
-            ),
-        )
-        labelled = window["food"] != "n/a"
-        if labelled:
-            handling.add_column(
-                name="food_label",
-                description=(
-                    "The food in hand, as the authors' table of inspirations labels the breaths of this span: "
-                    "P pellet, S seed, N none. The deposit does not explain F."
-                ),
-            )
+        tables.append(handling_table(window))
         span = (float(window["start_s"]), float(window["end_s"]))
-        handling.add_interval(
-            start_time=span[0], stop_time=span[1], **({"food_label": window["food"]} if labelled else {})
-        )
-        tables.append(handling)
         sniffs = foodsniff.kinematics.detect_sniffs(
             pose=session.pose, confidence=session.confidence, times=times, window=span
         )
@@ -185,37 +239,7 @@ def additions(
                 data=(sniffs.amplitude_mm / foodsniff.kinematics.MILLIMETRES_PER_PIXEL).tolist(),
             )
             tables.append(estimates)
-    events = sorted(sources["published"].get(path, []), key=lambda row: float(row["sniff_time_s"]))
-    if events:
-        published = instants(
-            name=PUBLISHED.rsplit("/", 1)[1],
-            description=f"Food sniffs as the authors' event file of this video lists them, from {DEPOSIT}.",
-            times=[float(row["sniff_time_s"]) for row in events],
-            frame=frame,
-        )
-        published.add_column(
-            name="amplitude",
-            description="The amplitude the authors' event file gives for the sniff, in pixels.",
-            data=[float(row["amplitude_px"]) for row in events],
-        )
-        tables.append(published)
-    events = sorted(sources["figure_1"].get(path, []), key=lambda row: float(row["sniff_time_s"]))
-    if events:
-        figure = instants(
-            name=FIGURE_1.rsplit("/", 1)[1],
-            description=(
-                "The food sniffs of this recording among the 344 of Fig. 1 of the paper, from the authors' table of "
-                f"them in {DEPOSIT}."
-            ),
-            times=[float(row["sniff_time_s"]) for row in events],
-            frame=frame,
-        )
-        figure.add_column(
-            name="inspiration_start_time",
-            description="The start of the inspiration the authors pair with the sniff, in seconds.",
-            data=[float(row["inspiration_start_s"]) for row in events],
-        )
-        tables.append(figure)
+    tables += deposited(path=path, sources=sources, frame=frame, clock="the pose estimation")
     label = sources["novelty"].get(path)
     if label:
         trials = pynwb.epoch.TimeIntervals(
@@ -252,23 +276,25 @@ def carrier(*, local: pathlib.Path, path: str, sources: dict, target: pathlib.Pa
     """Write the additions for the file at ``path`` of the Dandiset into a file of their own.
 
     ``local`` is a copy of that file. Returns where each addition belongs in an NWB file, or nothing for a file
-    without pose estimation, in which case no file is written.
+    that gets none, in which case no file is written.
     """
     session = foodsniff.nwb.read_session(local, acquisition=False)
-    if not session.has_pose:
+    rate = pose_rate(local) if session.has_pose else None
+    series, tables = additions(session=session, rate=rate, path=path, sources=sources)
+    if series is None and not tables:
         return []
-    series, tables = additions(session=session, rate=pose_rate(local), path=path, sources=sources)
     file = pynwb.NWBFile(
         session_description="Carrier of the additions",
         identifier="carrier",
         session_start_time=datetime.datetime.now().astimezone(),
     )
-    file.create_processing_module(name="behavior", description="Carrier").add(series)
+    if series is not None:
+        file.create_processing_module(name="behavior", description="Carrier").add(series)
     for table in tables:
         file.add_time_intervals(table)
     with pynwb.NWBHDF5IO(str(target), "w") as io:
         io.write(file)
-    return [DISTANCE, *(f"intervals/{table.name}" for table in tables)]
+    return [*([DISTANCE] if series is not None else []), *(f"intervals/{table.name}" for table in tables)]
 
 
 def same(first: h5py.Group, second: h5py.Group, /) -> bool:

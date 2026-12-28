@@ -24,16 +24,21 @@ gao-shepherd-2026/
 ├── claims.md, claims.tsv   ← every claim and its outcome, written by code/summarize.py
 ├── untested_claims.tsv     ← the paper's claims the Dandiset cannot test, each with what is missing
 ├── requirements.txt        ← the environment the capsules run in, pinned exactly
-├── code/
+├── code/                   ← all the code of the study
 │   ├── foodsniff/          ← reads the NWB files, detects breaths and food sniffs, writes claims
 │   ├── new_capsule.py      ← starts a capsule
 │   ├── pin_assets.py       ← pins the Dandiset assets a capsule reads
 │   ├── run_capsule.py      ← runs capsules under DataLad and duct
-│   └── summarize.py        ← writes claims.md and claims.tsv
+│   ├── summarize.py        ← writes claims.md and claims.tsv
+│   ├── extract_annotations.py  ← takes the tables of annotations/ from the authors' Zenodo deposit
+│   └── dandiset-000463/    ← every script that changed the Dandiset in the archive, and every check of it
 ├── capsules/{claim}/       ← one BIDS study dataset per claim, see below
 ├── annotations/            ← the food-handling windows and event tables of the authors' Zenodo deposit
-└── dandiset-000463/        ← the review of the Dandiset's packaging, and its repackaging in the archive
+└── dandiset-000463/        ← the review of the Dandiset's packaging, what was changed in the archive, and the tables that record it
 ```
+
+Code lives under `code/` only, and under the `code/` of each capsule.
+The other directories hold what the code reads and writes.
 
 ## A capsule
 
@@ -103,7 +108,7 @@ After they are, pin the new assets and rerun:
 PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/code/pin_assets.py --all
 ```
 
-That happened once, in December 2026: every NWB file was replaced with a corrected one, and every video re-encoded ([`dandiset-000463/`](dandiset-000463/)).
+That has happened several times in December 2026: every NWB file was replaced with a corrected one, every video re-encoded, and events and derived series added ([`dandiset-000463/`](dandiset-000463/)).
 The capsules are pinned to the replaced files, and wrote the same tables, figures and outcomes on them as on the originals.
 
 ## Adding a capsule
@@ -130,7 +135,7 @@ That leaves out the food novelty, methimazole and fecal ball experiments (`untes
 
 ## The annotations
 
-[`annotations/`](annotations/) holds what `annotations/extract.py` took from the deposit, keyed by Dandiset asset path: the food-handling windows, the photostimulation trains the authors kept, the 344 food sniffs of Fig. 1, every food sniff of the per-video event files, and the behaviours scored by eye for Fig. 4.
+[`annotations/`](annotations/) holds what `code/extract_annotations.py` took from the deposit, keyed by Dandiset asset path: the food-handling windows, the photostimulation trains the authors kept, the 344 food sniffs of Fig. 1, every food sniff of the per-video event files, and the behaviours scored by eye for Fig. 4.
 The deposit is CC-BY-4.0 (Gao and Barrett).
 Its files are pickles, which `foodsniff.zenodo` reads with an unpickler that resolves only the names numpy and pandas need.
 

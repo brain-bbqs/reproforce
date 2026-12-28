@@ -1,6 +1,6 @@
 # Annotations from the authors' deposit
 
-Tables taken from `source_data.zip` of [Zenodo 10.5281/zenodo.18634310](https://doi.org/10.5281/zenodo.18634310) (Gao and Barrett, CC-BY-4.0) by `extract.py`, each row keyed by the path of an NWB file in EMBER Dandiset 000463.
+Tables taken from `source_data.zip` of [Zenodo 10.5281/zenodo.18634310](https://doi.org/10.5281/zenodo.18634310) (Gao and Barrett, CC-BY-4.0) by `../code/extract_annotations.py`, each row keyed by the path of an NWB file in EMBER Dandiset 000463.
 EMBER Dandiset 000463 holds none of this, and the capsules cannot run without the first table.
 Times are seconds on the clock of the NWB file's acquisition channels.
 
@@ -19,5 +19,5 @@ Every video of the deposit matched one file.
 To write the tables again:
 
 ```bash
-PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/annotations/extract.py
+PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/code/extract_annotations.py
 ```

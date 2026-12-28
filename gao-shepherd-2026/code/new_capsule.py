@@ -75,7 +75,7 @@ def main() -> None:
                 "URL": "https://doi.org/10.5281/zenodo.18634310",
                 "Version": "md5:2e1ca76b555e30e2e76d00271ae68072 (source_data.zip)",
                 "Path": "../../annotations",
-                "Description": "The authors' deposit of code and source data. The capsule reads the food-handling windows and event tables that annotations/extract.py took from it, which the Dandiset does not hold.",
+                "Description": "The authors' deposit of code and source data. The capsule reads the food-handling windows and event tables that code/extract_annotations.py took from it, which the Dandiset does not hold.",
             },
         ],
         "ReferencesAndLinks": ["https://doi.org/10.1126/sciadv.aed3610"],

@@ -62,7 +62,7 @@ def read_table(path: pathlib.Path, /) -> list[dict]:
 
 
 def handling_windows() -> dict[str, dict]:
-    """The authors' food-handling window of each session, by Dandiset path (see ``annotations/extract.py``)."""
+    """The authors' food-handling window of each session, by Dandiset path (see ``code/extract_annotations.py``)."""
     windows = {row["path"]: row for row in read_table(ANNOTATIONS / "handling_windows.tsv")}
     return windows
 
@@ -158,7 +158,7 @@ def latency_table(recordings: list[Recording], /, *, food: str = PELLET) -> list
 
 
 def published_fig1_events() -> list[dict]:
-    """The authors' own table of the food sniffs of Fig. 1 (see ``annotations/extract.py``)."""
+    """The authors' own table of the food sniffs of Fig. 1 (see ``code/extract_annotations.py``)."""
     rows = read_table(ANNOTATIONS / "published_fig1_events.tsv")
     return rows
 
