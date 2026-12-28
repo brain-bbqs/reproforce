@@ -1,10 +1,10 @@
 {
   "capsule": "fig1k-latency-median",
   "exit_code": 0,
-  "started_at": "2026-12-26T18:12:07+00:00",
-  "finished_at": "2026-12-26T18:12:23+00:00",
-  "parent_commit": "f2fff47da203ff1a9f28d93db7ed6e13ba0ed14f",
-  "commit": "47ba4919adbc4b05ddcd58834c157d8197f448b3",
+  "started_at": "2026-12-28T19:54:01+00:00",
+  "finished_at": "2026-12-28T19:54:20+00:00",
+  "parent_commit": "5af2511d6fe328b1678057cf2e8d8223120cf049",
+  "commit": "62176bf1843485eb5df719195a2707d94967512c",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/fig1k-latency-median/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun 47ba4919adbc4b05ddcd58834c157d8197f448b3",
+  "rerun": "datalad rerun 62176bf1843485eb5df719195a2707d94967512c",
   "github_actions": null
 }

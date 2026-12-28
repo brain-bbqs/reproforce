@@ -1,10 +1,10 @@
 {
   "capsule": "fig1k-deposit-agreement",
   "exit_code": 0,
-  "started_at": "2026-12-26T18:11:49+00:00",
-  "finished_at": "2026-12-26T18:12:06+00:00",
-  "parent_commit": "4656c3568f77ded0ec51e38dd0385f11c2b137cf",
-  "commit": "f2fff47da203ff1a9f28d93db7ed6e13ba0ed14f",
+  "started_at": "2026-12-28T19:53:41+00:00",
+  "finished_at": "2026-12-28T19:54:01+00:00",
+  "parent_commit": "b4a511f110f02d554749bbd407a606d7c9ab8f9d",
+  "commit": "5af2511d6fe328b1678057cf2e8d8223120cf049",
   "datalad_run_record": {
     "chain": [],
     "cmd": "bash gao-shepherd-2026/capsules/fig1k-deposit-agreement/code/run.sh",
@@ -22,6 +22,6 @@
     ],
     "pwd": "."
   },
-  "rerun": "datalad rerun f2fff47da203ff1a9f28d93db7ed6e13ba0ed14f",
+  "rerun": "datalad rerun 5af2511d6fe328b1678057cf2e8d8223120cf049",
   "github_actions": null
 }

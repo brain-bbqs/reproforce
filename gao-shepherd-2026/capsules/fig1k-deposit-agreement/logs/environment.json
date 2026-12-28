@@ -1,7 +1,7 @@
 {
   "python": "3.13.18",
   "python_executable_prefix": "/home/user/reproforce-env",
-  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
   "tools": {
     "git": "git version 2.43.0",
     "git-annex": "10.20261215-gd776404123117820a0e7288a7a39409b1383fe55",
