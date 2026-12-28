@@ -1,0 +1,27 @@
+{
+  "capsule": "fig2c-phase-locking-window",
+  "exit_code": 0,
+  "started_at": "2026-12-28T19:54:39+00:00",
+  "finished_at": "2026-12-28T19:55:09+00:00",
+  "parent_commit": "262ce199d29f4d0b7bf192e7ccdcbc8d86fe2e18",
+  "commit": "0640faf2d7e99494db80c5cac5dd81268febf42b",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/fig2c-phase-locking-window/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/fig2c-phase-locking-window/code",
+      "gao-shepherd-2026/capsules/fig2c-phase-locking-window/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/fig2c-phase-locking-window/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun 0640faf2d7e99494db80c5cac5dd81268febf42b",
+  "github_actions": null
+}

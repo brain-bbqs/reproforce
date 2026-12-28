@@ -1,0 +1,27 @@
+{
+  "capsule": "fig3e-head-share",
+  "exit_code": 0,
+  "started_at": "2026-12-28T19:56:07+00:00",
+  "finished_at": "2026-12-28T19:56:28+00:00",
+  "parent_commit": "dbd5acf9d06619ff21611dfa00f5ff49cd9f53ce",
+  "commit": "a825353040a2528c18afee8b21c3427ef679fbb7",
+  "datalad_run_record": {
+    "chain": [],
+    "cmd": "bash gao-shepherd-2026/capsules/fig3e-head-share/code/run.sh",
+    "dsid": "7383b12f-e656-4b3a-a55f-6ee1cb061bc8",
+    "exit": 0,
+    "extra_inputs": [],
+    "inputs": [
+      "gao-shepherd-2026/capsules/fig3e-head-share/code",
+      "gao-shepherd-2026/capsules/fig3e-head-share/sourcedata",
+      "gao-shepherd-2026/code/foodsniff",
+      "gao-shepherd-2026/annotations"
+    ],
+    "outputs": [
+      "gao-shepherd-2026/capsules/fig3e-head-share/derivatives"
+    ],
+    "pwd": "."
+  },
+  "rerun": "datalad rerun a825353040a2528c18afee8b21c3427ef679fbb7",
+  "github_actions": null
+}

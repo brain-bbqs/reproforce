@@ -1,0 +1,59 @@
+{
+  "capsule": "fig1-food-sniff-sample",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "mice": {
+      "statement": "Six mice were recorded with a thermistor while handling food.",
+      "location": "Results, \"Food sniff kinematics synchronize with a single inhalation\"; Fig. 1H to 1J",
+      "value": 6,
+      "text": "6",
+      "unit": "mice",
+      "reported": {
+        "value": 6,
+        "unit": "mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the Dandiset holds thermistor and pose recordings of the same number of mice.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Food sniffs with a pellet in hand in the 81 sessions of the six mice labelled msn, detected by the authors' published code (foodsniff.kinematics) inside the food-handling window they set for each video (annotations/handling_windows.tsv): msn01 35, msn02 31, msn04 66, msn05 115, msn06 20, msn07 9. The authors' own table of these events holds msn01 42, msn02 22, msn04 79, msn05 155, msn06 31, msn07 15."
+    },
+    "events-per-mouse": {
+      "statement": "The mice contributed 15 to 155 events each, 57.3 on average.",
+      "location": "Results, \"Food sniff kinematics synchronize with a single inhalation\"; Fig. 1H to 1J",
+      "value": 46.0,
+      "text": "9 to 115, mean 46.0",
+      "unit": "events per mouse",
+      "reported": {
+        "minimum": 15,
+        "maximum": 155,
+        "mean": 57.3,
+        "unit": "events per mouse"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the minimum, maximum and mean are each within 10 % of the reported ones. Qualitatively reproduced if the mean is within a factor of two.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "Food sniffs with a pellet in hand in the 81 sessions of the six mice labelled msn, detected by the authors' published code (foodsniff.kinematics) inside the food-handling window they set for each video (annotations/handling_windows.tsv): msn01 35, msn02 31, msn04 66, msn05 115, msn06 20, msn07 9. The authors' own table of these events holds msn01 42, msn02 22, msn04 79, msn05 155, msn06 31, msn07 15.",
+      "detail": {
+        "events": {
+          "msn01": 35,
+          "msn02": 31,
+          "msn04": 66,
+          "msn05": 115,
+          "msn06": 20,
+          "msn07": 9
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "capsule": "figs5-ob-stimulation",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "breathing-response-chr2": {
+      "statement": "In ChR2-injected mice (n = 3), photostimulation of the olfactory bulb evokes a transient increase in breathing rate.",
+      "location": "Results, \"Food sniffs are largely unaffected by olfactory manipulations\"; fig. S5",
+      "text": "obchr03 +0.0 Hz (P = 0.783), obchr04 +1.1 Hz (P = 0.000), obchr05 +0.6 Hz (P = 0.130)",
+      "test": {
+        "name": "Wilcoxon signed-rank test, per mouse, of the breathing rate in the 1 s after train onset against the 1 s before",
+        "criterion": "every mouse breathes faster after train onset with p below 0.05",
+        "mice": {
+          "obchr03": {
+            "trains": 67,
+            "rate_before_hz": 3.179,
+            "rate_after_hz": 3.224,
+            "mean_change_hz": 0.045,
+            "p": 0.783
+          },
+          "obchr04": {
+            "trains": 47,
+            "rate_before_hz": 1.851,
+            "rate_after_hz": 2.936,
+            "mean_change_hz": 1.085,
+            "p": 0.0
+          },
+          "obchr05": {
+            "trains": 30,
+            "rate_before_hz": 1.767,
+            "rate_after_hz": 2.333,
+            "mean_change_hz": 0.567,
+            "p": 0.13
+          }
+        }
+      },
+      "supported": false,
+      "reported": {
+        "text": "transient increase in breathing rate",
+        "n": "3 mice"
+      },
+      "agreement": {
+        "criterion": "Qualitatively reproduced if the test supports the statement, since the paper gives no number to match.",
+        "outcome": "not reproduced"
+      },
+      "evidence": "144 trains in 3 mice. These files hold no pose estimation or video, so trains cannot be split into those during and between feeding bouts, as the paper does."
+    },
+    "breathing-response-gfp": {
+      "statement": "In GFP-injected control mice (n = 3), trains of light pulses do not evoke any response.",
+      "location": "Results, \"Food sniffs are largely unaffected by olfactory manipulations\"; fig. S5",
+      "text": "obgfp02 +0.2 Hz (P = 0.302), obgfp03 +0.2 Hz (P = 0.181), obgfp05 +0.0 Hz (P = 1.000)",
+      "test": {
+        "name": "Wilcoxon signed-rank test, per mouse, of the breathing rate in the 1 s after train onset against the 1 s before",
+        "criterion": "no mouse breathes faster after train onset with p below 0.05",
+        "mice": {
+          "obgfp02": {
+            "trains": 24,
+            "rate_before_hz": 2.083,
+            "rate_after_hz": 2.333,
+            "mean_change_hz": 0.25,
+            "p": 0.302
+          },
+          "obgfp03": {
+            "trains": 42,
+            "rate_before_hz": 3.0,
+            "rate_after_hz": 3.238,
+            "mean_change_hz": 0.238,
+            "p": 0.181
+          },
+          "obgfp05": {
+            "trains": 21,
+            "rate_before_hz": 0.429,
+            "rate_after_hz": 0.429,
+            "mean_change_hz": 0.0,
+            "p": 1.0
+          }
+        }
+      },
+      "supported": true,
+      "reported": {
+        "text": "no response",
+        "n": "3 mice"
+      },
+      "agreement": {
+        "criterion": "Qualitatively reproduced if the test supports the statement, since the paper gives no number to match.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "87 trains in 3 mice. These files hold no pose estimation or video, so trains cannot be split into those during and between feeding bouts, as the paper does."
+    }
+  }
+}

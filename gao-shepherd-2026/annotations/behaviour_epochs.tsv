@@ -1,0 +1,152 @@
+path	subject	behaviour	start_s	end_s
+sub-emg00/sub-emg00_ses-20231212T200851_image.nwb	emg00	Searching	3.65558	5.0813
+sub-emg00/sub-emg00_ses-20231212T200851_image.nwb	emg00	Searching (Foraging)	3.65558	5.0813
+sub-emg00/sub-emg00_ses-20231212T200851_image.nwb	emg00	holding food (mouth)	5.5287	5.73572
+sub-emg00/sub-emg00_ses-20231212T200851_image.nwb	emg00	hand licking and sniffing	30.18728	34.03724
+sub-emg00/sub-emg00_ses-20231212T200851_image.nwb	emg00	Searching	34.03724	40.57514
+sub-emg00/sub-emg00_ses-20231212T200851_image.nwb	emg00	Searching (Foraging)	34.03724	34.65162
+sub-emg00/sub-emg00_ses-20231212T200851_image.nwb	emg00	Searching	41.83064	63.75164
+sub-emg00/sub-emg00_ses-20231212T200851_image.nwb	emg00	Feces sniffing, mouth holding	48.62564	48.19554
+sub-emg00/sub-emg00_ses-20231212T200851_image.nwb	emg00	Feces sniffing, mouth holding	52.51232	52.98312
+sub-emg00/sub-emg00_ses-20231213T170220_image.nwb	emg00	Searching	3.0027	7.11284
+sub-emg00/sub-emg00_ses-20231213T170220_image.nwb	emg00	Searching (Foraging)	5.52354	6.30818
+sub-emg00/sub-emg00_ses-20231213T170220_image.nwb	emg00	immobile	7.11284	7.37328
+sub-emg00/sub-emg00_ses-20231213T170220_image.nwb	emg00	Searching	7.37328	11.75724
+sub-emg00/sub-emg00_ses-20231213T170220_image.nwb	emg00	Searching (Foraging)	8.51186	8.64876
+sub-emg00/sub-emg00_ses-20231213T170220_image.nwb	emg00	holding food (mouth)	11.75724	12.67876
+sub-emg00/sub-emg00_ses-20231213T170220_image.nwb	emg00	hand licking and sniffing	38.20574	39.4679
+sub-emg00/sub-emg00_ses-20231213T170220_image.nwb	emg00	Searching	39.4679	63.10186
+sub-emg00/sub-emg00_ses-20231213T170220_image.nwb	emg00	Searching (Foraging)	45.15434	45.77876
+sub-emg00/sub-emg00_ses-20231213T170220_image.nwb	emg00	Searching (Foraging)	54.29006	55.30178
+sub-emg00/sub-emg00_ses-20231213T170840_image.nwb	emg00	Searching	3.23632	31.36752
+sub-emg00/sub-emg00_ses-20231213T170840_image.nwb	emg00	Searching (Foraging)	29.21716	31.36752
+sub-emg00/sub-emg00_ses-20231213T170840_image.nwb	emg00	holding food (mouth)	31.61462	31.88842
+sub-emg00/sub-emg00_ses-20231213T170840_image.nwb	emg00	Searching (rearing)	44.38656	44.73382
+sub-emg00/sub-emg00_ses-20231213T170840_image.nwb	emg00	hand licking and sniffing	55.86296	59.6194
+sub-emg00/sub-emg00_ses-20231213T170840_image.nwb	emg00	Searching	59.6194	63.3358
+sub-emg01/sub-emg01_ses-20240306T170234_image.nwb	emg01	immobile	2.9094	4.2549
+sub-emg01/sub-emg01_ses-20240306T170234_image.nwb	emg01	Searching (Foraging)	5.5738	8.0479
+sub-emg01/sub-emg01_ses-20240306T170234_image.nwb	emg01	holding food (mouth)	8.0312	8.6723
+sub-emg01/sub-emg01_ses-20240306T170234_image.nwb	emg01	hand licking and sniffing	35.301	39.6485
+sub-emg01/sub-emg01_ses-20240306T170234_image.nwb	emg01	Searching	39.6485	63.0086
+sub-emg01/sub-emg01_ses-20240306T170955_image.nwb	emg01	immobile	1.5128	3.1756
+sub-emg01/sub-emg01_ses-20240306T170955_image.nwb	emg01	Searching	3.1756	4.1672
+sub-emg01/sub-emg01_ses-20240306T170955_image.nwb	emg01	immobile	4.1672	4.4377
+sub-emg01/sub-emg01_ses-20240306T170955_image.nwb	emg01	Searching	4.4377	9.0086
+sub-emg01/sub-emg01_ses-20240306T170955_image.nwb	emg01	Searching (Foraging)	8.0036	9.0086
+sub-emg01/sub-emg01_ses-20240306T170955_image.nwb	emg01	holding food (mouth)	9.4527	10.3441
+sub-emg01/sub-emg01_ses-20240306T170955_image.nwb	emg01	hand licking and sniffing	37.4306	38.0851
+sub-emg01/sub-emg01_ses-20240306T170955_image.nwb	emg01	Searching	38.0851	61.6122
+sub-emg01/sub-emg01_ses-20240306T170955_image.nwb	emg01	Searching (rearing)	38.4223	39.9984
+sub-emg01/sub-emg01_ses-20240306T170955_image.nwb	emg01	Searching (rearing)	51.0474	52.8505
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	hand licking and sniffing	0	0
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	Searching	2.0937	15.9007
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	Searching (Foraging)	2.0937	3.1422
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	Searching (Foraging)	4.2173	8.1908
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	Searching (Foraging)	8.7418	15.9007
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	holding food (mouth)	16.1345	16.3949
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	Searching (rearing)	34.6797	35.244
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	Searching (rearing)	39.7451	41.7385
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	Searching (rearing)	42.6667	43.2511
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	Searching (Foraging)	44.1059	62.1936
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	Searching (rearing)	44.1059	49.4818
+sub-emg01/sub-emg01_ses-20240306T171147_image.nwb	emg01	Searching (rearing)	59.5558	62.1936
+sub-emg02/sub-emg02_ses-20240307T152734_image.nwb	emg02	Searching	3.315	4.3501
+sub-emg02/sub-emg02_ses-20240307T152734_image.nwb	emg02	Searching (Foraging)	3.315	4.3501
+sub-emg02/sub-emg02_ses-20240307T152734_image.nwb	emg02	holding food (mouth)	5.0847	5.1348
+sub-emg02/sub-emg02_ses-20240307T152734_image.nwb	emg02	hand licking and sniffing	24.9855	26.1142
+sub-emg02/sub-emg02_ses-20240307T152734_image.nwb	emg02	Searching	26.1142	63.4149
+sub-emg02/sub-emg02_ses-20240307T152734_image.nwb	emg02	Searching (Foraging)	26.1142	28.3413
+sub-emg02/sub-emg02_ses-20240307T152734_image.nwb	emg02	Searching (Foraging)	34.3683	35.5237
+sub-emg02/sub-emg02_ses-20240307T152734_image.nwb	emg02	Searching (rearing)	53.4979	54.8201
+sub-emg02/sub-emg02_ses-20240307T152734_image.nwb	emg02	Searching (rearing)	63.0476	63.4149
+sub-emg02/sub-emg02_ses-20240307T153652_image.nwb	emg02	immobile	3.315	4.9678
+sub-emg02/sub-emg02_ses-20240307T153652_image.nwb	emg02	Searching	4.9845	7.0314
+sub-emg02/sub-emg02_ses-20240307T153652_image.nwb	emg02	Searching (Foraging)	5.2416	7.0314
+sub-emg02/sub-emg02_ses-20240307T153652_image.nwb	emg02	holding food (mouth)	7.1716	7.3686
+sub-emg02/sub-emg02_ses-20240307T153652_image.nwb	emg02	hand licking and sniffing	24.9989	29.3731
+sub-emg02/sub-emg02_ses-20240307T153652_image.nwb	emg02	Searching	29.3731	63.4149
+sub-emg02/sub-emg02_ses-20240307T153652_image.nwb	emg02	Searching (Foraging)	32.8958	33.3533
+sub-emg02/sub-emg02_ses-20240307T153652_image.nwb	emg02	Searching (Foraging)	34.8892	37.1398
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	immobile	2.6455	3.0128
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	Searching	3.0128	4.7123
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	Searching (Foraging)	3.921	4.6689
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	immobile	4.7123	4.8959
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	Searching	4.8959	7.2298
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	Searching (Foraging)	4.8959	7.2298
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	holding food (mouth)	7.4235	7.6405
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	hand licking and sniffing	23.0164	23.21
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	Searching	23.21	30.9533
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	Searching (Foraging)	28.9365	30.9533
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	immobile	30.9533	31.5944
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	Searching	31.5944	33.2573
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	Searching (Foraging)	31.5944	33.2573
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	grooming:	38.1924	41.448
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	grooming:	42.8037	45.9725
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	immobile	45.9725	46.6703
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	grooming:	46.6737	52.1965
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	Searching	52.4636	55.4254
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	immobile	55.4254	56.0598
+sub-emg02/sub-emg02_ses-20240307T154006_image.nwb	emg02	Searching	56.0632	62.7446
+sub-msn01/sub-msn01_ses-20230517T200948_image.nwb	msn01	Searching (rearing)	19.1201	19.5678
+sub-msn01/sub-msn01_ses-20230517T200948_image.nwb	msn01	Searching (rearing)	36.8717	37.1056
+sub-msn01/sub-msn01_ses-20230517T200948_image.nwb	msn01	Searching (rearing)	39.8287	40.4969
+sub-msn01/sub-msn01_ses-20230517T200948_image.nwb	msn01	Searching (rearing)	41.0048	42.1141
+sub-msn01/sub-msn01_ses-20230517T200948_image.nwb	msn01	Searching (Foraging)	42.3813	42.3813
+sub-msn01/sub-msn01_ses-20230517T200948_image.nwb	msn01	Searching (Foraging)	43.387	43.8548
+sub-msn01/sub-msn01_ses-20230517T200948_image.nwb	msn01	Searching (Foraging)	44.5765	44.8605
+sub-msn01/sub-msn01_ses-20230517T200948_image.nwb	msn01	Searching	44.8605	48.9736
+sub-msn01/sub-msn01_ses-20230517T200948_image.nwb	msn01	immobile	48.4089	48.9736
+sub-msn01/sub-msn01_ses-20230517T201918_image.nwb	msn01	Searching (rearing)	19.1201	19.5678
+sub-msn01/sub-msn01_ses-20230517T201918_image.nwb	msn01	Searching (rearing)	30.5569	30.8443
+sub-msn01/sub-msn01_ses-20230517T201918_image.nwb	msn01	Searching (rearing)	36.8717	37.1056
+sub-msn01/sub-msn01_ses-20230517T201918_image.nwb	msn01	Searching (rearing)	39.8287	40.4969
+sub-msn01/sub-msn01_ses-20230517T201918_image.nwb	msn01	Searching (rearing)	41.0048	42.1141
+sub-msn01/sub-msn01_ses-20230517T201918_image.nwb	msn01	Searching (Foraging)	42.3813	42.3813
+sub-msn01/sub-msn01_ses-20230517T201918_image.nwb	msn01	Searching (Foraging)	43.387	43.8548
+sub-msn01/sub-msn01_ses-20230517T201918_image.nwb	msn01	Searching (Foraging)	44.5765	44.8605
+sub-msn01/sub-msn01_ses-20230517T201918_image.nwb	msn01	Searching	44.8605	48.4089
+sub-msn01/sub-msn01_ses-20230517T201918_image.nwb	msn01	immobile	48.4089	48.9736
+sub-msn01/sub-msn01_ses-20230518T002613_image.nwb	msn01	Searching (rearing)	30.2596	30.9545
+sub-msn01/sub-msn01_ses-20230518T002613_image.nwb	msn01	Searching (Foraging)	31.7531	32.7454
+sub-msn01/sub-msn01_ses-20230518T002613_image.nwb	msn01	Searching (Foraging)	42.2276	43.2935
+sub-msn02/sub-msn02_ses-20230615T182208_image.nwb	msn02	Searching	2.7149	6.1974
+sub-msn02/sub-msn02_ses-20230615T182208_image.nwb	msn02	holding food (mouth)	6.2976	6.5947
+sub-msn02/sub-msn02_ses-20230615T182208_image.nwb	msn02	hand licking and sniffing	31.6705	32.5654
+sub-msn02/sub-msn02_ses-20230615T182208_image.nwb	msn02	Searching (Foraging)	34.6557	37.3403
+sub-msn02/sub-msn02_ses-20230615T182208_image.nwb	msn02	Searching	37.4405	45.7982
+sub-msn02/sub-msn02_ses-20230615T182208_image.nwb	msn02	Searching	50.0789	52.1658
+sub-msn02/sub-msn02_ses-20230615T182208_image.nwb	msn02	Searching	54.8537	62.8107
+sub-msn02/sub-msn02_ses-20230615T183233_image.nwb	msn02	Searching (Foraging)	2.6323	10.2952
+sub-msn02/sub-msn02_ses-20230615T183233_image.nwb	msn02	holding food (mouth)	10.5924	10.7928
+sub-msn02/sub-msn02_ses-20230615T183233_image.nwb	msn02	hand licking and sniffing	56.2643	57.7401
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching (rearing)	4.0093	4.3432
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching (Foraging)	4.5836	5.9892
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching	7.6153	11.435
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching (Foraging)	11.485	11.9525
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	holding food (mouth)	11.9525	12.3331
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	hand licking and sniffing	28.407	31.4456
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching	33.6026	36.3707
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching (Foraging)	36.3707	39.6163
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching (Foraging)	42.0939	43.2526
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching	44.0473	45.7602
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching (rearing)	45.7869	46.9623
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching	46.9623	50.9124
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching (rearing)	50.9257	51.1662
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching (rearing)	52.996	54.0311
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching (Foraging)	54.6822	55.9644
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching (rearing)	58.8327	59.4237
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	Searching	59.7109	62.5023
+sub-msn04/sub-msn04_ses-20230718T135418_image.nwb	msn04	immobile	62.7761	63.0132
+sub-msn04/sub-msn04_ses-20230718T141011_image.nwb	msn04	Searching (Foraging)	3.2764	4.2347
+sub-msn04/sub-msn04_ses-20230718T141011_image.nwb	msn04	holding food (mouth)	4.2347	4.6053
+sub-msn04/sub-msn04_ses-20230718T141011_image.nwb	msn04	hand licking and sniffing	25.8113	27.5176
+sub-msn04/sub-msn04_ses-20230718T141011_image.nwb	msn04	Searching	29.3407	32.5896
+sub-msn04/sub-msn04_ses-20230718T141011_image.nwb	msn04	Searching (Foraging)	32.5896	34.8836
+sub-msn04/sub-msn04_ses-20230718T141011_image.nwb	msn04	Searching	34.8836	45.2013
+sub-msn04/sub-msn04_ses-20230718T141011_image.nwb	msn04	Searching (rearing)	45.4016	45.9125
+sub-msn04/sub-msn04_ses-20230718T141011_image.nwb	msn04	Searching	46.1863	58.9316
+sub-msn04/sub-msn04_ses-20230718T141011_image.nwb	msn04	Searching (Foraging)	58.9316	61.3791
+sub-msn04/sub-msn04_ses-20230718T141720_image.nwb	msn04	Searching (rearing)	27.6421	28.0428
+sub-msn04/sub-msn04_ses-20230718T141720_image.nwb	msn04	immobile	32.2935	42.8382
+sub-msn04/sub-msn04_ses-20230718T141720_image.nwb	msn04	immobile	62.0279	62.6556

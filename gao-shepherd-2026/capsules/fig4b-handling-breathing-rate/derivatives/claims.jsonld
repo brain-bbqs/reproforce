@@ -1,0 +1,1193 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dandiasset": "https://api-dandi.emberarchive.org/api/assets/",
+    "doi": "https://doi.org/",
+    "reproforce": "https://github.com/brain-bbqs/reproforce/tree/main/shepherd/capsules/"
+  },
+  "@graph": [
+    {
+      "@id": "doi:10.1126/sciadv.aed3610",
+      "@type": "schema:ScholarlyArticle",
+      "schema:name": "Dexterous single sniffs for ethological active olfaction"
+    },
+    {
+      "@id": "reproforce:fig4b-handling-breathing-rate#run",
+      "@type": "prov:Activity",
+      "schema:name": "Run of the capsule fig4b-handling-breathing-rate",
+      "prov:used": [
+        {
+          "@id": "dandiasset:6aac19fa-fd4b-4ca9-8979-ff66c616c48c"
+        },
+        {
+          "@id": "dandiasset:1b0c2b94-73c2-49be-b46d-c74526a5eac7"
+        },
+        {
+          "@id": "dandiasset:21bc91a8-8ac5-4aea-8b84-df1e8839cea2"
+        },
+        {
+          "@id": "dandiasset:03ef3016-dc93-4f42-9018-2deb5ede314f"
+        },
+        {
+          "@id": "dandiasset:c9ceac5f-b79c-4dd8-9f70-2bf25cbcc599"
+        },
+        {
+          "@id": "dandiasset:d03f45b0-b900-4e33-ad43-8d7db4f24f0a"
+        },
+        {
+          "@id": "dandiasset:4f9a168b-5ef1-44c9-9d33-49c649e3b5fd"
+        },
+        {
+          "@id": "dandiasset:57da89cc-da86-43ca-95f2-4c5574a38225"
+        },
+        {
+          "@id": "dandiasset:e45a8ec7-34cc-4db8-8e79-929858e0db2f"
+        },
+        {
+          "@id": "dandiasset:c77ee67d-15b1-4496-b6dd-5e26430e3a38"
+        },
+        {
+          "@id": "dandiasset:071cd80a-e602-4b2c-9635-ca7fab737b4d"
+        },
+        {
+          "@id": "dandiasset:f277aa39-d21d-4dc3-b935-a5618ffa0b4c"
+        },
+        {
+          "@id": "dandiasset:fec37f37-14a2-4d30-b1d6-f0b0c80e1340"
+        },
+        {
+          "@id": "dandiasset:e9371cdf-99ab-40ac-b94a-538873cd9788"
+        },
+        {
+          "@id": "dandiasset:b1c537a0-3550-4413-acbc-9d9747c5b915"
+        },
+        {
+          "@id": "dandiasset:b8c4ffbd-4a6c-409c-a719-52d1fda27041"
+        },
+        {
+          "@id": "dandiasset:58e77c44-3f2a-498e-bb1f-bfb3e171f520"
+        },
+        {
+          "@id": "dandiasset:e2a33016-df65-461d-96b1-4fae53e26f65"
+        },
+        {
+          "@id": "dandiasset:656cc179-a859-4e74-b6d0-f2987fee6d2e"
+        },
+        {
+          "@id": "dandiasset:f070e7e9-a236-41f0-94b3-8209eb318363"
+        },
+        {
+          "@id": "dandiasset:780ca760-aac6-4a3e-ad72-4156dbf597f4"
+        },
+        {
+          "@id": "dandiasset:4627d103-850b-498f-ba6b-a01c00d02200"
+        },
+        {
+          "@id": "dandiasset:1b7a0d43-eaf3-4613-9369-d5c7638cbfc7"
+        },
+        {
+          "@id": "dandiasset:8a415705-e8d5-480f-8cae-135ee0c6dfbe"
+        },
+        {
+          "@id": "dandiasset:26fc22a5-26d4-4cb0-a10e-d4e1a25309cd"
+        },
+        {
+          "@id": "dandiasset:a0d17d1d-6d17-43d0-87ed-e7114277dfe5"
+        },
+        {
+          "@id": "dandiasset:164840ae-4a71-4d5b-a850-76cf81912f24"
+        },
+        {
+          "@id": "dandiasset:211aee4b-cbca-48f4-9786-1c1230f31e47"
+        },
+        {
+          "@id": "dandiasset:a2a6a2d5-2672-4a1e-ac8f-59dd90bdfab4"
+        },
+        {
+          "@id": "dandiasset:78fe46a7-c16e-4b1d-bc7d-36eb9d56320c"
+        },
+        {
+          "@id": "dandiasset:c4051ee1-1740-44a6-929b-c076b4f5680d"
+        },
+        {
+          "@id": "dandiasset:b6618c67-5584-4c8c-b045-75f94492e0f7"
+        },
+        {
+          "@id": "dandiasset:bbd55c4b-4049-4b14-a241-c4b55f8a361b"
+        },
+        {
+          "@id": "dandiasset:69336ea7-25c9-4c12-b313-b4cb78d2ac97"
+        },
+        {
+          "@id": "dandiasset:19647ec3-7e0d-49e0-b84b-3f80228bc9fd"
+        },
+        {
+          "@id": "dandiasset:7278d64f-f9e8-46bc-9b83-4df43844c952"
+        },
+        {
+          "@id": "dandiasset:b180f9e4-7964-4fcb-8948-969e431cf11b"
+        },
+        {
+          "@id": "dandiasset:6faa7574-67bd-4809-a352-eb4629be8123"
+        },
+        {
+          "@id": "dandiasset:d8847e82-1d79-4713-9bc3-bdf3d516c149"
+        },
+        {
+          "@id": "dandiasset:52d783a6-77f5-41b8-814c-231244499899"
+        },
+        {
+          "@id": "dandiasset:0de4de12-9b4c-4f7c-8288-425b51177c75"
+        },
+        {
+          "@id": "dandiasset:062f97ab-9669-4198-a780-cb00c52ef09c"
+        },
+        {
+          "@id": "dandiasset:5391591c-942b-4c83-8625-d535836a596b"
+        },
+        {
+          "@id": "dandiasset:e790e622-6e11-40a0-83a4-552cc05ef5e8"
+        },
+        {
+          "@id": "dandiasset:ece7d507-9693-48a8-8cc1-acaf4b5055a1"
+        },
+        {
+          "@id": "dandiasset:1339153d-23d1-4758-afb0-62137ecb3134"
+        },
+        {
+          "@id": "dandiasset:5b1f33f4-955d-4cd7-a6de-33e084714b92"
+        },
+        {
+          "@id": "dandiasset:3c136412-d952-494f-8c62-474d413cd4ec"
+        },
+        {
+          "@id": "dandiasset:1cace2ec-13e2-40b4-b9fb-5014ac37b1b6"
+        },
+        {
+          "@id": "dandiasset:fd88c859-c66e-4e16-96e6-9abc9b4976ab"
+        },
+        {
+          "@id": "dandiasset:155a2cc4-56d4-4469-bd99-ac842c97bb91"
+        },
+        {
+          "@id": "dandiasset:9aa36e9a-ba48-47df-a91b-7e5b7ad600d5"
+        },
+        {
+          "@id": "dandiasset:a13d4b83-c4cb-45fe-af75-ab1942e047f1"
+        },
+        {
+          "@id": "dandiasset:e3eb17d6-1fd0-4abc-b93b-2d1fc83caa53"
+        },
+        {
+          "@id": "dandiasset:9a4fc91a-0fed-4f43-ab0e-8557e3704569"
+        },
+        {
+          "@id": "dandiasset:7c012f2c-5e70-4117-815a-de8e18dfb4b6"
+        },
+        {
+          "@id": "dandiasset:d5afdfd8-7320-42ce-97ec-3db4f64fe017"
+        },
+        {
+          "@id": "dandiasset:9d4c30fd-a39f-41b7-91f2-436162a754bd"
+        },
+        {
+          "@id": "dandiasset:53e842d8-aa35-4dd9-9140-880d3b75b3b7"
+        },
+        {
+          "@id": "dandiasset:67a52416-31ec-4870-a8f4-a310ef036b11"
+        },
+        {
+          "@id": "dandiasset:5f811401-04b4-4bc7-a068-671f6b875f70"
+        },
+        {
+          "@id": "dandiasset:8d97912d-efcc-4066-a16a-25775223a462"
+        },
+        {
+          "@id": "dandiasset:63882d74-3103-4366-a564-40ea61bc871c"
+        },
+        {
+          "@id": "dandiasset:ddfd638d-e57b-430b-bb7e-1771345f3046"
+        },
+        {
+          "@id": "dandiasset:991b886a-61e9-4bd3-80b9-17435cff54b0"
+        },
+        {
+          "@id": "dandiasset:4dc09f44-bbf2-4a98-b52c-cba745e7c89c"
+        },
+        {
+          "@id": "dandiasset:cc9da8cd-245d-4ca9-889c-c593cf5cdc10"
+        },
+        {
+          "@id": "dandiasset:76301752-fb7f-4fd8-95a1-c881ead58628"
+        },
+        {
+          "@id": "dandiasset:5e635e85-1115-4c29-8ba7-96ed3f97b009"
+        },
+        {
+          "@id": "dandiasset:cece54ea-9a00-45c8-beaa-f85f4eb7d056"
+        },
+        {
+          "@id": "dandiasset:392c892c-8279-4f2e-8c03-b6f7d4fb7022"
+        },
+        {
+          "@id": "dandiasset:f7c1c4e8-63fd-4d56-969f-5beb82f5ecdc"
+        },
+        {
+          "@id": "dandiasset:d177243c-5bd9-438e-8fbb-2c0424739bbd"
+        },
+        {
+          "@id": "dandiasset:0a99aabc-088c-43f7-95fe-9a0bff0a3966"
+        },
+        {
+          "@id": "dandiasset:05480e1a-0260-46c1-a9f2-10086e2ae56a"
+        },
+        {
+          "@id": "dandiasset:b576fabd-e34f-417b-8784-a81471516440"
+        },
+        {
+          "@id": "dandiasset:c25d0813-63a8-46a8-a828-6dc1452f3bd2"
+        },
+        {
+          "@id": "dandiasset:72be7246-3ebf-44b9-8129-e6d79dec5ff3"
+        },
+        {
+          "@id": "dandiasset:58e03b6b-1484-410e-adf2-276422ac17ff"
+        },
+        {
+          "@id": "dandiasset:cfac063a-bdc4-41a5-8001-f090fa5a86a3"
+        },
+        {
+          "@id": "dandiasset:dbda0244-61b3-42e0-ac4d-9db628b5e375"
+        }
+      ]
+    },
+    {
+      "@id": "dandiasset:6aac19fa-fd4b-4ca9-8979-ff66c616c48c",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn01/sub-msn01_ses-20230517T013308_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/a22/61d/a2261d26-4eb3-4c66-9a26-94ca42e527f4",
+      "schema:sha256": "fe45755f6c6fde0ab9a0a57e396665be462bdb1c136d5c942931301383e284a1",
+      "schema:contentSize": 17949893,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:1b0c2b94-73c2-49be-b46d-c74526a5eac7",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn01/sub-msn01_ses-20230517T014023_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/22e/bcf/22ebcfa3-6f7a-47ff-b4b6-8c316ffcdd66",
+      "schema:sha256": "5250ae4eedc53043a5f9b237bfe2fa0a5a3ebcee9468ddf6c2847b3b6e5c4360",
+      "schema:contentSize": 17979124,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:21bc91a8-8ac5-4aea-8b84-df1e8839cea2",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn01/sub-msn01_ses-20230517T200948_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/bef/b38/befb38f1-e29e-477a-8071-4a0c62882b25",
+      "schema:sha256": "01cc0e49789d4babbf2498183055e85d379f037b87d3048ac73e3310e20f0a22",
+      "schema:contentSize": 18031908,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:03ef3016-dc93-4f42-9018-2deb5ede314f",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn01/sub-msn01_ses-20230517T201918_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ee1/d1a/ee1d1a23-95a1-4e2c-98fc-de346e701c61",
+      "schema:sha256": "e78e25c6863257a9b6bf35d3d9cb8e087620b44c87280275c5565715d2e4879a",
+      "schema:contentSize": 18046025,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:c9ceac5f-b79c-4dd8-9f70-2bf25cbcc599",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn01/sub-msn01_ses-20230518T002613_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ccd/938/ccd938d7-1817-403e-b1ed-3ad64e6dacb5",
+      "schema:sha256": "f2b0ff742f1ca12d77a631cfd53fc01eaf07b6c036d0c8635453c463f8b8c6f5",
+      "schema:contentSize": 17986423,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:d03f45b0-b900-4e33-ad43-8d7db4f24f0a",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn01/sub-msn01_ses-20230518T003134_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/451/81d/45181d60-c4ba-40ec-8733-836d2e277e6b",
+      "schema:sha256": "90caf3a949d21c8e58360c6520a0d9eda3b402d3b32afbc704b34c17bc7a53d3",
+      "schema:contentSize": 18023943,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:4f9a168b-5ef1-44c9-9d33-49c649e3b5fd",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn01/sub-msn01_ses-20230518T003326_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/8a9/e5d/8a9e5d03-e083-4d1f-bfdc-5b7031fb30b6",
+      "schema:sha256": "2e63c2f9f7c4764c39fc9f08d5ca4c32fb4cdc83a478587c90ab3c1f9619d9ed",
+      "schema:contentSize": 17952807,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:57da89cc-da86-43ca-95f2-4c5574a38225",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn01/sub-msn01_ses-20230525T160136_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ee5/7a8/ee57a8dc-d1b9-4803-92da-2a792514caa0",
+      "schema:sha256": "ab87d05c04a153f49bd8a9c5f6b249b52a3221c6d78cc6d3b14f8afbac2ed265",
+      "schema:contentSize": 18114681,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:e45a8ec7-34cc-4db8-8e79-929858e0db2f",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn01/sub-msn01_ses-20230525T160850_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/050/ad1/050ad104-6f2d-4d11-b520-9a3acdd337da",
+      "schema:sha256": "ffe4a242d0547f17a5f0d8c8099a1b33c04ea1c5176672c7850770d86dc3b907",
+      "schema:contentSize": 18136340,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:c77ee67d-15b1-4496-b6dd-5e26430e3a38",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230615T181542_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/4a8/682/4a86829b-c710-48d3-9208-2f1ea7a908a3",
+      "schema:sha256": "ddad981dc8140d7a6ade10e942da68cba3f10d376267a971c8dacda6b98107f3",
+      "schema:contentSize": 17890031,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:071cd80a-e602-4b2c-9635-ca7fab737b4d",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230615T181809_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/e38/238/e3823813-b17f-4077-978a-599872bbb22d",
+      "schema:sha256": "709b2e4cc0b111e8ecab1ced11299918fd027fcb936bf94b60b002ccf9eb7efc",
+      "schema:contentSize": 17906132,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:f277aa39-d21d-4dc3-b935-a5618ffa0b4c",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230615T182208_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/b1e/061/b1e061ea-3499-41aa-8655-b8026d94b9fd",
+      "schema:sha256": "86688df5102d9e9205a3c68350e61d0db6b520e8804d857205aab50dc8770c35",
+      "schema:contentSize": 17908583,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:fec37f37-14a2-4d30-b1d6-f0b0c80e1340",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230615T182353_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/4cc/260/4cc260fe-6f9c-4932-a662-6ac415f337be",
+      "schema:sha256": "8fb7fa52dfd4f3c3181e051180c8d3b675e551651351bc952ea0a80c97ae151c",
+      "schema:contentSize": 17960834,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:e9371cdf-99ab-40ac-b94a-538873cd9788",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230615T182758_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/356/061/3560615f-86dc-4ac1-8fef-1f004d9673dc",
+      "schema:sha256": "7ef64a8fae870971d0e58c2be3388ad6fc2bddf3a92bd7539c55969d618c1878",
+      "schema:contentSize": 18038962,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:b1c537a0-3550-4413-acbc-9d9747c5b915",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230615T182925_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/472/57e/47257efc-5e00-4f99-af8f-d6ba03c9c80d",
+      "schema:sha256": "6756a5685e9cfa2d3dab004e34c2970ffce269b00ecbcd67ac8f34cf375764bb",
+      "schema:contentSize": 17739002,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:b8c4ffbd-4a6c-409c-a719-52d1fda27041",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230615T183051_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/751/940/751940a5-ceef-4f5e-9fcd-e8be61e278d6",
+      "schema:sha256": "e25e8471e4f00ce9c1e8ddb561af341fa1861a9e75db003f86a992068651b759",
+      "schema:contentSize": 17779604,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:58e77c44-3f2a-498e-bb1f-bfb3e171f520",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230615T183233_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/0f5/9a6/0f59a63b-daac-4f44-9973-c58cb6459cfc",
+      "schema:sha256": "f7b9d597ffcb25da8346ece198fa0c4866e552c3b0ccfc9e0293fad5a67dc883",
+      "schema:contentSize": 17783120,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:e2a33016-df65-461d-96b1-4fae53e26f65",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230616T160438_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/e86/792/e867922b-9ddc-45a1-8a4e-30f971397ccf",
+      "schema:sha256": "668cae17aa716149ba19e3a6f672cbca8ef17bf6c05b1188a41b46f8d490a798",
+      "schema:contentSize": 17973216,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:656cc179-a859-4e74-b6d0-f2987fee6d2e",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230616T160601_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/2c3/357/2c335771-bc1b-4d67-9885-7cd254155dee",
+      "schema:sha256": "1947057fd70a5b9da728fe2c7b3e47fd0c247111dcddeb29033f5de9b186aefd",
+      "schema:contentSize": 17767128,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:f070e7e9-a236-41f0-94b3-8209eb318363",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230616T160725_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/501/11f/50111ffa-33c7-480e-9ab3-7efd0061b0da",
+      "schema:sha256": "f5eb4cbe023a0577d6be946484719d18640473ee0f7c65ff6e8534a9a2a3fe6f",
+      "schema:contentSize": 18052767,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:780ca760-aac6-4a3e-ad72-4156dbf597f4",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230616T160846_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/096/186/0961869f-39fc-46e0-bf9f-13d99b21c71c",
+      "schema:sha256": "d4231ce039cce7f2603d83afb7adb9e37ed32f0afd00019fafb1a588d2c6cbc2",
+      "schema:contentSize": 17925326,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:4627d103-850b-498f-ba6b-a01c00d02200",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230616T161123_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/e0b/922/e0b922e5-a64a-4d13-bd3e-f15d1eb4da9f",
+      "schema:sha256": "085f68df2beaeb7230564324da68c870d03a4dcca479a9b064a33f756e6e7d23",
+      "schema:contentSize": 17815449,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:1b7a0d43-eaf3-4613-9369-d5c7638cbfc7",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230616T161307_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/d29/971/d2997108-6959-4c61-9dbe-5149e2983caf",
+      "schema:sha256": "20e445725bb38be5d5209b1499a3d941cb128e828bc389f036328349f6122956",
+      "schema:contentSize": 17861192,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:8a415705-e8d5-480f-8cae-135ee0c6dfbe",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230616T162013_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/b1c/aff/b1caff77-8423-4208-af8b-e8169ba1b37c",
+      "schema:sha256": "ca9a254e05a01645eb6c88f3def3de363730b90ef94d6288ddacdf62ab8388e0",
+      "schema:contentSize": 18017027,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:26fc22a5-26d4-4cb0-a10e-d4e1a25309cd",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230616T162153_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/313/933/31393386-ed9f-49b1-868a-574cf9bfe01d",
+      "schema:sha256": "cf0ba8a2d0a798e275ccac89d1616c5257f47631e742e972ac793ab950b1885a",
+      "schema:contentSize": 17901710,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:a0d17d1d-6d17-43d0-87ed-e7114277dfe5",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230616T162341_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/fb1/3b5/fb13b5b9-3c96-4ddf-bd2d-9189d00ba5ac",
+      "schema:sha256": "42bf7cfc79d6a5afc69e4657bb3645b177b7e0d6fdc769478bf0cbe780d30ecd",
+      "schema:contentSize": 17813624,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:164840ae-4a71-4d5b-a850-76cf81912f24",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn02/sub-msn02_ses-20230616T162520_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/5f8/fe1/5f8fe1a6-ea04-421e-8529-593eb5931c04",
+      "schema:sha256": "e5a3d7c8cebb8577c36b76d91a45e1fd1f6698eb24e7a39612e1d30ccdf94322",
+      "schema:contentSize": 17885492,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:211aee4b-cbca-48f4-9786-1c1230f31e47",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T135044_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/4d5/0c1/4d50c158-b791-4821-a61e-a93957da3deb",
+      "schema:sha256": "a41a4d046f93d7d37591fabbda2aa9dfb15ee4c89bbc8f62e1579f9c8b2c5526",
+      "schema:contentSize": 18107344,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:a2a6a2d5-2672-4a1e-ac8f-59dd90bdfab4",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T135258_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/7ca/e34/7cae3467-0ced-4951-bc93-c4a37af0febc",
+      "schema:sha256": "f960980673d52c61091bf5f5d8d3e3d5900e39287a7c56d339d7b68b82140fd9",
+      "schema:contentSize": 18173486,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:78fe46a7-c16e-4b1d-bc7d-36eb9d56320c",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T135418_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/fb3/e89/fb3e8939-1bf3-4b86-a0ac-c3d902b9b239",
+      "schema:sha256": "04b0efbc10de9c631955e095d513cdb5b64aec320d2ea4aa3955c4e51ea151b8",
+      "schema:contentSize": 18117214,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:c4051ee1-1740-44a6-929b-c076b4f5680d",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T135932_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/5cd/c47/5cdc47e0-ec34-41c0-9bc7-7a961d1a98e7",
+      "schema:sha256": "4ec0492bae5b5c1be596606628ba148efe6e0c2b11cbd956f1e3c6b8b8084158",
+      "schema:contentSize": 18009143,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:b6618c67-5584-4c8c-b045-75f94492e0f7",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T140707_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/9d3/a82/9d3a82e2-e293-4443-8434-2970e94d4df1",
+      "schema:sha256": "26989c1bc63cf227f5ae2ec947f44e34ca710a48abdaf9533ff45b6a0b0d904b",
+      "schema:contentSize": 18046586,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:bbd55c4b-4049-4b14-a241-c4b55f8a361b",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T141011_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/a7b/55d/a7b55d1b-1c08-4dcc-9c02-04ca99e746b3",
+      "schema:sha256": "343e4ce3d78c46fbc79ae3b3b96f098ee53e90c550607d152a1d04e8940f19a8",
+      "schema:contentSize": 18024041,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:69336ea7-25c9-4c12-b313-b4cb78d2ac97",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T141720_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/caf/0d7/caf0d7b2-8078-4301-98c0-7314c785b296",
+      "schema:sha256": "19d5cf9d17a7127b35238e75a358224639d37088bf0c1393e7157033cef00197",
+      "schema:contentSize": 18078927,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:19647ec3-7e0d-49e0-b84b-3f80228bc9fd",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T141840_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/b68/c69/b68c6934-27af-43a4-960a-3da4f997ed07",
+      "schema:sha256": "77b71b9a79a8c6397aaf0d2f3b1167e5823c4fac946d5c88b1e51631e9bda004",
+      "schema:contentSize": 18125002,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:7278d64f-f9e8-46bc-9b83-4df43844c952",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T142003_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/854/6ef/8546ef8f-ce95-4bdb-a0c3-5e5939cddbb3",
+      "schema:sha256": "8b9225e1b3512c99fd3116546da6bf8c2316221093cde515eaefd98a090efced",
+      "schema:contentSize": 18126742,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:b180f9e4-7964-4fcb-8948-969e431cf11b",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T142125_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/8ee/0bf/8ee0bfb9-79fe-4c1f-8b6b-12fd08af4fa6",
+      "schema:sha256": "dd5cd77e37c05a86e8348bba6f96dfe7718016e397c537abf351646a21828142",
+      "schema:contentSize": 18137161,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:6faa7574-67bd-4809-a352-eb4629be8123",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230718T142424_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/cec/f71/cecf7159-a092-42a2-895d-a0caab4616c9",
+      "schema:sha256": "b9f11842c002a381e72d4efdc7ff678e8d5d4140608a18bbb024658d228afa9b",
+      "schema:contentSize": 18160193,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:d8847e82-1d79-4713-9bc3-bdf3d516c149",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230719T173031_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/814/b4b/814b4b7e-359d-4c74-ac72-e422c1e025c2",
+      "schema:sha256": "0a8e6100a01edce255dd1cda6366105b1e8f332dd26a0da7d42b5c1879d21e00",
+      "schema:contentSize": 17893021,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:52d783a6-77f5-41b8-814c-231244499899",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230719T173722_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/832/99d/83299de2-5360-4c22-8c8b-c2913a37609e",
+      "schema:sha256": "8915acdcd8563dbbd37e781bb68d58e398df813a2d2fa61db38665c18b6ddb55",
+      "schema:contentSize": 17884524,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:0de4de12-9b4c-4f7c-8288-425b51177c75",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230719T174248_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/885/974/885974ac-c651-41d5-86da-32c4aa5deb8d",
+      "schema:sha256": "60ad81897a760728313b063defb492f2adc0b7686f71e825b33f649d9b5f12dd",
+      "schema:contentSize": 17916754,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:062f97ab-9669-4198-a780-cb00c52ef09c",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230719T174401_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/e94/572/e94572d1-5532-4388-82ce-c8aa31993471",
+      "schema:sha256": "9e7a7efae93a09fc20729985b88c82a5fb97f4b33feb7bb1e92b45c9778bfdd1",
+      "schema:contentSize": 17889339,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:5391591c-942b-4c83-8625-d535836a596b",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230719T175238_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/5e9/248/5e92486b-1b07-438d-878c-37a668134f0c",
+      "schema:sha256": "a022c312748d08c6fbf3393958d16688000c227f3217260a7de00eeb7ef19f08",
+      "schema:contentSize": 17872649,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:e790e622-6e11-40a0-83a4-552cc05ef5e8",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230719T175555_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/e5f/7e5/e5f7e5d4-9cf6-4b90-b392-d144e1e5e0de",
+      "schema:sha256": "0d6bb56742a51432d6e25c70410a823fef8cb46935c205d96c141ffc28662dbe",
+      "schema:contentSize": 17906977,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:ece7d507-9693-48a8-8cc1-acaf4b5055a1",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230719T175743_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/d2e/5c7/d2e5c7c1-a8b8-4a82-b17b-af1aaacfe568",
+      "schema:sha256": "c465f78c284fb2f0cd0ff40646bbf5aa906320c6a757b5038c0577cb46a5856b",
+      "schema:contentSize": 17916554,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:1339153d-23d1-4758-afb0-62137ecb3134",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230801T145337_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/57f/b49/57fb49e9-cacb-427b-ac7d-ab0249551e0c",
+      "schema:sha256": "5a4984a40c4a95356ede9787ec60b2f9b44ad1d2755407ce789888c4d19d1687",
+      "schema:contentSize": 17911929,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:5b1f33f4-955d-4cd7-a6de-33e084714b92",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230801T145618_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/b9a/26b/b9a26bc2-386f-4154-bf49-37dacdddfbb5",
+      "schema:sha256": "00ff69684a04ed9c3ffa3a0d96ee7a1a38673a42f5128b8b8d33b9e07237d0ec",
+      "schema:contentSize": 18106063,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:3c136412-d952-494f-8c62-474d413cd4ec",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230801T145804_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/cdc/b6b/cdcb6b9b-acec-47d1-a94c-ab2386bbb6ca",
+      "schema:sha256": "ef2d938a32675233ae1189140705a4f70a073c8d50a9aca5cf92266f19e722da",
+      "schema:contentSize": 18069344,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:1cace2ec-13e2-40b4-b9fb-5014ac37b1b6",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230801T145941_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/fd0/bb9/fd0bb993-aeb2-48ff-a6e3-92bf81adc2d7",
+      "schema:sha256": "e56f0b399ab445a497819a4ed70e2c665f84e37f559eed242bc4270bb4558dab",
+      "schema:contentSize": 18033610,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:fd88c859-c66e-4e16-96e6-9abc9b4976ab",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230801T150426_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/b85/d1f/b85d1f2e-0bd8-4bcd-8dd7-379ab6158a2c",
+      "schema:sha256": "14c3ed0be1b3635563710c1a7ed5fc5452d66681a9704a6a6e5e6625e6719646",
+      "schema:contentSize": 17960489,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:155a2cc4-56d4-4469-bd99-ac842c97bb91",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230801T150548_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/47a/654/47a654ba-5fd1-47e8-bd5c-52295de39f8f",
+      "schema:sha256": "886e34c9b4a12dfc67244de90c865b969334a7ffe3100adf120a365356fa95a2",
+      "schema:contentSize": 18032484,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:9aa36e9a-ba48-47df-a91b-7e5b7ad600d5",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230801T150708_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/124/92c/12492c22-1456-47f3-aaac-21d92a3f5418",
+      "schema:sha256": "8a97319fb229d7853e9de876a19af3014091d9c3dcf2122712bbfc3866fc005b",
+      "schema:contentSize": 17994406,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:a13d4b83-c4cb-45fe-af75-ab1942e047f1",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230801T151422_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/8f7/79e/8f779ed1-590a-465c-8b91-36813c579b82",
+      "schema:sha256": "8270f9a7dfa16975ec6ff7fa750d6b0ea498a8ec0c949b0ef4607d46b660a8c0",
+      "schema:contentSize": 18021456,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:e3eb17d6-1fd0-4abc-b93b-2d1fc83caa53",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn04/sub-msn04_ses-20230801T151841_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/d18/485/d18485d8-70d7-49dd-afb1-7305d25fe5f1",
+      "schema:sha256": "fa56c06456cee48a81bae983f037cd5bb77708773cc0ae869bb27068ae454b70",
+      "schema:contentSize": 17928478,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:9a4fc91a-0fed-4f43-ab0e-8557e3704569",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230718T155942_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/1cb/875/1cb875f1-3b5b-45fa-8b88-65c9af39e045",
+      "schema:sha256": "0858f09581c09f5b3bfe1e0eb918cf1e5382bc5a0f48c1b4e06d81ac0e37ec56",
+      "schema:contentSize": 17943767,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:7c012f2c-5e70-4117-815a-de8e18dfb4b6",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230718T160124_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/df4/f95/df4f95bb-0889-485d-a66e-dec9023d1e4a",
+      "schema:sha256": "c27efd64b5dd43b35a0265ac4ebf796123e61897ac66c751ef3d162ae4f0644c",
+      "schema:contentSize": 17959107,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:d5afdfd8-7320-42ce-97ec-3db4f64fe017",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230718T160421_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/ef5/10d/ef510dbe-7b64-4081-a641-e6941425e496",
+      "schema:sha256": "cff682706bb1b0fdc48b76ed1e80d923d50b5cba24d6f5c7bd018327bd2cfda8",
+      "schema:contentSize": 17931665,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:9d4c30fd-a39f-41b7-91f2-436162a754bd",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230718T160701_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/6ad/e95/6ade95e5-2d1e-4153-865f-ab78e0a39374",
+      "schema:sha256": "7903ac3a8fe93bb8462581e28946dee9edb4661074d62cfc3e02db83b5abb54b",
+      "schema:contentSize": 17926562,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:53e842d8-aa35-4dd9-9140-880d3b75b3b7",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230718T160953_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/79e/0cb/79e0cb20-b32f-4ed5-8deb-716334856124",
+      "schema:sha256": "fe30feb639f9579214b089626e178ed4b44f61c5a447518892fb578981420dec",
+      "schema:contentSize": 17980336,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:67a52416-31ec-4870-a8f4-a310ef036b11",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230718T161239_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/3a8/539/3a85396d-5961-4bb3-b1b2-838daec49ada",
+      "schema:sha256": "3545eb675bda8fe799b530b5377a4868873f93a4014ac25f924bce80d4524e20",
+      "schema:contentSize": 17985503,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:5f811401-04b4-4bc7-a068-671f6b875f70",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230718T161641_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/38a/cc1/38acc17d-1fbc-49fa-86dd-5b00a314ebca",
+      "schema:sha256": "8f26b43caa8789a3905f1e7cb67b3d30bdd2e770c2a0b0687537d02c41588891",
+      "schema:contentSize": 17925591,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:8d97912d-efcc-4066-a16a-25775223a462",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230718T163315_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/c66/43e/c6643e79-15ad-45e8-ab85-dd12115ba3ec",
+      "schema:sha256": "a3d2f750caac055b8ca22934c1cc39a5cfe94160099a06890aadd38d797a1052",
+      "schema:contentSize": 17964770,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:63882d74-3103-4366-a564-40ea61bc871c",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230719T155850_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/630/41c/63041ca5-ccb5-4603-b89f-aeeaea0c7176",
+      "schema:sha256": "90315af5976f356de92381d4c30baf50d82bc48af08adf0f86cb6aa44b9d80a3",
+      "schema:contentSize": 17938853,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:ddfd638d-e57b-430b-bb7e-1771345f3046",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230719T160419_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/528/3a9/5283a9d1-991d-422a-8938-a6cea8e33b40",
+      "schema:sha256": "a81cc5b656a5e8828cb5cba4770b069f19b7907059c9c474bf7ee6d6687f3766",
+      "schema:contentSize": 18104288,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:991b886a-61e9-4bd3-80b9-17435cff54b0",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230719T160556_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/906/c88/906c8835-9bec-436f-8a6e-224720b71f44",
+      "schema:sha256": "f425db8a55adcb2ab5244492751799f867a9ee19e2dca3f184c0ce63ba85a9aa",
+      "schema:contentSize": 18095685,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:4dc09f44-bbf2-4a98-b52c-cba745e7c89c",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230719T160936_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/e97/a26/e97a26bf-0dd0-4fe0-8147-26004b141697",
+      "schema:sha256": "e048e8b9e8ff2faea99c4649e34de7e82763c92b5dff9618edce83307a47808f",
+      "schema:contentSize": 18091782,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:cc9da8cd-245d-4ca9-889c-c593cf5cdc10",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230719T162001_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/244/598/2445988f-ec48-47f0-b5d8-4c5c67bb0f33",
+      "schema:sha256": "d2b4f39b9b5b68d5b45f0903f87184f4c9fef4d3735a5832edfd5d1428239a4f",
+      "schema:contentSize": 18106779,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:76301752-fb7f-4fd8-95a1-c881ead58628",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230719T162125_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/506/b22/506b2229-a0ad-4b49-9583-ee39276cf894",
+      "schema:sha256": "c76c47797ab751bb495e01f7711ad440486570828d66fe219cbfb1343e472d4a",
+      "schema:contentSize": 18087163,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:5e635e85-1115-4c29-8ba7-96ed3f97b009",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230719T162244_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/d81/ae2/d81ae243-af4b-49a3-aeaa-7092b00e0359",
+      "schema:sha256": "1d4e74a0766d5ec7f873e94bb57f3013f69086e40f59c8bdd157a9ca9ace9c4b",
+      "schema:contentSize": 18116008,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:cece54ea-9a00-45c8-beaa-f85f4eb7d056",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn05/sub-msn05_ses-20230719T162629_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/0c8/b03/0c8b03be-6136-4775-9671-464902ed7e57",
+      "schema:sha256": "7088a1c44167b811907d3fad053261cf60bcf074e2bec83c8c81d6933396e0c6",
+      "schema:contentSize": 18106166,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:392c892c-8279-4f2e-8c03-b6f7d4fb7022",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn06/sub-msn06_ses-20240517T162214_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/115/5cb/1155cbc8-32e6-4e98-8f56-b2bf6006550a",
+      "schema:sha256": "b225430b9cc8a6b9b1aa9beec77056c6738d8dbf8b1bc564fe10f2198c05e677",
+      "schema:contentSize": 64200007,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:f7c1c4e8-63fd-4d56-969f-5beb82f5ecdc",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn06/sub-msn06_ses-20240520T211832_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/50e/ba7/50eba78c-c691-4ede-94b4-8613ec730603",
+      "schema:sha256": "c79407540721b0ed62493f3f06068f790713b52c6c18dcf5785d106aefc38edf",
+      "schema:contentSize": 64167429,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:d177243c-5bd9-438e-8fbb-2c0424739bbd",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn06/sub-msn06_ses-20240521T191117_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/752/3ab/7523abe2-9268-4b21-b52f-958e8c953afe",
+      "schema:sha256": "4c0f16147f2fbef7dc0881591c0acc7ec46b45b8b446de6c750750fab2e934c6",
+      "schema:contentSize": 64397670,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:0a99aabc-088c-43f7-95fe-9a0bff0a3966",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn06/sub-msn06_ses-20240521T191254_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/301/575/30157529-aa2c-47d1-ac15-468b16e00b70",
+      "schema:sha256": "ce249dcd6935cedab8ed7181a265685e52cafa66520d981dde8b4a3e19305ddf",
+      "schema:contentSize": 64391670,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:05480e1a-0260-46c1-a9f2-10086e2ae56a",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn06/sub-msn06_ses-20240521T192047_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/f84/0d2/f840d214-b5c5-4240-a2c9-6f10175e438d",
+      "schema:sha256": "62dfe5cf261729d08a42d2b4a27a6b53e25c305bb118f9de05cc3fcbe2fa9955",
+      "schema:contentSize": 64820062,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:b576fabd-e34f-417b-8784-a81471516440",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn06/sub-msn06_ses-20240521T192418_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/431/e5e/431e5e57-06da-4f70-8b12-8fb1ec32b613",
+      "schema:sha256": "eadad3c601e7693896360106fc85d7f42661b23aacac2be8ac04bb0b89558641",
+      "schema:contentSize": 64615560,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:c25d0813-63a8-46a8-a828-6dc1452f3bd2",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn06/sub-msn06_ses-20240521T193219_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/e51/6d1/e516d1c1-8a7a-49fb-bf78-1adfdb0b6027",
+      "schema:sha256": "62726f6f885b66cf1a248c77baa8bd27022dbc60a666c6cc100763fedf682803",
+      "schema:contentSize": 64603652,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:72be7246-3ebf-44b9-8129-e6d79dec5ff3",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn07/sub-msn07_ses-20240522T184700_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/394/6b0/3946b0ba-a61f-4418-9c06-36d224ba2c4a",
+      "schema:sha256": "4edb1aac82d3625db602459173dd6a9c1958e8e942e74265e4567bc340512ec6",
+      "schema:contentSize": 64801346,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:58e03b6b-1484-410e-adf2-276422ac17ff",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn07/sub-msn07_ses-20240522T190344_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/924/3e1/9243e152-010d-4224-a2de-3a2b48d7e8cc",
+      "schema:sha256": "20c629b8afab2a3da9466277e5977bf6050301f21951cbddecfbbc4046b17d14",
+      "schema:contentSize": 65226598,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:cfac063a-bdc4-41a5-8001-f090fa5a86a3",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn07/sub-msn07_ses-20240522T190745_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/700/844/70084477-6426-47b0-8b40-383ecd30f110",
+      "schema:sha256": "3b9886fe6bae0bd72e64f820a002ef4b8d9b8895905b28475322e15b48c13fb4",
+      "schema:contentSize": 65004994,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "dandiasset:dbda0244-61b3-42e0-ac4d-9db628b5e375",
+      "@type": "schema:DataDownload",
+      "schema:name": "sub-msn07/sub-msn07_ses-20240522T191250_image.nwb",
+      "schema:contentUrl": "https://ember-open-data.s3.amazonaws.com/blobs/161/b24/161b2495-84ea-484f-a5c1-3373f87831f9",
+      "schema:sha256": "b322af5b8ef3ea4874c0ef88af0952322ccfce3ad5ed5d356d8d6e89544a42de",
+      "schema:contentSize": 65081567,
+      "schema:isPartOf": {
+        "@id": "https://dandi.emberarchive.org/dandiset/000463/draft"
+      }
+    },
+    {
+      "@id": "reproforce:fig4b-handling-breathing-rate#breathing-interval",
+      "@type": "schema:Claim",
+      "schema:text": "During food handling, excluding food sniffs, the breathing cycle lasts 170 +/- 44 ms (median +/- m.a.d.).",
+      "schema:appearance": {
+        "@id": "doi:10.1126/sciadv.aed3610"
+      },
+      "schema:citation": "Results, \"Food sniffs differ from other modes of sniffing\"; Fig. 4B",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig4b-handling-breathing-rate#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if within 44 ms, or its equivalent in rate, of the reported value, which is the reported m.a.d. Qualitatively reproduced if the rate is between 4 and 8 Hz.",
+      "schema:description": "Intervals between successive inspiration starts of 6584 breaths of 6 mice, kept when both inspirations carry the authors' label of a pellet in hand (annotations/handling_windows.tsv) and neither is the breath closest to a food sniff. The median over mice of each mouse's median. The pooled median is 187 ms.",
+      "schema:value": 170.6,
+      "schema:unitText": "ms",
+      "schema:claimReviewed": "{\"mad\": 44, \"unit\": \"ms\", \"value\": 170}"
+    },
+    {
+      "@id": "reproforce:fig4b-handling-breathing-rate#breathing-rate",
+      "@type": "schema:Claim",
+      "schema:text": "During food handling, excluding food sniffs, the breathing rate is 5.9 +/- 1.8 Hz (median +/- m.a.d.).",
+      "schema:appearance": {
+        "@id": "doi:10.1126/sciadv.aed3610"
+      },
+      "schema:citation": "Results, \"Food sniffs differ from other modes of sniffing\"; Fig. 4B",
+      "prov:wasGeneratedBy": {
+        "@id": "reproforce:fig4b-handling-breathing-rate#run"
+      },
+      "schema:reviewRating": "reproduced",
+      "schema:reviewBody": "Reproduced if within 44 ms, or its equivalent in rate, of the reported value, which is the reported m.a.d. Qualitatively reproduced if the rate is between 4 and 8 Hz.",
+      "schema:description": "Intervals between successive inspiration starts of 6584 breaths of 6 mice, kept when both inspirations carry the authors' label of a pellet in hand (annotations/handling_windows.tsv) and neither is the breath closest to a food sniff. The median over mice of each mouse's median. The pooled median is 187 ms.",
+      "schema:value": 5.86,
+      "schema:unitText": "Hz",
+      "schema:claimReviewed": "{\"mad\": 1.8, \"unit\": \"Hz\", \"value\": 5.9}"
+    }
+  ]
+}

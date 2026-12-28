@@ -1,0 +1,196 @@
+{
+  "capsule": "fig2i-reset-fit",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "r-squared-before-preceding": {
+      "statement": "The coefficient of determination is 0.54 +/- 0.2 (median +/- m.a.d.) at cycle -2.",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2I",
+      "value": 0.707,
+      "text": "0.71 ± 0.03",
+      "unit": null,
+      "reported": {
+        "value": 0.54,
+        "mad": 0.2,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the median across mice is within 0.15 of the reported one. Qualitatively reproduced if the median two cycles before the food sniff is more than twice that of each later cycle.",
+        "outcome": "qualitatively reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice), as in the capsule fig2h-reset-slope. regressions.tsv holds every mouse and cycle.",
+      "detail": {
+        "mice": [
+          0.2777,
+          0.7272,
+          0.6732,
+          0.6961,
+          0.7182,
+          0.7932
+        ],
+        "mad": 0.027
+      }
+    },
+    "r-squared-food-sniff": {
+      "statement": "The coefficient of determination is 0.17 +/- 0.13 (median +/- m.a.d.) at cycle 0.",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2I",
+      "value": 0.056,
+      "text": "0.06 ± 0.04",
+      "unit": null,
+      "reported": {
+        "value": 0.17,
+        "mad": 0.13,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the median across mice is within 0.15 of the reported one. Qualitatively reproduced if the median two cycles before the food sniff is more than twice that of each later cycle.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice), as in the capsule fig2h-reset-slope. regressions.tsv holds every mouse and cycle.",
+      "detail": {
+        "mice": [
+          0.0175,
+          0.041,
+          0.1503,
+          0.2433,
+          0.0088,
+          0.0716
+        ],
+        "mad": 0.043
+      }
+    },
+    "r-squared-first-after": {
+      "statement": "The coefficient of determination is 0.02 +/- 0.01 (median +/- m.a.d.) at cycle 1.",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2I",
+      "value": 0.057,
+      "text": "0.06 ± 0.02",
+      "unit": null,
+      "reported": {
+        "value": 0.02,
+        "mad": 0.01,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the median across mice is within 0.15 of the reported one. Qualitatively reproduced if the median two cycles before the food sniff is more than twice that of each later cycle.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice), as in the capsule fig2h-reset-slope. regressions.tsv holds every mouse and cycle.",
+      "detail": {
+        "mice": [
+          0.0582,
+          0.0825,
+          0.0562,
+          0.1283,
+          0.0351,
+          0.0253
+        ],
+        "mad": 0.024
+      }
+    },
+    "r-squared-second-after": {
+      "statement": "The coefficient of determination is 0.03 +/- 0.02 (median +/- m.a.d.) at cycle 2.",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2I",
+      "value": 0.024,
+      "text": "0.02 ± 0.02",
+      "unit": null,
+      "reported": {
+        "value": 0.03,
+        "mad": 0.02,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the median across mice is within 0.15 of the reported one. Qualitatively reproduced if the median two cycles before the food sniff is more than twice that of each later cycle.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice), as in the capsule fig2h-reset-slope. regressions.tsv holds every mouse and cycle.",
+      "detail": {
+        "mice": [
+          0.0018,
+          0.0504,
+          0.0487,
+          0.0319,
+          0.0141,
+          0.0164
+        ],
+        "mad": 0.016
+      }
+    },
+    "r-squared-drops-food-sniff": {
+      "statement": "The coefficient of determination at cycle 0 is lower than two cycles before the food sniff (W = 0, P = 0.031).",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2I",
+      "text": "W = 0, P = 0.031",
+      "test": {
+        "name": "Wilcoxon signed-rank test, two-sided",
+        "W": 0.0,
+        "p": 0.03125,
+        "n": 6,
+        "criterion": "p below 0.05"
+      },
+      "supported": true,
+      "reported": {
+        "W": 0,
+        "p": 0.031,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the test is significant at 0.05, as reported.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice), as in the capsule fig2h-reset-slope. regressions.tsv holds every mouse and cycle."
+    },
+    "r-squared-drops-first-after": {
+      "statement": "The coefficient of determination at cycle 1 is lower than two cycles before the food sniff (W = 0, P = 0.031).",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2I",
+      "text": "W = 0, P = 0.031",
+      "test": {
+        "name": "Wilcoxon signed-rank test, two-sided",
+        "W": 0.0,
+        "p": 0.03125,
+        "n": 6,
+        "criterion": "p below 0.05"
+      },
+      "supported": true,
+      "reported": {
+        "W": 0,
+        "p": 0.031,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the test is significant at 0.05, as reported.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice), as in the capsule fig2h-reset-slope. regressions.tsv holds every mouse and cycle."
+    },
+    "r-squared-drops-second-after": {
+      "statement": "The coefficient of determination at cycle 2 is lower than two cycles before the food sniff (W = 0, P = 0.031).",
+      "location": "Results, \"The breathing rhythm adjusts abruptly around food sniffs\"; Fig. 2I",
+      "text": "W = 0, P = 0.031",
+      "test": {
+        "name": "Wilcoxon signed-rank test, two-sided",
+        "W": 0.0,
+        "p": 0.03125,
+        "n": 6,
+        "criterion": "p below 0.05"
+      },
+      "supported": true,
+      "reported": {
+        "W": 0,
+        "p": 0.031,
+        "n": "6 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the test is significant at 0.05, as reported.",
+        "outcome": "reproduced"
+      },
+      "evidence": "Linear regression of cophase on phase per mouse (6 mice), as in the capsule fig2h-reset-slope. regressions.tsv holds every mouse and cycle."
+    }
+  }
+}

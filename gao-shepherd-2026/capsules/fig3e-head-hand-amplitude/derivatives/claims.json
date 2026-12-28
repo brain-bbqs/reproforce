@@ -1,0 +1,129 @@
+{
+  "capsule": "fig3e-head-hand-amplitude",
+  "paper": {
+    "doi": "10.1126/sciadv.aed3610",
+    "title": "Dexterous single sniffs for ethological active olfaction",
+    "citation": "Gao et al., Sci. Adv. 12, eaed3610 (2026)"
+  },
+  "dandiset": {
+    "identifier": "000463",
+    "archive": "https://dandi.emberarchive.org",
+    "version": "draft"
+  },
+  "claims": {
+    "head-amplitude": {
+      "statement": "The head travels 2.0 +/- 0.3 mm in a food sniff (mean +/- SD of medians, n = 4 mice).",
+      "location": "Results, \"Hand and head movements are also tightly synchronized during food sniffs\"; Fig. 3E, inset",
+      "value": 2.24,
+      "text": "2.2 ± 0.6 mm",
+      "unit": "mm",
+      "reported": {
+        "value": 2.0,
+        "sd": 0.3,
+        "unit": "mm",
+        "n": "4 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the mean of the mice's medians is within 0.5 mm of the reported one. Qualitatively reproduced if the head moves farther than the hands with a paired t test below 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "276 food sniffs of 6 mice, the six recorded with a thermistor with a pellet in hand, since neither the Dandiset nor the authors' deposit says which four mice the paper used. Head and hand trajectories as in foodsniff.analyses.head_and_hand.",
+      "detail": {
+        "mice": {
+          "msn01": {
+            "head_mm": 2.0,
+            "hand_mm": 0.93
+          },
+          "msn02": {
+            "head_mm": 2.12,
+            "hand_mm": 1.07
+          },
+          "msn04": {
+            "head_mm": 1.98,
+            "hand_mm": 0.98
+          },
+          "msn05": {
+            "head_mm": 1.83,
+            "hand_mm": 1.37
+          },
+          "msn06": {
+            "head_mm": 2.1,
+            "hand_mm": 1.1
+          },
+          "msn07": {
+            "head_mm": 3.44,
+            "hand_mm": 1.64
+          }
+        }
+      }
+    },
+    "hand-amplitude": {
+      "statement": "The hands travel 1.0 +/- 0.2 mm in a food sniff (mean +/- SD of medians, n = 4 mice).",
+      "location": "Results, \"Hand and head movements are also tightly synchronized during food sniffs\"; Fig. 3E, inset",
+      "value": 1.18,
+      "text": "1.2 ± 0.3 mm",
+      "unit": "mm",
+      "reported": {
+        "value": 1.0,
+        "sd": 0.2,
+        "unit": "mm",
+        "n": "4 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the mean of the mice's medians is within 0.5 mm of the reported one. Qualitatively reproduced if the head moves farther than the hands with a paired t test below 0.05.",
+        "outcome": "reproduced"
+      },
+      "evidence": "276 food sniffs of 6 mice, the six recorded with a thermistor with a pellet in hand, since neither the Dandiset nor the authors' deposit says which four mice the paper used. Head and hand trajectories as in foodsniff.analyses.head_and_hand.",
+      "detail": {
+        "mice": {
+          "msn01": {
+            "head_mm": 2.0,
+            "hand_mm": 0.93
+          },
+          "msn02": {
+            "head_mm": 2.12,
+            "hand_mm": 1.07
+          },
+          "msn04": {
+            "head_mm": 1.98,
+            "hand_mm": 0.98
+          },
+          "msn05": {
+            "head_mm": 1.83,
+            "hand_mm": 1.37
+          },
+          "msn06": {
+            "head_mm": 2.1,
+            "hand_mm": 1.1
+          },
+          "msn07": {
+            "head_mm": 3.44,
+            "hand_mm": 1.64
+          }
+        }
+      }
+    },
+    "head-moves-farther": {
+      "statement": "Movement amplitudes are larger for head than for hand trajectories (P = 0.018, t test).",
+      "location": "Results, \"Hand and head movements are also tightly synchronized during food sniffs\"; Fig. 3E, inset",
+      "text": "t = 6.09, P = 0.002",
+      "test": {
+        "name": "Paired t test of the mice's median head and hand amplitudes, two-sided",
+        "criterion": "the head's mean is larger and p is below 0.05",
+        "t": 6.0876950557354395,
+        "p": 0.0017299012908522026,
+        "n": 6
+      },
+      "supported": true,
+      "reported": {
+        "p": 0.018,
+        "n": "4 mice"
+      },
+      "agreement": {
+        "criterion": "Reproduced if the test supports the statement.",
+        "outcome": "reproduced"
+      },
+      "evidence": "276 food sniffs of 6 mice, the six recorded with a thermistor with a pellet in hand, since neither the Dandiset nor the authors' deposit says which four mice the paper used. Head and hand trajectories as in foodsniff.analyses.head_and_hand."
+    }
+  }
+}
