@@ -11,8 +11,8 @@ without losing one.
 Assets already in 000528 are skipped, so the script can be run again. It needs an API key of an owner of 000528
 in ``EMBER_DANDI_API_KEY``. Run from the repository root, for every file or for the paths of 000696 named:
 
-    python gao-shepherd-2026/dandiset-000463/register_sourcedata.py
-    python gao-shepherd-2026/dandiset-000463/register_sourcedata.py sub-X/sub-X_ses-Y_image.nwb
+    python gao-shepherd-2026/code/dandiset-000463/register_sourcedata.py
+    python gao-shepherd-2026/code/dandiset-000463/register_sourcedata.py sub-X/sub-X_ses-Y_image.nwb
 """
 
 import argparse

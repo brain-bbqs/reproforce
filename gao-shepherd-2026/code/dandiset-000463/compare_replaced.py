@@ -12,16 +12,26 @@ The differences it expects are those ``repackage.py`` makes:
   with a time for every frame in place of a time for every segment;
 - ``file_create_date`` has one more entry;
 - a file with laser pulses has the two tables of ``add_stimulation_events.py`` under ``intervals``, whose times
-  this script derives again from the laser channel of the original file.
+  this script derives again from the laser channel of the original file;
+- a file with pose estimation has the hand-nose distance, and where they apply the tables of food handling, food
+  sniffs and trials, of ``add_behaviour.py``. This script builds them again from the original file and computes
+  the distance once more in its own way.
 
 The original files are no longer assets of the Dandiset, so the comparison needs them in the cache of
 ``foodsniff.dandiset`` already; a file missing from it is reported as not compared. Run from the repository root:
 
-    PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/dandiset-000463/compare_replaced.py
+    PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/code/dandiset-000463/compare_replaced.py
+
+With paths, the script compares those files as the archive holds them now and prints a row for each, which serves to
+check one file before many are changed.
 """
 
+import argparse
+import json
 import pathlib
+import tempfile
 
+import add_behaviour
 import h5py
 import numpy
 import repackage
@@ -30,7 +40,8 @@ import foodsniff.capsule
 import foodsniff.dandiset
 import foodsniff.nwb
 
-HERE = pathlib.Path(__file__).resolve().parent
+TABLES = pathlib.Path(__file__).resolve().parents[2] / "dandiset-000463"
+DANDISET = "000463"
 SERIES_DATA = tuple(f"/acquisition/{name}/data" for name in repackage.SERIES)
 SERIES_GROUPS = tuple(f"/acquisition/{name}" for name in repackage.SERIES)
 VIDEO_CLOCK = ("timestamps", "starting_time")
@@ -72,20 +83,25 @@ def image_series(file: h5py.File, /) -> str | None:
     return paths[0] if paths else None
 
 
-def compare(*, original_path: pathlib.Path, replaced_path: pathlib.Path) -> dict:
-    """Counts of what was compared and a list of the differences ``repackage.py`` does not account for."""
+def compare(*, original_path: pathlib.Path, replaced_path: pathlib.Path, path: str, sources: dict) -> dict:
+    """Counts of what was compared and a list of the differences the scripts of this directory do not account for.
+
+    ``path`` is that of the file in the Dandiset, and ``sources`` what ``add_behaviour.read_sources`` gives.
+    """
     differences = []
     with h5py.File(original_path, "r") as original, h5py.File(replaced_path, "r") as replaced:
         before, after = members(original), members(replaced)
         video = image_series(original)
         clock = {f"{video}/{name}" for name in VIDEO_CLOCK} if video else set()
         stimulation = stimulation_row(original=original, replaced=replaced)
-        events = {path for path in after if path == "/intervals" or path.startswith((f"{TRAINS}/", f"{PULSES}/"))}
-        events |= {TRAINS, PULSES}
-        expected = clock | (events if stimulation["stimulation_pulses"] != "n/a" else set())
+        behaviour = behaviour_row(original_path=original_path, replaced=replaced, path=path, sources=sources)
+        added = [f"/{name}" for name in behaviour.pop("additions")]
+        added += [TRAINS, PULSES] if stimulation["stimulation_pulses"] != "n/a" else []
+        expected = clock | {name for name in after if name in added or name.startswith(tuple(f"{a}/" for a in added))}
+        expected |= {"/intervals"} if any(name.startswith("/intervals/") for name in added) else set()
         differences += [f"missing {path}" for path in sorted(set(before) - set(after) - clock)]
         differences += [f"added {path}" for path in sorted(set(after) - set(before) - expected)]
-        differences += stimulation.pop("problems")
+        differences += stimulation.pop("problems") + behaviour.pop("problems")
         datasets = attributes = 0
         for path in sorted(set(before) & set(after)):
             old, new = before[path], after[path]
@@ -127,6 +143,7 @@ def compare(*, original_path: pathlib.Path, replaced_path: pathlib.Path) -> dict
         row = {"datasets_compared": datasets, "attributes_compared": attributes}
         row.update(video_row(original=original, replaced=replaced, series=video))
         row.update(stimulation)
+        row.update(behaviour)
     row["differences"] = "; ".join(differences) if differences else "none"
     return row
 
@@ -183,6 +200,48 @@ def stimulation_row(*, original: h5py.File, replaced: h5py.File) -> dict:
     return row
 
 
+def behaviour_row(*, original_path: pathlib.Path, replaced: h5py.File, path: str, sources: dict) -> dict:
+    """What the replaced file adds from the pose estimation, and how that departs from what the original gives.
+
+    ``add_behaviour.py`` builds the additions again from the original file, which must equal those of the replaced
+    file. The distance is also computed here from the keypoints of the original, without that script.
+    """
+    row = {name.rsplit("/", 1)[1]: "n/a" for name in add_behaviour.ADDITIONS}
+    row.update(additions=[], problems=[])
+    with tempfile.TemporaryDirectory() as directory:
+        scratch = pathlib.Path(directory) / "additions.nwb"
+        wanted = add_behaviour.carrier(local=original_path, path=path, sources=sources, target=scratch)
+        present = [name for name in add_behaviour.ADDITIONS if name in replaced]
+        row["additions"] = wanted
+        if present != wanted:
+            row["problems"].append(
+                f"the file adds {present or 'nothing'} where the original gives {wanted or 'nothing'}"
+            )
+        if not wanted:
+            return row
+        with h5py.File(scratch, "r") as built:
+            for name in wanted:
+                if name in replaced and not add_behaviour.same(built[name], replaced[name]):
+                    row["problems"].append(f"{name} is not what the original file gives")
+    for name in present:
+        group = replaced[name]
+        row[name.rsplit("/", 1)[1]] = (
+            len(group["id"]) if "id" in group else int(numpy.isfinite(group["data"][()]).sum())
+        )
+    with h5py.File(original_path, "r") as original:
+        pose = original[foodsniff.nwb.POSE_GROUP]
+        series = {name: pose[f"{foodsniff.nwb.SERIES_PREFIX}{name}"] for name in ("N0", "L3b", "L4b", "R3b", "R4b")}
+        hands = numpy.mean([series[name]["data"][()] for name in ("L3b", "L4b", "R3b", "R4b")], axis=0)
+        offset = series["N0"]["data"][()] - hands
+        distance = numpy.hypot(offset[:, 0], offset[:, 1])
+        seen = numpy.max([series[name]["confidence"][()] for name in ("L3b", "L4b", "R3b", "R4b")], axis=0) > 0.8
+        distance[~(seen & (series["N0"]["confidence"][()] > 0.95))] = numpy.nan
+    stored = replaced[add_behaviour.DISTANCE]["data"][()] if add_behaviour.DISTANCE in replaced else numpy.empty(0)
+    if stored.shape != distance.shape or not numpy.allclose(stored, distance, rtol=0, atol=1e-9, equal_nan=True):
+        row["problems"].append("the hand-nose distance is not that of the original keypoints")
+    return row
+
+
 def video_row(*, original: h5py.File, replaced: h5py.File, series: str | None) -> dict:
     """What the ``ImageSeries`` names before and after, and whether its clock matches the pose estimation's."""
     row = {"video_files_before": "n/a", "video_file": "n/a", "video_times": "n/a", "video_clock_matches_pose": "n/a"}
@@ -204,10 +263,21 @@ def video_row(*, original: h5py.File, replaced: h5py.File, series: str | None) -
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument(
+        "paths", nargs="*", help="Paths to compare as the archive holds them now, printed and not written to the table"
+    )
+    arguments = parser.parse_args()
     cache = foodsniff.dandiset.cache_directory()
-    originals = {row["path"]: row for row in foodsniff.dandiset.read_manifest(HERE / "assets_original.tsv")}
+    originals = {row["path"]: row for row in foodsniff.dandiset.read_manifest(TABLES / "assets_original.tsv")}
+    sources = add_behaviour.read_sources()
+    if arguments.paths:
+        listed = foodsniff.dandiset.list_assets(dandiset=DANDISET, glob="*.nwb")
+        pinned = [row for row in listed if row["path"] in arguments.paths]
+    else:
+        pinned = foodsniff.dandiset.read_manifest(TABLES / "assets.tsv")
     rows = []
-    for current in foodsniff.dandiset.read_manifest(HERE / "assets.tsv"):
+    for current in pinned:
         original = originals[current["path"]]
         row = {"path": current["path"], "original_sha256": original["sha256"], "sha256": current["sha256"]}
         if current["sha256"] == original["sha256"]:
@@ -220,12 +290,18 @@ def main() -> None:
                 compare(
                     original_path=cache / original["sha256"],
                     replaced_path=foodsniff.dandiset.fetch_asset(current),
+                    path=current["path"],
+                    sources=sources,
                 )
             )
         rows.append(row)
+    if arguments.paths:
+        for row in rows:
+            print(json.dumps(row))
+        return
     columns = list(dict.fromkeys(column for row in rows for column in row))
     rows = [{column: row.get(column, "n/a") for column in columns} for row in rows]
-    foodsniff.capsule.write_table(rows, path=HERE / "replacement_check.tsv")
+    foodsniff.capsule.write_table(rows, path=TABLES / "replacement_check.tsv")
     replaced = [row for row in rows if row["compared"] == "yes"]
     clean = sum(row["differences"] == "none" for row in replaced)
     print(f"{len(rows)} files, {len(replaced)} compared with their original, {clean} with no unexpected difference")

@@ -25,8 +25,8 @@ write, is left alone, so the script can be run again; tables that differ are wri
 and ``pynwb`` packages and an owner's API key in
 ``EMBER_DANDI_API_KEY``. Run from the repository root, for every NWB file or for those named:
 
-    python gao-shepherd-2026/dandiset-000463/add_stimulation_events.py --work /scratch/nwb
-    python gao-shepherd-2026/dandiset-000463/add_stimulation_events.py --work /scratch/nwb sub-X/sub-X_ses-Y_image.nwb
+    python gao-shepherd-2026/code/dandiset-000463/add_stimulation_events.py --work /scratch/nwb
+    python gao-shepherd-2026/code/dandiset-000463/add_stimulation_events.py --work /scratch/nwb sub-X/sub-X_ses-Y_image.nwb
 """
 
 import argparse
@@ -130,9 +130,9 @@ def content(table: h5py.Group | pynwb.epoch.TimeIntervals, /) -> dict:
     return {"description": table.description, **{name: list(table[name].data) for name in table.colnames}}
 
 
-def add_events(path: pathlib.Path, /) -> dict:
+def add_events(local: pathlib.Path, /, *, path: str = "") -> dict:
     """Write the two tables into a file that has laser pulses and not these tables, and return what was written."""
-    with h5py.File(path, "r") as file:
+    with h5py.File(local, "r") as file:
         starts, stops = laser_pulses(file[DIGITAL]) if DIGITAL in file else (numpy.empty(0), numpy.empty(0))
         if len(starts) == 0:
             return {}
@@ -143,7 +143,7 @@ def add_events(path: pathlib.Path, /) -> dict:
         )
     if current:
         return {}
-    scratch = path.with_suffix(".events.nwb")
+    scratch = local.with_suffix(".events.nwb")
     carrier = pynwb.NWBFile(
         session_description="Carrier of the tables",
         identifier="carrier",
@@ -153,7 +153,7 @@ def add_events(path: pathlib.Path, /) -> dict:
         carrier.add_time_intervals(table)
     with pynwb.NWBHDF5IO(str(scratch), "w") as io:
         io.write(carrier)
-    with h5py.File(scratch, "r") as source, h5py.File(path, "r+") as target:
+    with h5py.File(scratch, "r") as source, h5py.File(local, "r+") as target:
         intervals = target.require_group("intervals")
         for table in built:
             if table.name in intervals:

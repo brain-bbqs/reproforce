@@ -19,7 +19,7 @@ the NWB file and removes the segments from 000463, in that order, so that a run 
 Dandiset consistent and can be run again. Both need the ``dandi`` package and an owner's API key in
 ``EMBER_DANDI_API_KEY``. ffmpeg and ffprobe must be on the ``PATH``. Run from the repository root:
 
-    python gao-shepherd-2026/dandiset-000463/reencode_videos.py sub-X/sub-X_ses-Y_image --work /scratch/videos
+    python gao-shepherd-2026/code/dandiset-000463/reencode_videos.py sub-X/sub-X_ses-Y_image --work /scratch/videos
 """
 
 import argparse

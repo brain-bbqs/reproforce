@@ -9,8 +9,8 @@ data. It works for as long as the archive keeps the blob of a replaced asset, wh
 Assets already in 000696 are skipped, so the script can be run again. It needs an API key of an owner of 000696
 in ``EMBER_DANDI_API_KEY``. Run from the repository root, for every file or for the paths named:
 
-    python gao-shepherd-2026/dandiset-000463/backup_nwb.py
-    python gao-shepherd-2026/dandiset-000463/backup_nwb.py sub-X/sub-X_ses-Y_image.nwb
+    python gao-shepherd-2026/code/dandiset-000463/backup_nwb.py
+    python gao-shepherd-2026/code/dandiset-000463/backup_nwb.py sub-X/sub-X_ses-Y_image.nwb
 """
 
 import argparse
@@ -19,7 +19,7 @@ import pathlib
 
 import archive
 
-HERE = pathlib.Path(__file__).resolve().parent
+TABLES = pathlib.Path(__file__).resolve().parents[2] / "dandiset-000463"
 BACKUP = "000696"
 
 
@@ -32,7 +32,7 @@ def main() -> None:
     parser.add_argument("paths", nargs="*", help="Paths of original NWB files; every file when none is named")
     arguments = parser.parse_args()
 
-    with (HERE / "assets_original.tsv").open(newline="") as file:
+    with (TABLES / "assets_original.tsv").open(newline="") as file:
         originals = [row for row in csv.DictReader(file, delimiter="\t")]
     unknown = sorted(set(arguments.paths) - {row["path"] for row in originals})
     if unknown:

@@ -9,7 +9,7 @@ written before it did: it downloads the file, overwrites the ``timestamps`` of i
 the asset. A file whose times agree already is left alone. ``replacement_check.tsv`` says which files disagree.
 It needs the ``dandi`` package and an owner's API key in ``EMBER_DANDI_API_KEY``. Run from the repository root:
 
-    python gao-shepherd-2026/dandiset-000463/align_video_times.py --work /scratch/nwb sub-X/sub-X_ses-Y_image.nwb
+    python gao-shepherd-2026/code/dandiset-000463/align_video_times.py --work /scratch/nwb sub-X/sub-X_ses-Y_image.nwb
 """
 
 import argparse

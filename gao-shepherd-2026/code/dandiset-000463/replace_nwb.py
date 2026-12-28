@@ -6,7 +6,7 @@ olfactory bulb photostimulation have none, so this script rewrites theirs with `
 left alone once its acquisition arrays are stored with time first, so the script can be run again. It needs the
 ``dandi`` package and an owner's API key in ``EMBER_DANDI_API_KEY``. Run from the repository root:
 
-    python gao-shepherd-2026/dandiset-000463/replace_nwb.py --work /scratch/nwb
+    python gao-shepherd-2026/code/dandiset-000463/replace_nwb.py --work /scratch/nwb
 """
 
 import argparse

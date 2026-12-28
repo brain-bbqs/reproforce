@@ -4,7 +4,7 @@ Record, for every NWB file of EMBER Dandiset 000463, the facts the packaging rev
 Pins every NWB asset of the draft Dandiset in ``assets.tsv``, fetches each (10.5 GB in all, into the cache of
 ``foodsniff.dandiset``), and writes ``audit.tsv``, one row per file. Run from the repository root:
 
-    PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/dandiset-000463/audit.py
+    PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/code/dandiset-000463/audit.py
 
 ``assets_original.tsv`` and ``audit_original.tsv`` are the same two tables of the files as they were before they
 were replaced in the archive. ``README.md`` in this directory reads both audits.
@@ -20,7 +20,7 @@ import foodsniff.dandiset
 import foodsniff.nwb
 import foodsniff.sessions
 
-HERE = pathlib.Path(__file__).resolve().parent
+TABLES = pathlib.Path(__file__).resolve().parents[2] / "dandiset-000463"
 DANDISET = "000463"
 POSE = foodsniff.nwb.POSE_GROUP
 
@@ -88,11 +88,11 @@ def audit(path: pathlib.Path, /) -> dict:
 
 
 def main() -> None:
-    manifest = HERE / "assets.tsv"
+    manifest = TABLES / "assets.tsv"
     foodsniff.dandiset.write_manifest(foodsniff.dandiset.list_assets(dandiset=DANDISET), path=manifest)
     files = foodsniff.dandiset.fetch(manifest)
     rows = [{"path": path, **audit(local)} for path, local in sorted(files.items())]
-    foodsniff.capsule.write_table(rows, path=HERE / "audit.tsv")
+    foodsniff.capsule.write_table(rows, path=TABLES / "audit.tsv")
 
 
 if __name__ == "__main__":

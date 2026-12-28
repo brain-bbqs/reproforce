@@ -15,8 +15,8 @@ Everything is copied as it is, object IDs included, except:
 
 Nothing is dropped, renamed or reinterpreted. What needs the authors' word is listed in ``README.md``.
 
-    python gao-shepherd-2026/dandiset-000463/repackage.py in.nwb out.nwb
-    python gao-shepherd-2026/dandiset-000463/repackage.py in.nwb out.nwb --video sub-X_ses-Y_image/video.mp4 --frames 18000
+    python gao-shepherd-2026/code/dandiset-000463/repackage.py in.nwb out.nwb
+    python gao-shepherd-2026/code/dandiset-000463/repackage.py in.nwb out.nwb --video sub-X_ses-Y_image/video.mp4 --frames 18000
 """
 
 import argparse

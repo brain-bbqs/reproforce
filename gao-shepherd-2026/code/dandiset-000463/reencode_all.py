@@ -7,7 +7,7 @@ line of JSON. With ``--minutes``, no session is started after that long, so that
 without a session being cut off part way. ``--gigabytes`` leaves the sessions with more video than that for a run
 with fewer workers, since every worker needs room for a whole session. Run from the repository root:
 
-    python gao-shepherd-2026/dandiset-000463/reencode_all.py --work /scratch/videos --log /scratch/reencode.jsonl
+    python gao-shepherd-2026/code/dandiset-000463/reencode_all.py --work /scratch/videos --log /scratch/reencode.jsonl
 """
 
 import argparse

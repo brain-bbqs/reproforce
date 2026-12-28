@@ -23,11 +23,12 @@ def download(asset: dict, /, *, directory: pathlib.Path) -> pathlib.Path:
     raise AssertionError("unreachable")
 
 
-def edit_assets(paths: list[str], /, *, work: pathlib.Path, edit: Callable[[pathlib.Path], dict], label: str) -> None:
+def edit_assets(paths: list[str], /, *, work: pathlib.Path, edit: Callable[..., dict], label: str) -> None:
     """Let ``edit`` change each NWB asset named, or every one when none is named, and replace those it changed.
 
-    ``edit`` takes the downloaded file, changes it in place and returns what it changed, or nothing when the file
-    needed no change, in which case the asset is left as it is. One line of JSON is printed per asset, with what
+    ``edit`` takes the downloaded file and, as ``path``, the asset's path in the Dandiset. It changes the file in
+    place and returns what it changed, or nothing when the file needed no change, in which case the asset is left
+    as it is. One line of JSON is printed per asset, with what
     ``edit`` returned under ``label``. Replacing an asset needs the ``dandi`` package and an owner's API key in
     ``EMBER_DANDI_API_KEY``.
     """
@@ -42,7 +43,7 @@ def edit_assets(paths: list[str], /, *, work: pathlib.Path, edit: Callable[[path
         dandiset = client.get_dandiset(DANDISET, "draft")
         for asset in assets:
             local = download(asset, directory=work)
-            record = {"nwb": asset["path"], label: edit(local), "replaced": False}
+            record = {"nwb": asset["path"], label: edit(local, path=asset["path"]), "replaced": False}
             if record[label]:
                 dandiset.upload_raw_asset(
                     local,

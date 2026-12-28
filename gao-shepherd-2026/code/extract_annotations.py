@@ -15,7 +15,7 @@ identifiers that ``../dandiset-000463/audit.tsv`` lists, and writes, beside itse
 
 Times are seconds on the clock of the NWB file's acquisition channels. Run from the repository root:
 
-    PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/annotations/extract.py
+    PYTHONPATH=gao-shepherd-2026/code python gao-shepherd-2026/code/extract_annotations.py
 """
 
 import csv
@@ -27,8 +27,9 @@ import numpy
 import foodsniff.capsule
 import foodsniff.zenodo
 
-HERE = pathlib.Path(__file__).resolve().parent
-AUDIT = HERE.parent / "dandiset-000463" / "audit.tsv"
+PROJECT = pathlib.Path(__file__).resolve().parent.parent
+HERE = PROJECT / "annotations"
+AUDIT = PROJECT / "dandiset-000463" / "audit.tsv"
 STAMP = re.compile(r"-(\d{10,14})")
 # The stamp of a video name, which some of the deposit's file names join to the day without a hyphen.
 VIDEO_STAMP = re.compile(r"(\d{14})$|-(\d{10,14})")

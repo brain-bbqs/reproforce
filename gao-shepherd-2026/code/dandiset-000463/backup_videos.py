@@ -9,7 +9,7 @@ stay downloadable from 000696 after 000463 replaces them with combined, re-encod
 Assets already in 000696 are skipped, so the script can be run again. It needs an API key of an owner of 000696
 in ``EMBER_DANDI_API_KEY``. Run from the repository root:
 
-    python gao-shepherd-2026/dandiset-000463/backup_videos.py
+    python gao-shepherd-2026/code/dandiset-000463/backup_videos.py
 """
 
 import archive

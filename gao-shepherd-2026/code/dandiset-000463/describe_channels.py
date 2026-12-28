@@ -8,8 +8,8 @@ This script corrects the files that were written before it did: it downloads a f
 descriptions fit already is left alone, so the script can be run again. It needs the ``dandi`` package and an
 owner's API key in ``EMBER_DANDI_API_KEY``. Run from the repository root, for every NWB file or for those named:
 
-    python gao-shepherd-2026/dandiset-000463/describe_channels.py --work /scratch/nwb
-    python gao-shepherd-2026/dandiset-000463/describe_channels.py --work /scratch/nwb sub-X/sub-X_ses-Y_image.nwb
+    python gao-shepherd-2026/code/dandiset-000463/describe_channels.py --work /scratch/nwb
+    python gao-shepherd-2026/code/dandiset-000463/describe_channels.py --work /scratch/nwb sub-X/sub-X_ses-Y_image.nwb
 """
 
 import argparse
@@ -20,10 +20,10 @@ import in_place
 import repackage
 
 
-def describe(path: pathlib.Path, /) -> dict[str, str]:
+def describe(local: pathlib.Path, /, *, path: str = "") -> dict[str, str]:
     """Overwrite the descriptions that name absent channels, and return the new ones by series."""
     changed = {}
-    with h5py.File(path, "r+") as file:
+    with h5py.File(local, "r+") as file:
         for name in repackage.SERIES:
             series = file.get(f"acquisition/{name}")
             if series is None or "description" not in series.attrs:

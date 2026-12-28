@@ -7,7 +7,7 @@ that a row holds what the archive serves and not what a run of ``reencode_videos
 embargoed, so listing it needs an owner's API key in ``EMBER_DANDI_API_KEY``. Needs ``ffprobe``. Run from the
 repository root:
 
-    python gao-shepherd-2026/dandiset-000463/video_table.py
+    python gao-shepherd-2026/code/dandiset-000463/video_table.py
 """
 
 import concurrent.futures
@@ -18,7 +18,7 @@ import subprocess
 
 import archive
 
-HERE = pathlib.Path(__file__).resolve().parent
+TABLES = pathlib.Path(__file__).resolve().parents[2] / "dandiset-000463"
 DANDISET = "000463"
 ORIGINALS = "000528"
 FOLDER = "sourcedata/raw/mouse_food_sniff_source/"
@@ -49,7 +49,7 @@ def raw_format(*, segment_bytes: int, frames: int) -> str:
 
 def pose_frames() -> dict[str, str]:
     """The rows of pose estimation of each session, from ``audit.tsv`` where that has been written."""
-    table = HERE / "audit.tsv"
+    table = TABLES / "audit.tsv"
     if not table.exists():
         return {}
     with table.open(newline="") as file:
@@ -96,7 +96,7 @@ def main() -> None:
             )
         rows.append(row)
     columns = list(dict.fromkeys(column for row in rows for column in row))
-    with (HERE / "videos.tsv").open("w", newline="") as file:
+    with (TABLES / "videos.tsv").open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=columns, delimiter="\t", lineterminator="\n", restval="n/a")
         writer.writeheader()
         writer.writerows(rows)
